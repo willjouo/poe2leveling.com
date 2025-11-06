@@ -1,0 +1,193 @@
+guide:
+  - act: Act 1
+    time: 3h44
+    steps:
+      - zone: Riverbank
+        steps:
+          - loot@ Loot the corpse and equip item
+          - loot@ Loot the big chest on the way and equip item
+          - loot@ Loot the other chest and equip item
+          - direction: tr
+            name: Kill the boss
+          - type: zone
+            name: Enter Clearfell encampment after boss
+      - zone: Clearfell Encampment
+        steps:
+          - type: npc
+          - type: zone
+            direction: tr
+            name: Enter Clearfell
+      - zone: Clearfell
+        steps:
+          - type: wp
+            direction: t, tr
+          - type: kill
+            name: Kill Beira
+            notes: +10% cold resistance permanent buff
+          - type: zone
+            name: Enter Mud Borrows and kill the worm boss, use TP to exit
+          - type: zone
+            name: Enter Grelwood
+      - zone: Grelwood
+        steps:
+          - type: npc
+            direction: center
+            name: Find Una and the waypoint
+          - type: zone
+            name: Find entrance to Grim Tangle, enter, take WP and go back
+          - type: kill
+            name: Kill Brambleghast
+            optional: true
+            notes: Loot Uncut skill gem level 1
+          - type: kill
+            name: Find the Witch Hut and the cauldron
+            optional: true
+            notes: Loot medium mana and life flasks
+          - type: zone
+            name: Enter Red Vale
+      - zone: Red Vale
+        steps:
+          - type: quest
+            name: Explore the map to find the 3 obelisks, loot item after each encounters
+            notes: The boss will spawn on the third obelisk
+          - type: tp
+      - zone: Clearfell
+        steps:
+          - type: npc
+          - type: tp
+            name: Teleport to Grelwood
+      - zone: Grelwood
+        steps:
+          - type: quest
+            name: Click on the 3 seals and talk to Una
+          - type: tp
+            name: Teleport to Clearfell
+      - zone: Clearfell
+        steps:
+          - type: npc
+          - type: tp
+            name: Teleport to Grim Tangle, or to Grelwood to find Grim Tangle
+      - zone: Grim Tangle
+        steps:
+          - type: kill
+            name: Kill the Druid
+            notes: Drop an uncut support gem
+  - act: Act 2
+
+    steps:
+      - zone: Vastriri Outskirts
+        steps:
+          - npc
+          - kill@ Kill Rathbreaker
+          - tp
+      - zone: Camp
+        steps:
+          - npc
+          - exit@ Enter The Adura Caravan
+          - npc
+          - travel@ Travel to Mawdun Quarry
+      - zone: Mawdun Quarry
+        steps:
+          - exit@ Enter Mawdun Mines (follow checkpoints)
+      - zone: Mawdun Mines
+        steps:
+          - kill@ Kill Rudja
+          - npc
+          - tp
+      - zone: Caravan
+        steps:
+          - npc@ Talk to NPC near the desert map
+          - travel@ Travel to Halani Gates
+          - npc@ Exit to talk to NPC near gates
+          - npc@ Enter Caravan and talk to NPCs near desert map
+          - travel@ Travel to Traitor's Passage
+          - npc
+      - zone: Traitor's Passage
+        steps:
+          - kill@ Kill Basala (near papers)
+          - loot@ Loot the Bell Chest, in a dead end with gold on ground
+          - exit@ Enter Halini Gates (follow the stairs up)
+      - zone: Halini Gates
+        steps:
+          - kill,opt@ Kill the boss in the middle near checkpoint
+          - kill@ Kill Jamanra
+          - exit@ Take the stairs and go to the bottom right to the checkpoint
+          - tp
+      - zone: Caravan
+        steps:
+          - npc
+          - travel@ Trial of Sekhemas, take waypoint and do the trial if you can
+          - npc
+          - travel@ Mastodon Badlands
+      - zone: Mastodon Badlands
+        steps:
+          - loot,opt@ Loot the Shrine of Bones (near a checkpoint)
+          - exit,l0.3@ Enter the Lightless Passage, find the Well of Souls, take waypoint and tp back
+          - exit@ Enter Bone Pits
+      - zone: Bone Pits
+        steps:
+          - loot@ Kill mobs until you get a relic
+          - kill@ Kill and loot the boss
+          - tp
+      - zone: Caravan
+        steps:
+          - npc
+          - travel@ Keth
+      - zone: Keth
+        steps:
+          - loot@ Kill mobs until you get a relic
+          - kill@ Kill Kabala in the middle
+          - exit@ Enter Lost City
+      - zone: Lost City
+        steps:
+          - kill,opt@ Kill scarabee
+          - loot,opt@ Loot the tomb near a checkpoint
+          - exit@ Enter Buried Shrines
+      - zone: Buried Shrines
+          - loot,opt@ Loot the sarcophage (loot uncut support gem)
+          - loot,opt@ Make the offering event (loot a chosen ring type)
+          - exit@ Enter the Heart of Keth
+      - zone: The Heart of Keth
+          - kill@ Kill the boss
+          - npc@ Talk to NPC behind the boss, loot the item and talk again
+          - tp
+      - zone: Caravan
+          - npc@ Talk to Zarka
+          - travel@ Travel to Valley of Titans
+      - zone: Valley of Titans
+          - loot@ Find 3 ancient seals
+          - loot@ Find the medallion and place the two relics from earlier
+          - exit@ Enter Titan Grotto
+      - zone: Titan Grotto
+          - kill@ Kill the boss
+          - tp
+      - zone: Caravan
+          - npc@ Talk to Zarka, then Asala
+          - travel@ Travel to Sandstorm / Hilani Gates / Traitor's Passage
+          - loot@ Use the item at the front of the caravan
+          - travel@ Travel to Deshar (on the right)
+          - npc@ Talk to Shambrin
+          - exit@ Enter Deshar
+      - zone: Deshar
+          - kill,opt@ Kill a boss on the edge of the map (loot a trial)
+          - loot@ Find a corpse, generally outside near a tower
+          - exit@ Enter the Path of Mourning
+      - zone: The Path of Mourning
+          - exit@ Enter the Spires of Deshar
+      - zone: The Spires of Deshar
+          - loot@ Use the shrine (+10% lightning buff)
+          - kill@ Kill the boss
+          - tp
+      - zone: Caravan
+          - npc
+          - travel@ Travel to Dreadnought
+      - zone: Dreadnought
+          - exit@ Enter Dreadnought Vanguard
+      - zone: Dreadnought Vanguard
+          - kill@ Kill Jamara, The Abomination
+          - tp
+      - zone: Caravan
+          - npc@ Exit the caravan on top left to talk to the Hooded One
+          - npc@ Talk to Asala
+# act 2 : environ 7h30 total /played si pas de mort / pb, /played à 8h30 avec pb sur boss final + trial asc
+# marquer pour chaque boss le type principale d'attaques & vulnérabilités
