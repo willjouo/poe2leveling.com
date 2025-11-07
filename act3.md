@@ -18,25 +18,25 @@ exit: Enter Infested Barrens
 
 # Infested Barrends
 
-wp: Find the waypoint, near the Matlan Waterways exit
-exit: Enter Chimera Wetlands, take waypoint and go back
-exit: Enter Azak Bog, take waypoint and go back
+npc: Find and talk to Alva and take the waypoint near her
+exit: Enter [zone:Chimera Wetlands], take waypoint and go back
+exit: Enter [zone:Azak Bog], take waypoint and go back
 tp
 
 # town: Ziggurat Encampment
 
 npc
-exit: Teleport to Venom Crypts
+exit: Teleport to [zone:Venom Crypts]
 
 # Venom Crypts
 
-loot: Find a corpse to loot a phial
+loot: Find a [item:Corpse] to loot [item:Corpse-snake Venom]
 tp
 
 # town: Ziggurat Encampment
 
-npc: Talk to Servi
-tp: Teleport to Chimera Wetlands
+npc: Talk to [npc:Servi]
+tp: Teleport to [zone:Chimera Wetlands]
 
 # Chimera Wetlands
 
@@ -61,7 +61,7 @@ tp: Teleport to Infested Barrens
 
 # Infested Barrens
 
-use: Use the soul core on the altar next to the waypoint
+use: Use the soul core on the Stone Altar next to the waypoint
 exit: Enter Matlan Waterways
 
 # Matlan Waterways
@@ -78,7 +78,8 @@ exit: Enter Drowned City behind the NPC
 # Drowned City
 
 kill: Survive the big encounter after the checkpoint
-exit: Both ways after the encounter lead to another zone: enter each one, take the waypoint and go back
+exit: Find Apex of Filth, take the waypoint and go back
+exit: Find the Molten Vault, take the waypoint and go back
 tp: Teleport to Azak Bog
 
 # Azak Bog

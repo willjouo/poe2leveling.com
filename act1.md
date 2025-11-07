@@ -86,13 +86,13 @@ tp: Teleport to Farmlands
 # Farmlands
 
 use: Find Una's hut
-kill,opt: 
+kill,opt: Kill the dogs in the crop circle (loots a level 4 uncut skill gem)
 exit: Enter Ogham village
 
 # Ogham village
 
 firstchar,use: Find the salvage tools in a house
-kill: Kill the boss
+kill: Kill the Executioner
 npc: Talk to the woman at the top
 exit: Enter Ramparts
 

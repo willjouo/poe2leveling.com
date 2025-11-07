@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QSMP Info</title>
+
+  <!-- generic -->
+  <meta name="description" content="QSMP.info contains all QSMP streamers status and links needed, in one place.">
+
+  <!-- icons -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+  <link rel="manifest" href="/assets/icons/site.webmanifest">
+  <link rel="mask-icon" href="/assets/icons/safari-pinned-tab.svg" color="#5bbad5">
+  <link rel="shortcut icon" href="/assets/icons/favicon.ico">
+  <meta name="msapplication-TileColor" content="#b91d47">
+  <meta name="msapplication-config" content="/assets/icons/browserconfig.xml">
+  <meta name="theme-color" content="#ffffff">
+
+  <!-- seo -->
+  <meta property="og:site_name" content="QSMP Info" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://qsmp.info" />
+  <meta property="og:title" content="QSMP Info" />
+  <meta property="og:description"
+    content="QSMP.info contains all QSMP streamers status and links needed, in one place." />
+  <meta property="og:image" content="https://qsmp.info/assets/card.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="QSMP Info" />
+  <meta name="twitter:description"
+    content="QSMP.info contains all QSMP streamers status and links needed, in one place." />
+  <meta name="twitter:image" content="https://qsmp.info/assets/card.jpg" />
+  <meta name="twitter:url" content="https://qsmp.info" />
+
+  <!-- assets -->
+  <link rel="stylesheet" href="/assets/main.min.css">
+</head>
+
+<body>
+  <main>
+    <h1>QSMP.info <span>| Unofficial website</span></h1>
+    <h2>Links</h2>
+    <div id="links">
+      <a class="btn link" target="_blank" rel="noopener noreferer" aria-label="QSMP Wiki"
+        href="https://qsmp.fandom.com/wiki/QSMP_Wiki"><img class="icon-medium" src="/assets/icons/wiki.svg"
+          alt="Twitter link"> Wiki</a>
+      <a class="btn link" target="_blank" rel="noopener noreferer" aria-label="QSMP Timeline"
+        href="https://qsmp.fandom.com/wiki/QSMP_Timeline"><img class="icon-medium" src="/assets/icons/calendar.svg"
+          alt="Twitter link"> Timeline</a>
+      <a class="btn link" target="_blank" rel="noopener noreferer" aria-label="Official federation website"
+        href="https://qsmp.global/"><img class="icon-medium" src="/assets/icons/federation.svg" alt="Twitter link">
+        Federation</a>
+      <a class="btn link" target="_blank" rel="noopener noreferer" aria-label="Official QSMP Twitter"
+        href="https://twitter.com/QSMPGlobal"><img class="icon-medium" src="/assets/icons/twitter.svg"
+          alt="Twitter link"> QSMP</a>
+      <a class="btn link" target="_blank" rel="noopener noreferer" aria-label="Official English QSMP Twitter"
+        href="https://twitter.com/QsmpEN"><img class="icon-medium" src="/assets/icons/twitter.svg" alt="Twitter link">
+        <img class="icon-medium" src="/assets/flags/en.svg" alt="English language"> QSMP EN</a>
+      <a class="btn link" target="_blank" rel="noopener noreferer" aria-label="Official Spanish QSMP Twitter"
+        href="https://twitter.com/QsmpES"><img class="icon-medium" src="/assets/icons/twitter.svg" alt="Twitter link">
+        <img class="icon-medium" src="/assets/flags/es.svg" alt="Spanish language"> QSMP ES</a>
+      <a class="btn link" target="_blank" rel="noopener noreferer" aria-label="Official Portuguese QSMP Twitter"
+        href="https://twitter.com/QsmpPOR"><img class="icon-medium" src="/assets/icons/twitter.svg" alt="Twitter link">
+        <img class="icon-medium" src="/assets/flags/pt.svg" alt="Portuguese language"> QSMP POR</a>
+      <a class="btn link" target="_blank" rel="noopener noreferer" aria-label="Official French QSMP Twitter"
+        href="https://twitter.com/QsmpFRA"><img class="icon-medium" src="/assets/icons/twitter.svg" alt="Twitter link">
+        <img class="icon-medium" src="/assets/flags/fr.svg" alt="French language"> QSMP FRA</a>
+    </div>
+    <div class="header-double">
+      {{content}}
+    </div>
+    <div id="streamers-message" style="display: none"></div>
+    <div id="streamers-online" class="streamers"></div>
+    <div id="streamers-offline" class="streamers"></div>
+  </main>
+  <footer>
+    Website made by <img class="icon-medium" src="/assets/flags/fr.svg" alt="French"> <a
+      href="https://www.twitch.tv/willongshow" target="_blank" rel="noopener noreferer">Willong</a> | No cookie (<a
+      href="/assets/tos.txt">Privacy Policy</a>).
+  </footer>
+  <script src="/assets/home.min.js"></script>
+</body>
+
+</html>
