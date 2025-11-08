@@ -27,6 +27,10 @@ main {
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+.guide-zone-town {
+  border: 1px solid rgba(26, 50, 82, 1);
+}
+
 .guide-zone-name {
   font-family: 'FontinSC';
   font-size: 1.4rem;
@@ -34,7 +38,9 @@ main {
   color: #848484;
 }
 
-.guide-zone-steps {}
+.guide-zone-town .guide-zone-name {
+  background-color: rgba(26, 50, 82, 0.33);
+}
 
 .guide-step {
   background-color: rgba(0, 0, 0, 0.7);
@@ -67,4 +73,24 @@ main {
 
 .guide-step-tp {
   background-color: rgba(0, 0, 255, 0.05);
+}
+
+.guide-text-zone {
+  font-family: 'FontinSC';
+  color: #ffffff;
+}
+
+.guide-text-boss {
+  font-family: 'FontinSC';
+  color: #FF0000;
+}
+
+.guide-text-item {
+  font-family: 'FontinSC';
+  color: #00ff00;
+}
+
+.guide-text-npc {
+  font-family: 'FontinSC';
+  color: #ffff00;
 }

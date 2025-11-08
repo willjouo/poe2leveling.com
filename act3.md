@@ -101,7 +101,7 @@ tp: Teleport to Apex
 # Apex
 
 kill: Find and kill the Queen of Filth
-use: If you find 3 mushrooms, use them on the cauldron for random flasks
+use,opt: If you find 3 mushrooms, use them on the cauldron for random superior flasks
 tp
 
 # town: Ziggurat Encampment
@@ -121,17 +121,23 @@ exit: Go downstairs to Utzaal
 
 # Utzaal
 
-loot,opt: Loot a big heart on magic/rare mobs
+loot,opt: Loot a big heart on magic/rare mobs. Can also drop in next zone.
 loot,opt: You can go in small doors to find idols which can be traded for gold with Oswald in town
 kill: Kill the boss
 exit: Enter Aggorat
 
 # Aggorat
 
-use: Use the heart on the altar on the right of the map for a permanent buff
-exit: Enter Black Chambers
+use: Use the [item:Sacrificial Heart] on the altar (on top right of the map) for a permanent buff
+exit: Enter [zone:The Black Chambers] (on top left of the map)
 
-# Black Chambers
+# The Black Chambers
 
-kill: Kill the boss (and wait for the loot)
-npc
+kill: Kill [boss:Doryani, Royal Thaumaturge]
+loot: Wait for the loot (30 seconds)
+tp
+
+# town: Ziggurat Encampment
+
+npc: Talk to [npc:Doryani]
+npc: Talk to [npc:Doryani] again, then [npc:Alva], then [npc:The Hooded One], and finally [npc:Alva]

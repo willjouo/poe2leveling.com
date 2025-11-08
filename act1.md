@@ -1,15 +1,14 @@
 # Riverbank
 
-loot: Loot the corpse and equip item
-loot: Loot the big chest on the way and equip item
-loot: Loot the other chest and equip item
-kill: Kill [boss:the boss]
-exit: Enter Clearfell Encampment behind the boss
+npc: Talk to [npc:Wounded Man], loot and equip your weapon
+loot: Loot the [entity:Large Chest]s you find and equip the items
+kill: Kill [boss:The Bloated Miller]
+exit: Enter [zone:Clearfell Encampment] behind the boss
 
-# Clearfell Encampment
+# town: Clearfell Encampment
 
-npc
-exit: Enter Clearfell
+npc: Talk to Renly, get reward (skill gem lvl 1) and accept quest
+exit: Enter [zone:Clearfell]
 
 # Clearfell
 

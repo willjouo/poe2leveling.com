@@ -131,14 +131,30 @@ function renderFile(content: Guide) {
 }
 
 function renderZone(zone: GuideZone) {
-  return `<div class="guide-zone">
+  return `<div class="guide-zone guide-zone-${zone.type}">
     <div class="guide-zone-name">${zone.name}</div>
     <div class="guide-zone-steps">${zone.steps.map(s => renderSingleStep(s)).join('')}</div>
   </div>`;
 }
 
 function renderSingleStep(step: GuideStep) {
-  return `<div class="guide-step guide-step-${step.type}"><img class="guide-step-icon" src="assets/type-${step.type}.svg" alt="Step type: ${step.type}">${step.text}</div>`;
+  const extra = [];
+  if (step.optional) {
+    extra.push('(Optional)');
+  }
+  else if (step.league) {
+    extra.push('(Current league)');
+  }
+  else if (step.firstChar) {
+    extra.push('(First character)');
+  }
+  return `<div class="guide-step guide-step-${step.type}"><img class="guide-step-icon" src="assets/type-${step.type}.svg" alt="Step type: ${step.type}">${extra.length > 0 ? `${extra.join('')} ` : ''}${renderText(step.text)}</div>`;
+}
+
+function renderText(text: string): string {
+  return text.replace(/\[(.*?):(.*?)\]/g, (match: string, type: string, text: string) => {
+    return `<span class="guide-text-${type}">${text}</span>`;
+  })
 }
 
 (async () => {
