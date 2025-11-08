@@ -21,7 +21,7 @@ interface GuideStep {
   firstChar?: boolean;
 }
 
-function analyseFile(content: string) {
+function analyseFile(content: string): Guide {
   const lines = content.replace(/\r\n/g, '\n').split('\n');
   const steps = [];
 
@@ -80,7 +80,7 @@ function analyseFile(content: string) {
     }
 
     // Content
-    const validType = ['tp', 'kill', 'use', 'find', 'exit', 'travel', 'loot', 'npc'];
+    const validType = ['tp', 'kill', 'use', 'find', 'exit', 'travel', 'loot', 'npc', 'wp'];
     const validFlags = ['opt', 'l0.3', 'firstchar'];
     const allFlags = [...validType, ...validFlags];
     const flags = line.substring(0, typeIndex).trim().split(',');
@@ -113,12 +113,14 @@ function analyseFile(content: string) {
     steps.push(currentStep);
   }
 
-  return steps;
+  return { zones: steps };
 }
 
-async function renderPage(content: Guide) {
-  const template = await readFile(join(__dirname, 'template.html'), 'utf8');
-  const output = template.replace('{{content}}', renderFile(content));
+async function renderPage(guides: { [key: string]: Guide }) {
+  let output = await readFile(join(__dirname, 'template.html'), 'utf8');
+  for (let id in guides) {
+    output = output.replace(`{{${id}}}`, renderFile(guides[id]));
+  }
   await writeFile(join(__dirname, 'output.html'), output, 'utf8');
 }
 
@@ -136,10 +138,12 @@ function renderZone(zone: GuideZone) {
 }
 
 function renderSingleStep(step: GuideStep) {
-  return `<div class="guide-step guide-step-${step.type}">${step.text}</div>`;
+  return `<div class="guide-step guide-step-${step.type}"><img class="guide-step-icon" src="assets/type-${step.type}.svg" alt="Step type: ${step.type}">${step.text}</div>`;
 }
 
 (async () => {
   const act1 = analyseFile(await readFile(join(__dirname, 'act1.md'), 'utf8'));
-  renderFile({ zones: act1 });
+  const act2 = analyseFile(await readFile(join(__dirname, 'act2.md'), 'utf8'));
+  const act3 = analyseFile(await readFile(join(__dirname, 'act3.md'), 'utf8'));
+  renderPage({ act1, act2, act3 });
 })();

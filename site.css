@@ -1,0 +1,70 @@
+@font-face {
+  font-family: 'Fontin';
+  src: url('assets/Fontin-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'FontinSC';
+  src: url('assets/Fontin-SmallCaps.ttf') format('truetype');
+}
+
+body {
+  font-family: 'Fontin';
+  color: #d7c3a6;
+  background-color: #050505;
+  font-size: 18px;
+}
+
+main {
+  margin: 0 auto;
+  max-width: 1024px;
+}
+
+.guide-chapter {}
+
+.guide-zone {
+  margin: 20px 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.guide-zone-name {
+  font-family: 'FontinSC';
+  font-size: 1.4rem;
+  padding: 10px 5px;
+  color: #848484;
+}
+
+.guide-zone-steps {}
+
+.guide-step {
+  background-color: rgba(0, 0, 0, 0.7);
+  padding: 0 5px;
+  line-height: 40px;
+}
+
+.guide-step-icon {
+  width: 20px;
+  height: 20px;
+  vertical-align: middle;
+  padding-right: 5px;
+}
+
+.guide-step-npc {
+  background-color: rgba(255, 255, 0, 0.05);
+}
+
+.guide-step-kill {
+  background-color: rgba(255, 0, 0, 0.05);
+}
+
+.guide-step-loot {
+  background-color: rgba(0, 255, 0, 0.05);
+}
+
+.guide-step-exit {
+  background-color: rgba(255, 125, 0, 0.05);
+}
+
+.guide-step-tp {
+  background-color: rgba(0, 0, 255, 0.05);
+}
