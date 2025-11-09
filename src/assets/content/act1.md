@@ -92,7 +92,7 @@ firstchar,use: Find the [item:Smithing Tools] in a house near a checkpoint to un
 loot,opt: Loot the [rare:Blacksmith's Chest] in the same house for a [item:Blank Rune] and a [entity:Artificier's Orb]
 kill: Kill [boss:The Executioner]
 npc: Go upstairs, use the [entity:Lever] and talk to [npc:Leitis]
-exit: Enter Ramparts
+exit: Enter [zone:Ramparts]
 
 # Ramparts
 
