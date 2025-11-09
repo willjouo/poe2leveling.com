@@ -1,11 +1,11 @@
 @font-face {
   font-family: 'Fontin';
-  src: url('assets/Fontin-Regular.ttf') format('truetype');
+  src: url('./Fontin-Regular.ttf') format('truetype');
 }
 
 @font-face {
   font-family: 'FontinSC';
-  src: url('assets/Fontin-SmallCaps.ttf') format('truetype');
+  src: url('./Fontin-SmallCaps.ttf') format('truetype');
 }
 
 body {

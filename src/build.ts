@@ -1,4 +1,4 @@
-import { writeFile, readFile, rm, mkdir, cp } from "fs/promises";
+import { writeFile, readFile, rm, mkdir, cp, rename } from "fs/promises";
 import { build } from 'esbuild';
 import * as minify from 'html-minifier-terser';
 
@@ -198,6 +198,7 @@ function renderText(text: string): string {
       bundle: true,
       minify: isProd,
       external: ['*.ttf'],
+      sourcemap: isProd,
       banner: {
         js: '// Copyright',
         css: '/* Copyright */'
@@ -210,12 +211,18 @@ function renderText(text: string): string {
   await cp(join(__dirname, './public/assets'), join(__dirname, '../dist/assets'), { recursive: true });
 
   // Minify index.html
-  console.log('Minifying html...');
-  const minified = await minify.minify(await readFile(join(__dirname, '../dist/temp.html'), 'utf8'), {
-    caseSensitive: false,
-    collapseWhitespace: true,
-    removeComments: true
-  });
-  await writeFile(join(__dirname, '../dist/index.html'), `${minified}`, 'utf8');
-  await rm(join(__dirname, '../dist/temp.html'));
+  if (isProd) {
+    console.log('Minifying html...');
+    const minified = await minify.minify(await readFile(join(__dirname, '../dist/temp.html'), 'utf8'), {
+      caseSensitive: false,
+      collapseWhitespace: true,
+      removeComments: true
+    });
+    await writeFile(join(__dirname, '../dist/index.html'), `${minified}`, 'utf8');
+    await rm(join(__dirname, '../dist/temp.html'));
+  }
+  else {
+    await rename(join(__dirname, '../dist/temp.html'), join(__dirname, '../dist/index.html'));
+
+  }
 })();

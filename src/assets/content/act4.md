@@ -39,3 +39,23 @@ kill: Open the [entity:Chapel Door], kill the rares and select a flask boon
 exit: Enter [zone:Solitary Confinement]
 kill: Kill [boss:The Prisoner]
 npc: Talk to [npc:The Hooded One]
+
+# Isle of Kin
+
+loot,opt: Find and loot the [item:Flayed Sailor]
+kill,opt: Kill [boss:Mimbok the Enslaved] in a pen for a [gem:Skill Gem Lvl 12] and [gem:Support Gem Lvl 4]
+kill: Kill [The Blind Beast] in an arena for 2 passive points
+exit: Enter [zone:Volcanic Warrens]
+
+# Isle of Kin - Volcanic Warrens
+
+kill: Kill [boss:Krutog, Lord of Kin]
+npc: Click on the cage to talk to [npc:Matiki]
+
+# Kedge Bay
+
+loot,opt: Find and loot the [item:Dead Man's Chest]
+exit: Enter [zone:Journey's End]
+
+# Kedge Bay - Journey's End
+
