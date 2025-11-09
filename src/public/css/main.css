@@ -20,7 +20,10 @@ main {
   max-width: 1024px;
 }
 
-.guide-chapter {}
+.guide-chapter-title {
+  font-family: 'FontinSC';
+  font-size: 2rem;
+}
 
 .guide-zone {
   margin: 20px 0;
@@ -75,7 +78,8 @@ main {
   background-color: rgba(0, 0, 255, 0.05);
 }
 
-.guide-text-zone {
+.guide-text-zone,
+.guide-text-entity {
   font-family: 'FontinSC';
   color: #ffffff;
 }
@@ -93,4 +97,14 @@ main {
 .guide-text-npc {
   font-family: 'FontinSC';
   color: #ffff00;
+}
+
+.guide-text-gem {
+  font-family: 'FontinSC';
+  color: #1ba29b;
+}
+
+.guide-text-rare {
+  font-family: 'FontinSC';
+  color: #ff7;
 }

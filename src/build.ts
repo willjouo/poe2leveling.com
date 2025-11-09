@@ -1,9 +1,12 @@
-import { writeFile } from "fs/promises";
+import { writeFile, readFile, rm, mkdir, cp } from "fs/promises";
+import { build } from 'esbuild';
+import * as minify from 'html-minifier-terser';
 
-const { readFile } = require("fs/promises");
 const { join } = require("path");
 
 interface Guide {
+  id: string;
+  name: string;
   zones: GuideZone[];
 }
 
@@ -21,7 +24,7 @@ interface GuideStep {
   firstChar?: boolean;
 }
 
-function analyseFile(content: string): Guide {
+function analyseFile(actId: string, actName: string, content: string): Guide {
   const lines = content.replace(/\r\n/g, '\n').split('\n');
   const steps = [];
 
@@ -80,7 +83,7 @@ function analyseFile(content: string): Guide {
     }
 
     // Content
-    const validType = ['tp', 'kill', 'use', 'find', 'exit', 'travel', 'loot', 'npc', 'wp'];
+    const validType = ['tp', 'kill', 'use', 'find', 'exit', 'travel', 'loot', 'npc', 'wp', 'info'];
     const validFlags = ['opt', 'l0.3', 'firstchar'];
     const allFlags = [...validType, ...validFlags];
     const flags = line.substring(0, typeIndex).trim().split(',');
@@ -113,31 +116,33 @@ function analyseFile(content: string): Guide {
     steps.push(currentStep);
   }
 
-  return { zones: steps };
+  return { id: actId, name: actName, zones: steps };
 }
 
-async function renderPage(guides: { [key: string]: Guide }) {
-  let output = await readFile(join(__dirname, 'template.html'), 'utf8');
+async function renderPage(guides: { [key: string]: Guide }): Promise<string> {
+  let output = await readFile(join(__dirname, 'assets/template.html'), 'utf8');
   for (let id in guides) {
     output = output.replace(`{{${id}}}`, renderFile(guides[id]));
   }
-  await writeFile(join(__dirname, 'output.html'), output, 'utf8');
+  return output;
 }
 
-function renderFile(content: Guide) {
-  return `<div class="guide-chapter">
+function renderFile(content: Guide): string {
+  return `
+  <h2 class="guide-chapter-title">${content.name}</h2>
+  <div data-act="${content.id}" class="guide-chapter">
     ${content.zones.map(z => renderZone(z)).join('')}
   </div>`;
 }
 
-function renderZone(zone: GuideZone) {
+function renderZone(zone: GuideZone): string {
   return `<div class="guide-zone guide-zone-${zone.type}">
     <div class="guide-zone-name">${zone.name}</div>
     <div class="guide-zone-steps">${zone.steps.map(s => renderSingleStep(s)).join('')}</div>
   </div>`;
 }
 
-function renderSingleStep(step: GuideStep) {
+function renderSingleStep(step: GuideStep): string {
   const extra = [];
   if (step.optional) {
     extra.push('(Optional)');
@@ -158,8 +163,58 @@ function renderText(text: string): string {
 }
 
 (async () => {
-  const act1 = analyseFile(await readFile(join(__dirname, 'act1.md'), 'utf8'));
-  const act2 = analyseFile(await readFile(join(__dirname, 'act2.md'), 'utf8'));
-  const act3 = analyseFile(await readFile(join(__dirname, 'act3.md'), 'utf8'));
-  renderPage({ act1, act2, act3 });
+  // Production flag
+  const isProd = process.argv.includes('--production');
+  process.env.NODE_ENV = isProd ? 'production' : 'development';
+  console.log('Building in production:', isProd);
+
+  // Folder
+  console.log('Creating/cleaning dist folder...');
+  await rm(join(__dirname, '../dist'), { recursive: true, force: true });
+  await mkdir(join(__dirname, '../dist'), { recursive: true });
+
+  // Guides
+  console.log('Parsing guides...');
+  const act1 = analyseFile('act1', 'Act 1', await readFile(join(__dirname, 'assets/content/act1.md'), 'utf8'));
+  const act2 = analyseFile('act2', 'Act 2', await readFile(join(__dirname, 'assets/content/act2.md'), 'utf8'));
+  const act3 = analyseFile('act3', 'Act 3', await readFile(join(__dirname, 'assets/content/act3.md'), 'utf8'));
+  const act4 = analyseFile('act4', 'Act 4', await readFile(join(__dirname, 'assets/content/act4.md'), 'utf8'));
+  const html = await renderPage({ act1, act2, act3, act4 });
+  await writeFile(join(__dirname, '../dist/temp.html'), html, 'utf8');
+
+  // CSS & JS
+  console.log('Building frontend...');
+  const FRONTEND = [
+    { input: './public/js/client.ts', output: '../dist/assets/main.min.js' },
+    { input: './public/css/main.css', output: '../dist/assets/main.min.css' }
+  ];
+  for (let i = 0; i < FRONTEND.length; ++i) {
+    console.log(`  - ${FRONTEND[i].output}`);
+    await build({
+      absWorkingDir: __dirname,
+      entryPoints: [FRONTEND[i].input],
+      outfile: FRONTEND[i].output,
+      platform: 'browser',
+      bundle: true,
+      minify: isProd,
+      banner: {
+        js: '// Copyright',
+        css: '/* Copyright */'
+      }
+    });
+  }
+
+  // Copy public assets
+  console.log('Copying assets...');
+  await cp(join(__dirname, './assets'), join(__dirname, '../dist/assets'), { recursive: true });
+
+  // Minify index.html
+  console.log('Minifying html...');
+  const minified = await minify.minify(await readFile(join(__dirname, '../dist/temp.html'), 'utf8'), {
+    caseSensitive: false,
+    collapseWhitespace: true,
+    removeComments: true
+  });
+  await writeFile(join(__dirname, '../dist/index.html'), `${minified}`, 'utf8');
+  await rm(join(__dirname, '../dist/temp.html'));
 })();
