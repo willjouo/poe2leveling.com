@@ -197,6 +197,7 @@ function renderText(text: string): string {
       platform: 'browser',
       bundle: true,
       minify: isProd,
+      external: ['*.ttf'],
       banner: {
         js: '// Copyright',
         css: '/* Copyright */'
@@ -206,7 +207,7 @@ function renderText(text: string): string {
 
   // Copy public assets
   console.log('Copying assets...');
-  await cp(join(__dirname, './assets'), join(__dirname, '../dist/assets'), { recursive: true });
+  await cp(join(__dirname, './public/assets'), join(__dirname, '../dist/assets'), { recursive: true });
 
   // Minify index.html
   console.log('Minifying html...');

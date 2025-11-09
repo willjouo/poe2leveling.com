@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "main": "build.js",
   "scripts": {
-    "build": "ts-node ./build.ts"
+    "build": "ts-node ./src/build.ts"
   },
   "repository": {
     "type": "git",
