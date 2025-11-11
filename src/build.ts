@@ -17,7 +17,7 @@ interface GuideZone {
 }
 
 interface GuideStep {
-  type: 'tp' | 'kill' | 'use' | 'find' | 'exit' | 'travel' | 'loot' | 'npc';
+  type: 'tp' | 'kill' | 'use' | 'find' | 'exit' | 'travel' | 'loot' | 'npc' | 'info';
   text: string;
   optional?: boolean;
   league?: boolean;
@@ -119,19 +119,25 @@ function analyseFile(actId: string, actName: string, content: string): Guide {
   return { id: actId, name: actName, zones: steps };
 }
 
-async function renderPage(guides: { [key: string]: Guide }): Promise<string> {
-  let output = await readFile(join(__dirname, 'assets/template.html'), 'utf8');
-  for (let id in guides) {
-    output = output.replace(`{{${id}}}`, renderFile(guides[id]));
+async function renderPage(guides: Guide[]): Promise<string> {
+  const output = await readFile(join(__dirname, 'assets/template.html'), 'utf8');
+  const buttons = [];
+  const content = [];
+  for (let i = 0; i < guides.length; ++i) {
+    const guide = guides[i];
+    buttons.push(`<button data-act="${guide.id}" class="${i === 0 ? 'selected' : ''}">${guide.name}</button>`);
+    content.push(renderFile(guide, i === 0));
   }
-  return output;
+  return output.replace('{{actbuttons}}', buttons.join('')).replace('{{actcontent}}', content.join(''));
 }
 
-function renderFile(content: Guide): string {
+function renderFile(content: Guide, visible: boolean): string {
   return `
-  <h2 class="guide-chapter-title">${content.name}</h2>
-  <div data-act="${content.id}" class="guide-chapter">
-    ${content.zones.map(z => renderZone(z)).join('')}
+  <div data-act="${content.id}"${visible ? '' : ' style="display: none"'}>
+    <h2 class="guide-chapter-title">${content.name}</h2>
+    <div class="guide-chapter">
+      ${content.zones.map(z => renderZone(z)).join('')}
+    </div>
   </div>`;
 }
 
@@ -179,7 +185,10 @@ function renderText(text: string): string {
   const act2 = analyseFile('act2', 'Act 2', await readFile(join(__dirname, 'assets/content/act2.md'), 'utf8'));
   const act3 = analyseFile('act3', 'Act 3', await readFile(join(__dirname, 'assets/content/act3.md'), 'utf8'));
   const act4 = analyseFile('act4', 'Act 4', await readFile(join(__dirname, 'assets/content/act4.md'), 'utf8'));
-  const html = await renderPage({ act1, act2, act3, act4 });
+  const i1 = analyseFile('i1', 'Interlude 1', await readFile(join(__dirname, 'assets/content/i1.md'), 'utf8'));
+  const i2 = analyseFile('i2', 'Interlude 2', await readFile(join(__dirname, 'assets/content/i2.md'), 'utf8'));
+  const i3 = analyseFile('i3', 'Interlude 3', await readFile(join(__dirname, 'assets/content/i3.md'), 'utf8'));
+  const html = await renderPage([act1, act2, act3, act4, i1, i2, i3]);
   await writeFile(join(__dirname, '../dist/temp.html'), html, 'utf8');
 
   // CSS & JS
@@ -197,7 +206,7 @@ function renderText(text: string): string {
       platform: 'browser',
       bundle: true,
       minify: isProd,
-      external: ['*.ttf'],
+      external: ['*.ttf', '*.jpg'],
       sourcemap: isProd,
       banner: {
         js: '// Copyright',

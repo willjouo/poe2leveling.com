@@ -42,10 +42,10 @@
 <body>
   <main>
     <h1>PoE Campaign Guide</h1>
-    {{act1}}
-    {{act2}}
-    {{act3}}
-    {{act4}}
+    <div id="selector">
+      {{actbuttons}}
+    </div>
+    {{actcontent}}
     <div id="streamers-message" style="display: none"></div>
     <div id="streamers-online" class="streamers"></div>
     <div id="streamers-offline" class="streamers"></div>
@@ -55,7 +55,7 @@
       href="https://www.twitch.tv/willongshow" target="_blank" rel="noopener noreferer">Willong</a> | No cookie (<a
       href="/assets/tos.txt">Privacy Policy</a>).
   </footer>
-  <script src="/assets/home.min.js"></script>
+  <script src="assets/main.min.js"></script>
 </body>
 
 </html>

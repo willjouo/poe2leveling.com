@@ -59,6 +59,7 @@ tp
 
 # Kedge Bay
 
+info: This island is fully optional
 loot,opt: Find and loot the [item:Dead Man's Chest]
 exit: Enter [zone:Journey's End]
 
@@ -94,3 +95,32 @@ npc: Talk to [npc:Navali] to get the [item:Tattoo]
 info: This zone will contain the third way to get ascendency points in a future game version
 tp
 
+# Plunder's Point
+
+info: This island is optional and available when you have all four torn map pieces. You have to talk to [npc:Makuro] with the "Map treasure" lines to unlock the island.
+npc: Talk to [npc:Danning]
+kill: Do the expedition encounter by placing explosives
+tp
+
+# Arasthas
+
+kill: Talk to [npc:Missionari Lorandis], follow him, get out and destroy the shield
+loot,opt: Loot the [entity:Evening Bell] and [entity:Morning Bell] to loot currency items
+kill: Kill [boss:Torvian, Hand of the Saviour] (bait the rock throws to the NPCs)
+exit: Enter the Excavation
+
+# Arasthas - Excavation
+
+kill: Kill [boss:Benedictus, First Heral of Utopia]
+npc: Continue for lore then talk to [npc:The Hooded One]
+tp
+
+# Ngakanu
+
+exit: Enter [zone:Heart of the Tribe]
+
+# Ngakanu - Heart of the Tribe
+
+kill: Kill [boss:Tavaki]
+npc: Talk to [npc:Tavaki]
+tp
