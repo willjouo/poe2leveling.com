@@ -125,7 +125,7 @@ async function renderPage(guides: Guide[]): Promise<string> {
   const content = [];
   for (let i = 0; i < guides.length; ++i) {
     const guide = guides[i];
-    buttons.push(`<button data-act="${guide.id}" class="${i === 0 ? 'selected' : ''}">${guide.name}</button>`);
+    buttons.push(`<li><a href="#${guide.id}">${guide.name}</a></li>`);
     content.push(renderFile(guide, i === 0));
   }
   return output.replace('{{actbuttons}}', buttons.join('')).replace('{{actcontent}}', content.join(''));
@@ -133,18 +133,16 @@ async function renderPage(guides: Guide[]): Promise<string> {
 
 function renderFile(content: Guide, visible: boolean): string {
   return `
-  <div data-act="${content.id}"${visible ? '' : ' style="display: none"'}>
-    <h2 class="guide-chapter-title">${content.name}</h2>
-    <div class="guide-chapter">
-      ${content.zones.map(z => renderZone(z)).join('')}
-    </div>
-  </div>`;
+  <details id="${content.id}"${visible ? ' open' : ''}>
+    <summary><h2 class="guide-chapter-title">${content.name}</h2></summary>
+    ${content.zones.map(z => renderZone(z)).join('')}
+  </details>`;
 }
 
 function renderZone(zone: GuideZone): string {
   return `<div class="guide-zone guide-zone-${zone.type}">
-    <div class="guide-zone-name">${zone.name}</div>
-    <div class="guide-zone-steps">${zone.steps.map(s => renderSingleStep(s)).join('')}</div>
+    <h3>${zone.name}</h3>
+    <ul>${zone.steps.map(s => renderSingleStep(s)).join('')}</ul>
   </div>`;
 }
 
@@ -159,7 +157,7 @@ function renderSingleStep(step: GuideStep): string {
   else if (step.firstChar) {
     extra.push('(First character)');
   }
-  return `<div class="guide-step guide-step-${step.type}"><img class="guide-step-icon" src="assets/type-${step.type}.svg" alt="Step type: ${step.type}">${extra.length > 0 ? `${extra.join('')} ` : ''}${renderText(step.text)}</div>`;
+  return `<li class="guide-step-${step.type}"><img class="guide-step-icon" src="assets/type-${step.type}.svg" alt="Step type: ${step.type}">${extra.length > 0 ? `${extra.join('')} ` : ''}${renderText(step.text)}</li>`;
 }
 
 function renderText(text: string): string {

@@ -1,22 +1,17 @@
 (() => {
   document.addEventListener('DOMContentLoaded', () => {
     document.body.addEventListener('click', (ev: MouseEvent) => {
-      const target = (ev.target as HTMLElement).closest('[data-act]');
+      const target = (ev.target as HTMLElement).closest('a[href^="#"]');
       if (target === null) {
         return;
       }
 
-      const act = (target as HTMLElement).dataset.act;
-      document.querySelectorAll('div[data-act]').forEach((el: HTMLElement) => {
-        const selected = el.dataset.act === act;
-        el.style.display = selected ? 'block' : 'none';
-        if (selected) {
-          (document.querySelector(`button[data-act="${el.dataset.act}"]`) as HTMLElement).classList.add('selected');
-        }
-        else {
-          (document.querySelector(`button[data-act="${el.dataset.act}"]`) as HTMLElement).classList.remove('selected');
-        }
-      });
+      const id = target.getAttribute('href').substring(1);
+      const details = document.getElementById(id) as HTMLDetailsElement;
+      if (!details.open) {
+        details.open = true;
+      }
+      details.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
 })();
