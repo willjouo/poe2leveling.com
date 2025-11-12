@@ -215,7 +215,7 @@ function renderText(text: string): string {
 
   // Copy public assets
   console.log('Copying assets...');
-  await cp(join(__dirname, './public/assets'), join(__dirname, '../dist/assets'), { recursive: true });
+  await cp(join(__dirname, './public/root'), join(__dirname, '../dist'), { recursive: true });
 
   // Minify index.html
   if (isProd) {
