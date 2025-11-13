@@ -2,8 +2,6 @@
 
 TODO:
 
-- ligne contact
-- footer / legal /privacy etc
 - pub / analytics
 - mobile font size
 - + revoir acts

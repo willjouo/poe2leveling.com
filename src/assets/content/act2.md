@@ -1,7 +1,7 @@
 # Vastriri Outskirts
 
 npc
-kill: Kill Rathbreaker
+kill: Kill [boss:Rathbreaker]
 tp
 
 # Camp
@@ -9,37 +9,37 @@ tp
 npc
 exit: Enter The Adura Caravan
 npc
-travel: Travel to Mawdun Quarry
+travel: Travel to [zone:Mawdun Quarry]
 
 # Mawdun Quarry
 
-exit: Enter Mawdun Mines (follow checkpoints)
+exit: Enter [zone:Mawdun Mines] (follow checkpoints)
 
 # Mawdun Mines
 
-kill: Kill Rudja
+kill: Kill [boss:Rudja]
 npc
 tp
 
 # Caravan
 
 npc: Talk to NPC near the desert map
-travel: Travel to Halani Gates
+travel: Travel to [zone:Halani Gates]
 npc: Exit to talk to NPC near gates
 npc: Enter Caravan and talk to NPCs near desert map
-travel: Travel to Traitor's Passage
+travel: Travel to [zone:Traitor's Passage]
 npc
 
 # Traitor's Passage
 
-kill: Kill Basala (near papers)
-loot: Loot the Bell Chest, in a dead end with gold on ground
-exit: Enter Halini Gates (follow the stairs up)
+kill: Kill [boss:Basala] (near papers)
+loot: Loot the [entity:Bell Chest], in a dead end with gold on ground
+exit: Enter [zone:Halini Gates] (follow the stairs up)
 
 # Halini Gates
 
 kill,opt: Kill the boss in the middle near checkpoint
-kill: Kill Jamanra
+kill: Kill [boss:Jamanra]
 exit: Take the stairs and go to the bottom right to the checkpoint
 tp
 
@@ -48,13 +48,13 @@ tp
 npc
 travel: Trial of Sekhemas, take waypoint and do the trial if you can
 npc
-travel: Mastodon Badlands
+travel: Travel to [zone:Mastodon Badlands]
 
 # Mastodon Badlands
 
-loot,opt: Loot the Shrine of Bones (near a checkpoint)
-exit,l0.3: Enter the Lightless Passage, find the Well of Souls, take waypoint and tp back
-exit: Enter Bone Pits
+loot,opt: Loot the [entity:Shrine of Bones] (near a checkpoint)
+exit,l0.3: Enter the [zone:Lightless Passage], find the [entity:Well of Souls], take waypoint and tp back
+exit: Enter [zone:Bone Pits]
 
 # Bone Pits
 
@@ -65,7 +65,7 @@ tp
 # Caravan
 
 npc
-travel: Keth
+travel: Travel to [zone:Keth]
 
 # Keth
 
