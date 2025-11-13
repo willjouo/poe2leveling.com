@@ -1,11 +1,12 @@
-# poe2-leveling.com
+# poe2leveling.com
 
 TODO:
 
-- ligne changelog
-- ligne updated
-- footer
-- pub
+- ligne contact
+- footer / legal /privacy etc
+- pub / analytics
+- mobile font size
+- + revoir acts
 
 Promo:
 

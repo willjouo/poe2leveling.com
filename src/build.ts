@@ -1,170 +1,8 @@
-import { writeFile, readFile, rm, mkdir, cp, rename } from "fs/promises";
+import { readFile, rm, mkdir, cp } from "fs/promises";
 import { build } from 'esbuild';
-import * as minify from 'html-minifier-terser';
-
-const { join } = require("path");
-
-interface Guide {
-  id: string;
-  name: string;
-  zones: GuideZone[];
-}
-
-interface GuideZone {
-  type: 'town' | 'zone';
-  name: string;
-  steps: GuideStep[];
-}
-
-interface GuideStep {
-  type: 'tp' | 'kill' | 'use' | 'find' | 'exit' | 'travel' | 'loot' | 'npc' | 'info';
-  text: string;
-  optional?: boolean;
-  league?: boolean;
-  firstChar?: boolean;
-}
-
-function analyseFile(actId: string, actName: string, content: string): Guide {
-  const lines = content.replace(/\r\n/g, '\n').split('\n');
-  const steps = [];
-
-  let currentStep: GuideZone | null = null;
-  for (let i = 0; i < lines.length; ++i) {
-    const line = lines[i].trim();
-    if (line.length === 0) {
-      continue;
-    }
-
-    // Headers
-    if (line.startsWith('# ')) {
-      if (currentStep !== null) {
-        steps.push(JSON.parse(JSON.stringify(currentStep)));
-      }
-
-      let name = line.substring(2);
-      const type = name.startsWith('town: ') ? 'town' : 'zone';
-      if (type === 'town') {
-        name = name.substring(6);
-      }
-      currentStep = {
-        type,
-        name,
-        steps: []
-      };
-      continue;
-    }
-
-    // Lines
-    if (currentStep === null) {
-      console.error('Zone steps before header!');
-      process.exit(1);
-    }
-    const typeIndex = line.indexOf(':');
-
-    // Single line without text
-    if (typeIndex === -1) {
-      if (line === 'npc') {
-        currentStep.steps.push({
-          type: 'npc',
-          text: 'Talk to NPCs'
-        });
-      }
-      else if (line === 'tp') {
-        currentStep.steps.push({
-          type: 'tp',
-          text: 'Teleport back to town'
-        });
-      }
-      else {
-        console.error('Unknow type: ' + line);
-        process.exit(1);
-      }
-      continue;
-    }
-
-    // Content
-    const validType = ['tp', 'kill', 'use', 'find', 'exit', 'travel', 'loot', 'npc', 'wp', 'info'];
-    const validFlags = ['opt', 'l0.3', 'firstchar'];
-    const allFlags = [...validType, ...validFlags];
-    const flags = line.substring(0, typeIndex).trim().split(',');
-    const content = line.substring(typeIndex + 1).trim();
-    if (!flags.every(f => allFlags.includes(f))) {
-      console.error('There is an unknow flags in this: ' + flags);
-      process.exit(1);
-    }
-    if (!flags.some(f => validType.includes(f))) {
-      console.error('No valid type in ' + flags);
-      process.exit(1);
-    }
-    const step: GuideStep = {
-      type: (validType.find(t => flags.includes(t)) as any),
-      text: content
-    };
-    if (flags.includes('opt')) {
-      step.optional = true;
-    }
-    if (flags.includes('l0.3')) {
-      step.league = true;
-    }
-    if (flags.includes('firstchar')) {
-      step.firstChar = true;
-    }
-    currentStep.steps.push(step);
-  }
-
-  if (currentStep !== null) {
-    steps.push(currentStep);
-  }
-
-  return { id: actId, name: actName, zones: steps };
-}
-
-async function renderPage(guides: Guide[]): Promise<string> {
-  const output = await readFile(join(__dirname, 'assets/template.html'), 'utf8');
-  const buttons = [];
-  const content = [];
-  for (let i = 0; i < guides.length; ++i) {
-    const guide = guides[i];
-    buttons.push(`<li><a href="#${guide.id}">${guide.name}</a></li>`);
-    content.push(renderFile(guide, i === 0));
-  }
-  return output.replace('{{actbuttons}}', buttons.join('')).replace('{{actcontent}}', content.join(''));
-}
-
-function renderFile(content: Guide, visible: boolean): string {
-  return `
-  <details id="${content.id}"${visible ? ' open' : ''}>
-    <summary><h2 class="guide-chapter-title">${content.name}</h2></summary>
-    ${content.zones.map(z => renderZone(z)).join('')}
-  </details>`;
-}
-
-function renderZone(zone: GuideZone): string {
-  return `<div class="guide-zone guide-zone-${zone.type}">
-    <h3>${zone.name}</h3>
-    <ul>${zone.steps.map(s => renderSingleStep(s)).join('')}</ul>
-  </div>`;
-}
-
-function renderSingleStep(step: GuideStep): string {
-  const extra = [];
-  if (step.optional) {
-    extra.push('(Optional)');
-  }
-  else if (step.league) {
-    extra.push('(Current league)');
-  }
-  else if (step.firstChar) {
-    extra.push('(First character)');
-  }
-  return `<li class="guide-step-${step.type}"><img class="guide-step-icon" src="assets/type-${step.type}.svg" alt="Step type: ${step.type}">${extra.length > 0 ? `${extra.join('')} ` : ''}${renderText(step.text)}</li>`;
-}
-
-function renderText(text: string): string {
-  return text.replace(/\[(.*?):(.*?)\]/g, (match: string, type: string, text: string) => {
-    return `<span class="guide-text-${type}">${text}</span>`;
-  })
-}
+import { renderFullPage } from "./pageRender";
+import { join } from "path";
+import { getGuideContent } from "./guideRender";
 
 (async () => {
   // Production flag
@@ -177,17 +15,60 @@ function renderText(text: string): string {
   await rm(join(__dirname, '../dist'), { recursive: true, force: true });
   await mkdir(join(__dirname, '../dist'), { recursive: true });
 
-  // Guides
-  console.log('Parsing guides...');
-  const act1 = analyseFile('act1', 'Act 1', await readFile(join(__dirname, 'assets/content/act1.md'), 'utf8'));
-  const act2 = analyseFile('act2', 'Act 2', await readFile(join(__dirname, 'assets/content/act2.md'), 'utf8'));
-  const act3 = analyseFile('act3', 'Act 3', await readFile(join(__dirname, 'assets/content/act3.md'), 'utf8'));
-  const act4 = analyseFile('act4', 'Act 4', await readFile(join(__dirname, 'assets/content/act4.md'), 'utf8'));
-  const i1 = analyseFile('i1', 'Interlude 1', await readFile(join(__dirname, 'assets/content/i1.md'), 'utf8'));
-  const i2 = analyseFile('i2', 'Interlude 2', await readFile(join(__dirname, 'assets/content/i2.md'), 'utf8'));
-  const i3 = analyseFile('i3', 'Interlude 3', await readFile(join(__dirname, 'assets/content/i3.md'), 'utf8'));
-  const html = await renderPage([act1, act2, act3, act4, i1, i2, i3]);
-  await writeFile(join(__dirname, '../dist/temp.html'), html, 'utf8');
+  // Render legal
+  await renderFullPage({
+    outputFile: join(__dirname, '../dist/index.html'),
+    minify: isProd,
+    vars: {
+      siteName: 'PoE 2 Leveling',
+      author: 'PoE 2 Leveling',
+      pageTitle: 'PoE 2 Leveling Guide - Fast Acts 1-4 & Campaign Walkthrough',
+      pageDescription: 'Path of Exile 2 Leveling Guide - full Acts 1-4 walkthrough. Fast, simple, zone-by-zone steps to level efficiently and never miss key quests or items.',
+      socialTitle: 'PoE 2 Leveling Guide - Fast Acts 1-4 Campaign Walkthrough',
+      socialDescription: 'Fast and minimal Path of Exile 2 Acts 1-4 leveling guide. Clear objectives, no fluff.',
+      url: 'https://poe2leveling.com/',
+      ldjson: `<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "Path of Exile 2 Leveling Guide (Acts 1-4)",
+    "description": "Fast, minimal Path of Exile 2 leveling guide covering all Acts 1-4 and interludes. Step-by-step walkthrough designed for efficient campaign progression.",
+    "totalTime": "PT15H"
+  }
+  </script>`,
+      content: await getGuideContent()
+    }
+  });
+  await renderFullPage({
+    outputFile: join(__dirname, '../dist/legal.html'),
+    minify: isProd,
+    vars: {
+      siteName: 'PoE 2 Leveling',
+      author: 'PoE 2 Leveling',
+      pageTitle: 'Terms of Use | Path of Exile 2 Leveling Guide',
+      pageDescription: 'Read the terms of use for poe2leveling.com — the minimal, fast Path of Exile 2 campaign guide. Learn about usage rights and limitations.',
+      socialTitle: 'Terms of Use - Path of Exile 2 Leveling Guide',
+      socialDescription: 'Review the terms of use for poe2leveling.com. Learn about permitted use and content ownership for this Path of Exile 2 leveling guide.',
+      url: 'https://poe2leveling.com/legal.html',
+      ldjson: '',
+      content: await readFile(join(__dirname, 'assets/legal.html'), 'utf8')
+    }
+  });
+  await renderFullPage({
+    outputFile: join(__dirname, '../dist/privacy.html'),
+    minify: isProd,
+    vars: {
+      siteName: 'PoE 2 Leveling',
+      author: 'PoE 2 Leveling',
+      pageTitle: 'Privacy Policy | Path of Exile 2 Leveling Guide',
+      pageDescription: 'Read how poe2leveling.com handles analytics and user privacy.',
+      socialTitle: 'Privacy Policy - Path of Exile 2 Leveling Guide',
+      socialDescription: 'Read how poe2leveling.com handles analytics and user privacy.',
+      url: 'https://poe2leveling.com/privacy.html',
+      ldjson: '',
+      content: await readFile(join(__dirname, 'assets/privacy.html'), 'utf8')
+    }
+  });
 
   // CSS & JS
   console.log('Building frontend...');
@@ -216,20 +97,4 @@ function renderText(text: string): string {
   // Copy public assets
   console.log('Copying assets...');
   await cp(join(__dirname, './public/root'), join(__dirname, '../dist'), { recursive: true });
-
-  // Minify index.html
-  if (isProd) {
-    console.log('Minifying html...');
-    const minified = await minify.minify(await readFile(join(__dirname, '../dist/temp.html'), 'utf8'), {
-      caseSensitive: false,
-      collapseWhitespace: true,
-      removeComments: true
-    });
-    await writeFile(join(__dirname, '../dist/index.html'), `${minified}`, 'utf8');
-    await rm(join(__dirname, '../dist/temp.html'));
-  }
-  else {
-    await rename(join(__dirname, '../dist/temp.html'), join(__dirname, '../dist/index.html'));
-
-  }
 })();

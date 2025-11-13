@@ -5,71 +5,46 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="index, follow">
-  <title>PoE 2 Leveling Guide - Fast Acts 1-4 & Campaign Walkthrough</title>
+  <title>{{pageTitle}}</title>
 
   <!-- generic -->
-  <meta name="description"
-    content="Path of Exile 2 Leveling Guide - full Acts 1-4 walkthrough. Fast, simple, zone-by-zone steps to level efficiently and never miss key quests or items.">
+  <meta name="description" content="{{pageDescription}}">
+  <link rel="canonical" href="{{url}}">
+  <meta name="author" content="{{author}}">
 
   <!-- icons -->
   <link rel="icon" type="image/png" href="/assets/favicon-96x96.png" sizes="96x96" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="shortcut icon" href="/assets/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
-  <meta name="apple-mobile-web-app-title" content="PoE 2 Leveling" />
+  <meta name="apple-mobile-web-app-title" content="{{siteName}}" />
   <link rel="manifest" href="/assets/site.webmanifest" />
 
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="PoE 2 Leveling Guide - Fast Acts 1-4 Campaign Walkthrough">
-  <meta property="og:description"
-    content="Fast and minimal Path of Exile 2 Acts 1-4 leveling guide. Clear objectives, no fluff.">
-  <meta property="og:url" content="https://poe2leveling.com/">
-  <meta property="og:image" content="https://poe2leveling.com/assets/poe2-leveling-guide-preview.jpg">
+  <meta property="og:title" content="{{socialTitle}}">
+  <meta property="og:description" content="{{socialDescription}}">
+  <meta property="og:url" content="{{url}}">
+  <meta property="og:site_name" content="{{siteName}}">
+  <meta property="og:image" content="https://poe2leveling.com/assets/card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="PoE 2 Leveling Guide - Fast Acts 1-4 Campaign Walkthrough">
-  <meta name="twitter:description"
-    content="Fast and minimal Path of Exile 2 Acts 1-4 leveling guide. Clear objectives, no fluff.">
-  <meta name="twitter:image" content="https://poe2leveling.com/assets/poe2-leveling-guide-preview.jpg">
+  <meta name="twitter:title" content="{{socialTitle}}">
+  <meta name="twitter:description" content="{{socialDescription}}">
+  <meta name="twitter:image" content="https://poe2leveling.com/assets/card.jpg">
 
   <!-- Google SEO -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "HowTo",
-    "name": "Path of Exile 2 Leveling Guide (Acts 1-4)",
-    "description": "Fast, minimal Path of Exile 2 leveling guide covering all Acts 1-4 and interludes. Step-by-step walkthrough designed for efficient campaign progression.",
-    "totalTime": "PT15H"
-  }
-  </script>
+  {{ldjson}}
 
   <!-- assets -->
   <link rel="stylesheet" href="/assets/main.min.css">
 </head>
 
 <body>
-  <header>
-    <h1>
-      Path of Exile 2 Leveling Guide
-      <span class="h1-subtitle">Acts 1-4 & Interludes - Step-by-Step Campaign Walkthrough</span>
-    </h1>
-    <p>This is a fast and minimal Path of Exile 2 leveling guide designed for players who want a clear zone-by-zone
-      walkthrough without fluff. Each act lists the key objectives, quest items, and optional areas so you can progress
-      efficiently through the campaign.</p>
-  </header>
-  <h2 class="header-toc">Table of Contents</h2>
-  <nav>
-    <ul id="selector">
-      {{actbuttons}}
-    </ul>
-  </nav>
-  <main>
-    {{actcontent}}
-  </main>
-  <footer></footer>
-  <script src="/assets/main.min.js"></script>
+  {{content}}
 </body>
 
 </html>
