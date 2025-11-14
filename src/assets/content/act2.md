@@ -1,152 +1,152 @@
 # Vastriri Outskirts
 
-npc
+npc: Talk to [npc:The Hooded One]
 kill: Kill [boss:Rathbreaker]
-tp
+tp: Teleport back to the start of the zone
+npc: Talk to [npc:Zarka]
+exit: Enter [zone:The Ardura Caravan]
 
-# Camp
+# town: The Ardura Caravan
 
-npc
-exit: Enter The Adura Caravan
-npc
-travel: Travel to [zone:Mawdun Quarry]
+npc: Talk to [npc:The Hooded One] and to [npc:Sekhema Asala] two times
+travel: Use the [entity:Desert Map] to travel to [zone:The Halani Gates]
+npc: Enter [zone:The Halani Gates] and talk to [npc:Sekhema Asala]
+npc: Go back in [zone:The Ardura Caravan] and talk to [npc:Sekhema Asala]
+travel: Use the [entity:Desert Map] to travel to [zone:Mawdun Quarry] and enter it
 
 # Mawdun Quarry
 
-exit: Enter [zone:Mawdun Mines] (follow checkpoints)
+loot,opt: Loot [entity:Faridun War Cache] near a checkpoint for an [entity:Artificer's Orb]
+exit: Enter [zone:Mawdun Mine] (follow checkpoints)
 
-# Mawdun Mines
+# Mawdun Mine
 
 kill: Kill [boss:Rudja]
-npc
+npc: Talk to [npc:Risu] in the cage
 tp
 
-# Caravan
+# town: The Ardura Caravan
 
-npc: Talk to NPC near the desert map
-travel: Travel to [zone:Halani Gates]
-npc: Exit to talk to NPC near gates
-npc: Enter Caravan and talk to NPCs near desert map
+npc: Talk to [npc:Risu] and [npc:Sekhema Asala] near the desert map
 travel: Travel to [zone:Traitor's Passage]
-npc
 
 # Traitor's Passage
 
-kill: Kill [boss:Basala] (near papers)
-loot: Loot the [entity:Bell Chest], in a dead end with gold on ground
-exit: Enter [zone:Halini Gates] (follow the stairs up)
+kill: Interact with the [entity:Ancient Seal] door and the [entity:Runic Seals] to kill and loot [boss:Balbala]
+loot,opt: Loot the [entity:Bell Chest] in a dead end with gold on ground for random loots
+exit: Enter [zone:The Halini Gates] (follow the stairs up)
 
-# Halini Gates
+# The Halini Gates
 
-kill,opt: Kill the boss in the middle near checkpoint
+npc: Summon [npc:Asala] to open the gates
+kill,opt: Kill the rare in the middle near checkpoint for random loots
 kill: Kill [boss:Jamanra]
-exit: Take the stairs and go to the bottom right to the checkpoint
+exit: Take the stairs and search the checkpoint
 tp
 
-# Caravan
+# town: The Ardura Caravan
 
-npc
-travel: Trial of Sekhemas, take waypoint and do the trial if you can
-npc
+npc: Talk to [npc:Shambrin], [npc:Zarka] and [npc:Sekhema Asala]
+travel: Travel to [zone:Trial of Sekhemas], take the waypoint and do the trial if you can
+tp
 travel: Travel to [zone:Mastodon Badlands]
 
 # Mastodon Badlands
 
-loot,opt: Loot the [entity:Shrine of Bones] (near a checkpoint)
-exit,l0.3: Enter the [zone:Lightless Passage], find the [entity:Well of Souls], take waypoint and tp back
-exit: Enter [zone:Bone Pits]
+loot,opt: Loot the [rare:Effigy] near a checkpoint for a [Support Gem Lvl 2]
+exit,l0.3: Enter the [zone:Lightless Passage], take the waypoint and go back
+exit: Enter [zone:The Bone Pits]
 
-# Bone Pits
+# The Bone Pits
 
-loot: Kill mobs until you get a relic
-kill: Kill and loot the boss
+loot: Kill mobs until you drop [item:Sun Clan Relic]
+kill: Kill [boss:Iktab] & [boss:Ekbab] and loot [item:Mastodon Tusks]
 tp
 
-# Caravan
+# town: The Ardura Caravan
 
-npc
+npc: Talk to [npc:Zarka]
 travel: Travel to [zone:Keth]
 
 # Keth
 
-loot: Kill mobs until you get a relic
-kill: Kill Kabala in the middle
-exit: Enter Lost City
+loot: Kill mobs until you drop [item:Kabala Clan Relic]
+loot,opt: Enter [entity:Stairs] near checkpoint for random valuable loots
+kill: Kill [boss:Kabala] and use the looted [item:Book of Specialisation] for two passive points
+exit: Enter [zone:The Lost City]
 
-# Lost City
+# The Lost City
 
-kill,opt: Kill scarabee
-loot,opt: Loot the tomb near a checkpoint
-exit: Enter Buried Shrines
+kill,opt: Kill [rare:The Ninth Treasure of Keth] near a checkpoint for random valuable loots
+loot,opt: Loot the [rare:Tomb] near a checkpoint for a [gem:Spirit Gem Lvl 7]
+exit: Enter [zone:Buried Shrines]
 
 # Buried Shrines
 
-loot,opt: Loot the sarcophage (loot uncut support gem)
-loot,opt: Make the offering event (loot a chosen ring type)
-exit: Enter the Heart of Keth
+loot,opt: Loot the guarded [entity:sarcophagus] for a [gem:Support Gem]
+loot,opt: Choose an [entity:Offering] of water/fire/lightning for corresponding ring
+exit: Enter [zone:The Heart of Keth]
 
 # The Heart of Keth
 
-kill: Kill the boss
-npc: Talk to NPC behind the boss, loot the item and talk again
+kill: Kill [boss:Azarian]
+npc: Talk to [npc:The Water Goddess] behind the boss, click on [item:Everburning Cinders] and [item:Ignite the Goddess]
 tp
 
-# Caravan
+# town: The Ardura Caravan
 
-npc: Talk to Zarka
-travel: Travel to Valley of Titans
+npc: Talk to [npc:Zarka]
+travel: Travel to [zone:Valley of the Titans]
 
-# Valley of Titans
+# Valley of the Titans
 
-loot: Find 3 ancient seals
-loot: Find the medallion and place the two relics from earlier
-exit: Enter Titan Grotto
+loot: Find three [item:Ancient Seals]
+loot: Interact with the [entity:Medallion] near the waypoint, place the two relics from earlier and choose a boon
+exit: Unlock and enter [zone:The Titan Grotto] near a checkpoint
 
-# Titan Grotto
+# The Titan Grotto
 
-kill: Kill the boss
+kill: Kill [boss:Zalmarath] and loot [item:The Flame Ruby]
 tp
 
-# Caravan
+# town: The Ardura Caravan
 
-npc: Talk to Zarka, then Asala
-travel: Travel to Sandstorm / Hilani Gates / Traitor's Passage
-loot: Use the item at the front of the caravan
-travel: Travel to Deshar (on the right)
-npc: Talk to Shambrin
-exit: Enter Deshar
+npc: Talk to [npc:Zarka] and [npc:Sekhema Asala]
+travel: Travel to [zone:Hilani Gates] but don't enter the zone
+use: [entity:Sound the Horn] at the top of the caravan
+npc: Talk to [npc:Sekhema Asala]
+travel: Travel to [zone:Deshar]
 
 # Deshar
 
-kill,opt: Kill a boss on the edge of the map (loot a trial)
-loot: Find a corpse, generally outside near a tower
-exit: Enter the Path of Mourning
+loot: Find and loot [item:Fallen Dekhara], generally near a tower
+exit: Enter [zone:Path of Mourning]
 
-# The Path of Mourning
+# Path of Mourning
 
-exit: Enter the Spires of Deshar
+exit: Enter [zone:The Spires of Deshar]
 
 # The Spires of Deshar
 
-loot: Use the shrine (+10% lightning buff)
-kill: Kill the boss
+use: Interact with [entity:Sisters of Garukhan] for +10% lightning resistance
+kill: Kill [boss:Tor Gul]
 tp
 
-# Caravan
+# town: The Ardura Caravan
 
-npc
-travel: Travel to Dreadnought
+npc: Talk to [npc:Sekhema Asala]
+travel: Travel to [zone:The Dreadnought]
 
-# Dreadnought
+# The Dreadnought
 
-exit: Enter Dreadnought Vanguard
+exit: Enter [zone:Dreadnought Vanguard]
 
 # Dreadnought Vanguard
 
-kill: Kill Jamara, The Abomination
+kill: Kill [boss:Jamara]
 tp
 
-# Caravan
+# town: The Ardura Caravan
 
-npc: Exit the caravan on top left to talk to the Hooded One
-npc: Talk to Asala
+npc: Exit the caravan on top left to talk to [npc:The Hooded One] and wait for the animation
+npc: Go back to talk to [npc:Sekhema Asala] and choose "Travel to the Sandswept Marsh"

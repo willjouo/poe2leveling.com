@@ -1,34 +1,30 @@
 # Sandswept March
 
-npc: Parler Hooded One
-kill,opt: Kill Rootredge (loot uncut skill gem lvl 9)
-loot,opt: Loot the rare basket from Orok campsite (loot lesser jeweller's orb)
-loot,opt: Loog the corpse from the hanging tree (loot a random magic ring)
-exit: Enter Ziggurat Encampment
+npc: Talk to [npc:The Hooded One]
+kill,opt: Kill [boss:Rootdredge] for a [gem:Skill Gem Lvl 9]
+loot,opt: Loot the [rare:Basket] from Orok Campsite for a [entity:Lesser Jeweller's Orb]
+loot,opt: Loot the corpse from the hanging tree for a random magic ring
+exit: Enter [zone:Ziggurat Encampment]
 
 # town: Ziggurat Encampment
-npc
-exit: Jungle Ruins (top)
+
+npc: Talk to [npc:Alva], [npc:Oswald] and [npc:The Hooded One]
+exit: Enter [zone:Jungle Ruins] on top
 
 # Jungle Ruins
 
-kill: Kill Silverfish (permanent buff)
-wp: Find waypoint near Venom Crypts
-exit: Enter Infested Barrens
+kill: Kill [boss:Silverfist] for a [item:Book of Specialisation]
+wp: Find waypoint near [zone:The Venom Crypts]
+exit: Enter [zone:Infested Barrens]
 
 # Infested Barrends
 
-npc: Find and talk to Alva and take the waypoint near her
+npc: Find and talk to [npc:Alva] and take the waypoint near her
 exit: Enter [zone:Chimera Wetlands], take waypoint and go back
 exit: Enter [zone:Azak Bog], take waypoint and go back
-tp
+tp: Teleport to [zone:Venom Crypts]
 
-# town: Ziggurat Encampment
-
-npc
-exit: Teleport to [zone:Venom Crypts]
-
-# Venom Crypts
+# The Venom Crypts
 
 loot: Find a [item:Corpse] to loot [item:Corpse-snake Venom]
 tp
@@ -36,104 +32,104 @@ tp
 # town: Ziggurat Encampment
 
 npc: Talk to [npc:Servi]
-tp: Teleport to [zone:Chimera Wetlands]
+tp: Teleport to [zone:Chimeral Wetlands]
 
-# Chimera Wetlands
+# Chimeral Wetlands
 
-exit: Enter Temple of Chaos and take the waypoint, then go back
-kill: Kill the Chimeara boss
-exit: Enter Jiquani's Machinarium behind the boss
+exit: Enter [zone:The Temple of Chaos], take the waypoint and go back (this is the second ascension zone)
+kill: Kill [boss:Xyclucian, the Chimera] and loot [item:Chimeral Inscribed Ultimatum]
+exit: Enter [zone:Jiquani's Machinarium] behind the boss
 
 # Jiquani's Machinarium
 
-npc
-loot: Loot the small core and use it on the altar next to the NPC
-loot: Loot 2 small cores to open doors
-kill: Open a door to kill Blackjaw (+10% fire res)
-exit: Open a door to enter Jiquani's Sanctum
+npc: Summon and talk to [npc:Alva]
+loot: Loot the [item:Small Soul Core] and use it on the [entity:Sone Altar] next to Alva
+loot: Loot three [item:Small Soul Cores] to open doors
+kill: Open a door to kill [boss:Blackjaw] and use [item:The Flame Core] for +10% fire res
+exit: Open a door to enter [zone:Jiquani's Sanctum]
 
 # Jiquani's Sanctum
 
-npc
-loot: Loot 2 medium cores and place them in the generators
-kill: Go back at the beginning to kill Zicoatl, and loot the soul core
-tp: Teleport to Infested Barrens
+npc: Summon and talk to [npc:Alva]
+loot: Loot two [item:Medium Soul Cores] and place them in the [item:Generators]
+kill: Go back at the beginning, click the [item:Large Soul Core], kill [boss:Zicoatly] and loot the core
+tp: Teleport to [zone:Infested Barrens]
 
 # Infested Barrens
 
-use: Use the soul core on the Stone Altar next to the waypoint
-exit: Enter Matlan Waterways
+use: Use the core on the [entity:Stone Altar] next to the waypoint
+exit: Enter [zone:The Matlan Waterways]
 
-# Matlan Waterways
+# The Matlan Waterways
 
-kill,opt: Go to the hut
-use: Continue until a big lever
+kill,opt: Go to the hut and kill the rare for random loot
+use: Use the big [entity:Canal Lever] at the end of the zone
 tp
 
 # town: Ziggurat Encampment
 
-npc: Go downstairs to talk to
-exit: Enter Drowned City behind the NPC
+npc: Go downstairs to talk to [npc:Alva]
+exit: Enter [zone:The Drowned City] on the bottom
 
-# Drowned City
+# The Drowned City
 
-kill: Survive the big encounter after the checkpoint
-exit: Find Apex of Filth, take the waypoint and go back
-exit: Find the Molten Vault, take the waypoint and go back
-tp: Teleport to Azak Bog
+exit: Find [zone:Apex of Filth], take the waypoint and go back
+exit: Find [zone:The Molten Vault], take the waypoint and go back
+tp: Teleport to [zone:Azak Bog]
 
 # Azak Bog
 
-use,opt: Activate all Flameskin rituals you encounter. It gives fire resistance and rarity for the rest of the zone
-kill: Kill Ignagduk (permanent buff 30 spirit)
-tp: Molten Vault
+npc: Summon and talk to [npc:Servi]
+use,opt: Activate [entity:Flameskin rituals] you encounter for fire resistance and rarity for the rest of the zone
+kill: Kill [boss:Ignagduk], loot the [item:Spear] and use his [item:Gemrot Skull] for +30 spirit
+tp: Teleport to [zone:The Molten Vault] if it's your first character or to town otherwise
 
-# Molten Vault
+# The Molten Vault
 
-kill: Kill the boss
+firstchar,kill: Kill [Mektul] to unlock the [item:Reforging Bench]
 tp
 
 # town: Ziggurat Encampment
 
-npc: Talk to Oswald
-tp: Teleport to Apex
+npc: Talk to [npc:Oswald]
+tp: Teleport to [zone:Apex of Filth]
 
-# Apex
+# Apex of Filth
 
-kill: Find and kill the Queen of Filth
-use,opt: If you find 3 mushrooms, use them on the cauldron for random superior flasks
+use,opt: If you find three [item:Mushrooms], use them on the [entity:Cauldron] for random superior flasks
+kill: Kill [boss:The Queen of Filth] to get [item:Temple Door Idol]
 tp
 
 # town: Ziggurat Encampment
 
-npc: Talk to the NPC downstairs
-exit: Then take the door
+npc: Talk to [npc:Alva] downstairs
+exit: Interact with the [entity:Door] behind her to enter [zone:Temple of Kopec]
 
-# Kopec
+# Temple of Kopec
 
-kill: Kill Ketzuli upstairs
-npc
+kill: Kill [boss:Ketzuli, High Priest of the Sun] upstairs
+npc: Talk to [npc:Alva] and wait for lore
 
 # town: Ziggurat Encampment
 
-use: Take the portal
-exit: Go downstairs to Utzaal
+use: Take the [entity:Gateway]
+exit: Go downstairs to enter [zone:Utzaal]
 
 # Utzaal
 
-loot,opt: Loot a big heart on magic/rare mobs. Can also drop in next zone.
-loot,opt: You can go in small doors to find idols which can be traded for gold with Oswald in town
-kill: Kill the boss
-exit: Enter Aggorat
+loot,opt: Loot [item:Sacrificial Heart] on magic/rare mobs. Can also drop in the next zone.
+loot,opt: You can go in small doors to find idols which can be traded for gold with [npc:Oswald] in town
+kill: Kill [boss:Viper Napuatzi]
+exit: Enter [zone:Aggorat]
 
 # Aggorat
 
-use: Use the [item:Sacrificial Heart] on the altar (on top right of the map) for a permanent buff
+use: Use the [item:Sacrificial Heart] on the altar (on top right of the map) and stab it with the [item:Dagger] for two passive points
 exit: Enter [zone:The Black Chambers] (on top left of the map)
 
 # The Black Chambers
 
-kill: Kill [boss:Doryani, Royal Thaumaturge]
+kill: Kill [boss:Doryani]
 loot: Wait for the loot (30 seconds)
 tp
 

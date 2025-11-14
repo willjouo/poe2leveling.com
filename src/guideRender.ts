@@ -32,6 +32,11 @@ function analyseFile(actId: string, actName: string, content: string): Guide {
       continue;
     }
 
+    // Comment
+    if (line.startsWith('//')) {
+      continue;
+    }
+
     // Headers
     if (line.startsWith('# ')) {
       if (currentStep !== null) {
