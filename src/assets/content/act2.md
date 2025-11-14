@@ -53,7 +53,7 @@ travel: Travel to [zone:Mastodon Badlands]
 
 # Mastodon Badlands
 
-loot,opt: Loot the [rare:Effigy] near a checkpoint for a [Support Gem Lvl 2]
+loot,opt: Loot the [rare:Effigy] near a checkpoint for a [gem:Support Gem Lvl 2]
 exit,l0.3: Enter the [zone:Lightless Passage], take the waypoint and go back
 exit: Enter [zone:The Bone Pits]
 

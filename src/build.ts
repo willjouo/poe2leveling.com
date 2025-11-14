@@ -86,7 +86,7 @@ import { getGuideContent } from "./guideRender";
       bundle: true,
       minify: isProd,
       external: ['*.ttf', '*.jpg'],
-      sourcemap: isProd,
+      sourcemap: !isProd,
       banner: {
         js: '// Copyright',
         css: '/* Copyright */'

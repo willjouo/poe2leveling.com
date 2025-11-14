@@ -4,6 +4,7 @@
   "main": "build.js",
   "scripts": {
     "build": "ts-node ./src/build.ts",
+    "build-prod": "ts-node ./src/build.ts --production",
     "server": "ts-node ./src/server.ts"
   },
   "repository": {

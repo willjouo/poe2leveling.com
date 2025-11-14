@@ -86,7 +86,7 @@ tp: Teleport to [zone:The Molten Vault] if it's your first character or to town 
 
 # The Molten Vault
 
-firstchar,kill: Kill [Mektul] to unlock the [item:Reforging Bench]
+firstchar,kill: Kill [boss:Mektul] to unlock the [item:Reforging Bench]
 tp
 
 # town: Ziggurat Encampment

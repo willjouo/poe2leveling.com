@@ -4,7 +4,6 @@ TODO:
 
 - pub / analytics
 - mobile font size
-- + revoir acts
 
 Promo:
 

@@ -16,15 +16,15 @@ exit: Enter [zone:The Singing Caverns]
 # Whakapanu - The Singing Caverns
 
 kill,opt: Find the [entity:Beckoning Clam], kill the rare and loot the [item:Humming Pearl]
-kill: Kill the Siren boss
-npc: Talk to the Hooded One
+kill: Kill [boss:Diamora, Song of Death]
+npc: Talk to [npc:The Hooded One]
 tp
 
 # town: Kingsmarch
 
-npc: Talk to Ange and Travel to Shoreline Hideout
-kill: Clear the Hidetout
-npc: Talk to Ange
+npc: Talk to [npc:Ange] and travel to [zone:Shoreline Hideout]
+kill: Clear the Hideout
+npc: Talk to [npc:Ange]
 
 # Shrike Island
 
