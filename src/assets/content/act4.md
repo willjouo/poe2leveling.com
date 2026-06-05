@@ -2,9 +2,10 @@
 
 npc: Talk to [npc:Doryani]
 npc: Continue and talk to [npc:Alva] to get the reward
-npc: Continue and talk to [npc:Rog] in the house
+npc: Continue and talk to [npc:Tujen] in the house
 npc: Talk to [npc:Makoru] on the boat and choose a destination
 info: This act is not linear. This section is a suggestion.
+exit: Sail to [zone:Whakapanu]
 
 # Whakapanu
 
@@ -17,21 +18,22 @@ exit: Enter [zone:The Singing Caverns]
 
 kill,opt: Find the [entity:Beckoning Clam], kill the rare and loot the [item:Humming Pearl]
 kill: Kill [boss:Diamora, Song of Death]
-npc: Talk to [npc:The Hooded One]
+npc: Talk to [npc:Matiki]
 tp
 
 # town: Kingsmarch
 
 npc: Talk to [npc:Ange] and travel to [zone:Shoreline Hideout]
-kill: Clear the Hideout
+firstchar,kill: Clear the Hideout
 npc: Talk to [npc:Ange]
+exit: Sail to [zone:Shrike Island]
 
 # Shrike Island
 
 loot,opt: Loot the [item:Corpse Nest]
 kill: Kill [boss:Scourge of the Skies]
 npc: Talk to [npc:The Hooded One]
-tp
+exit: Sail to [zone:Abandoned Prison]
 
 # Abandoned Prison
 
@@ -43,6 +45,7 @@ exit: Enter [zone:Solitary Confinement]
 
 kill: Kill [boss:The Prisoner]
 npc: Talk to [npc:The Hooded One]
+exit: Sail to [zone:Isle of Kin]
 
 # Isle of Kin
 

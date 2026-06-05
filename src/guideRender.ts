@@ -86,7 +86,7 @@ function analyseFile(actId: string, actName: string, content: string): Guide {
 
     // Content
     const validType = ['tp', 'kill', 'use', 'find', 'exit', 'travel', 'loot', 'npc', 'wp', 'info'];
-    const validFlags = ['opt', 'l0.3', 'firstchar'];
+    const validFlags = ['opt', 'league', 'firstchar'];
     const allFlags = [...validType, ...validFlags];
     const flags = line.substring(0, typeIndex).trim().split(',');
     const content = line.substring(typeIndex + 1).trim();
@@ -105,7 +105,7 @@ function analyseFile(actId: string, actName: string, content: string): Guide {
     if (flags.includes('opt')) {
       step.optional = true;
     }
-    if (flags.includes('l0.3')) {
+    if (flags.includes('league')) {
       step.league = true;
     }
     if (flags.includes('firstchar')) {

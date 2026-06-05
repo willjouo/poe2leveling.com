@@ -21,7 +21,7 @@ exit: Enter [zone:Infested Barrens]
 
 npc: Find and talk to [npc:Alva] and take the waypoint near her
 exit: Enter [zone:Chimera Wetlands], take waypoint and go back
-exit: Enter [zone:Azak Bog], take waypoint and go back
+league,exit: Enter [zone:Mystic Refuge], take waypoint and go back
 tp: Teleport to [zone:Venom Crypts]
 
 # The Venom Crypts
@@ -53,9 +53,9 @@ exit: Open a door to enter [zone:Jiquani's Sanctum]
 npc: Summon and talk to [npc:Alva]
 loot: Loot two [item:Medium Soul Cores] and place them in the [item:Generators]
 kill: Go back at the beginning, click the [item:Large Soul Core], kill [boss:Zicoatly] and loot the core
-tp: Teleport to [zone:Infested Barrens]
+tp: Teleport to [zone:Jungle Ruins]
 
-# Infested Barrens
+# Jungle Ruins
 
 use: Use the core on the [entity:Stone Altar] next to the waypoint
 exit: Enter [zone:The Matlan Waterways]
@@ -63,6 +63,8 @@ exit: Enter [zone:The Matlan Waterways]
 # The Matlan Waterways
 
 kill,opt: Go to the hut and kill the rare for random loot
+npc,opt: Find [npc:Servi] for a reward
+exit: Enter [zone:Azak Bog], take waypoint and go back
 use: Use the big [entity:Canal Lever] at the end of the zone
 tp
 
@@ -86,12 +88,20 @@ tp: Teleport to [zone:The Molten Vault] if it's your first character or to town 
 
 # The Molten Vault
 
-firstchar,kill: Kill [boss:Mektul] to unlock the [item:Reforging Bench]
+opt,item: Loot the [item:Frost core] and use it on the [entity:Stone altar] for a chest
+firstchar,kill: Find the [entity:Sluice Gate Lever], kill [boss:Mektul] to unlock the [item:Reforging Bench]
 tp
 
 # town: Ziggurat Encampment
 
 npc: Talk to [npc:Oswald]
+league,tp: Teleport to [zone:Mystic Refuge]
+
+# Mystic Refuge
+
+league,use: Find and click on the [entity:Runic Vault]
+league,npc: Summon [npc:Farrow]
+league,use: Use the [entity:Runesmithing Knowledge]
 tp: Teleport to [zone:Apex of Filth]
 
 # Apex of Filth

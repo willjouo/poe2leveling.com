@@ -12,6 +12,7 @@ exit: Enter [zone:Clearfell]
 
 # Clearfell
 
+league,npc: Find and talk to [npc:Farrow] for the league new mechanic
 kill: Kill [boss:Beira] to loot and use [item:Head of the Winter Wolf] for +10% cold resistance
 kill,opt: Enter [zone:Mud Borrows], kill [boss:The Devourer] for a [gem:Random Gem] and go back
 loot,opt: Find an [entity:Abandoned Stash] to get an [gem:Skill Gem Lvl 1]
@@ -85,7 +86,7 @@ tp: Teleport to [zone:Ogham Farmlands]
 
 # Ogham Farmlands
 
-use: Interact with [item:Una's Lute Box] in a house near a checkpoint to loot [item:Una's Lute]
+use: Interact with [item:Una's Lute Box] in a house near a checkpoint to loot [item:Una's Lute] (generally behind carts blocking the passage)
 kill,opt: Kill the rare dogs in the crop circle for a [gem:Skill Gem Lvl 4]
 exit: Enter [zone:Ogham village]
 
