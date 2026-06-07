@@ -24,8 +24,12 @@
     "@types/html-minifier-terser": "^7.0.2",
     "@types/node": "^24.10.0",
     "esbuild": "^0.26.0",
-    "express": "^5.1.0",
+    "express": "^5.2.1",
     "html-minifier-terser": "^7.2.0",
     "ts-node": "^10.9.2"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "pino": "^10.3.1"
   }
 }
