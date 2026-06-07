@@ -57,7 +57,7 @@ exit: Enter [zone:Volcanic Warrens]
 # Isle of Kin - Volcanic Warrens
 
 kill: Kill [boss:Krutog, Lord of Kin]
-npc: Click on the cage to talk to [npc:Matiki]
+npc: Talk to [npc:The Hooded One]
 tp
 
 # Kedge Bay
@@ -70,13 +70,13 @@ exit: Enter [zone:Journey's End]
 
 npc: Talk to [npc:Tujen]
 kill: Kill [boss:Captain Harlin] and loot the [item:Verisium]
-npc: Teleport at the beginning and talk to [npc:Freya Hartlin]
+npc: Take the portal and talk to [npc:Freya Hartlin]
 tp: Teleport to town
 npc: Talk to [npc:Dannig] and get [item:Versium Spikes]
 tp: Teleport back to [zone:Journey's End]
 npc: Talk to [npc:Freya Harlin]
 kill: Click on a totem, do the encounter and kill [boss:Omniphobia]
-tp
+exit: Sail to [zone:Eye of Hinekora]
 
 # Eye of Hinekora
 
