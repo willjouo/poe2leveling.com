@@ -84,11 +84,11 @@ npc: Talk to [npc:Matiki] and click on the well
 loot,opt: Loot the chest behind the waterfall for a [gem:Skill Gem Lvl 12]
 kill: Do all tests: Fire, Nature and Cold
 use: Find the Silent Hall and an altar to [entity:Pay your Respects], than talk to [npc:Navali]
-exit: Enter [zone:Hall of the Dead]
+exit: Enter [zone:Hall of the Dead] (elsewhere on the map)
 
 # Eye of Hinekora - Hall of the Dead
 
-loot: Loot the [item:Blank Tattoos] from the 3 tests
+loot: Loot the [item:Blank Tattoos] from the 3 tests and choose rewards from statues
 kill: Fight [boss:Yama the White] and loot the [item:Silver Coin]
 exit: Enter [zone:Trial of the Ancestors]
 
@@ -96,14 +96,15 @@ exit: Enter [zone:Trial of the Ancestors]
 
 npc: Talk to [npc:Navali] to get the [item:Tattoo]
 info: This zone will contain the third way to get ascendency points in a future game version
-tp
+exit: Sail to [zone:Plunder's Point]
 
 # Plunder's Point
 
-info: This island is optional and available when you have all four torn map pieces. You have to talk to [npc:Makuro] with the "Map treasure" lines to unlock the island.
+info: This island is optional and available when you have all four torn map pieces. You have to talk to [npc:Makuro] to unlock the island.
 npc: Talk to [npc:Danning]
 kill: Do the expedition encounter by placing explosives
-tp
+npc: Go in the [zone:Deserted Post] next to Danning, and talk to [npc:Farrow]
+exit: Sail to [zone:Arasthas]
 
 # Arasthas
 
@@ -117,6 +118,7 @@ exit: Enter the Excavation
 kill: Kill [boss:Benedictus, First Heral of Utopia]
 npc: Continue for lore then talk to [npc:The Hooded One]
 tp
+exit: Sail to [zone:Ngakanu]
 
 # Ngakanu
 

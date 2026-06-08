@@ -4,6 +4,9 @@ import { createServer } from "node:http";
 import { error, info, initialize, logErrorSync } from "./modules/log";
 import { fromRoot } from "./modules/root";
 import { send404 } from "./modules/renderer";
+import guideRouter from "./routes/guide";
+import { guideService } from "./modules/guides";
+import legalRouter from "./routes/legal";
 
 export class WebServer {
   private isExiting: boolean = false;
@@ -35,6 +38,9 @@ export class WebServer {
     await info(`Root folder: ${fromRoot()}`);
     await info(`[config] Loading configuration...`);
 
+    // Load/pre-render guides
+    await guideService.initialize();
+
     // Start HTTP server
     this.server = express();
     this.server.disable('x-powered-by');
@@ -55,7 +61,8 @@ export class WebServer {
     });
 
     // Non-session routes
-    this.server.use(installationRouter);
+    this.server.use(legalRouter);
+    this.server.use(guideRouter);
 
     // 404
     this.server.use((req, res, next) => {

@@ -10,6 +10,9 @@ export interface PageExtra {
 export interface PageParams {
   type: 'none' | 'guest';
   title?: string;
+  description?: string;
+  canonical?: string;
+  ldjson?: string;
   template: string;
   templateVars?: { [key: string]: string };
   extraHeader?: PageExtra[];
@@ -36,19 +39,23 @@ function renderExtras(extras: PageExtra[]): string {
 export async function renderPage(req: Request, params: PageParams): Promise<string> {
   if (params.type === 'none') {
     return await renderTemplate(params.template, {
-      extra: params.extraHeader ? renderExtras(params.extraHeader) : '',
+      pageTitle: params.title ? params.title : `PoE 2 Leveling`,
+      pageDescription: params.description ?? '',
+      url: params.canonical ?? '',
+      ldjson: params.ldjson ?? '',
+      extras: params.extraHeader ? renderExtras(params.extraHeader) : '',
       ...(params.templateVars ? params.templateVars : {})
     });
   }
   else if (params.type === 'guest') {
-    const header = await renderTemplate('auth/header', {});
+    const header = await renderTemplate('parts/header', {});
 
     const content = await renderTemplate(params.template, {
       ...(params.templateVars ? params.templateVars : {})
     });
 
-    const footer = await renderTemplate('auth/footer', {
-      extra: params.extraFooter ? renderExtras(params.extraFooter) : ''
+    const footer = await renderTemplate('parts/footer', {
+      extras: params.extraFooter ? renderExtras(params.extraFooter) : ''
     });
 
     return `${header}${content}${footer}`;
