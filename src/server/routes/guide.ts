@@ -42,7 +42,8 @@ guideRouter.get('/:id', (req, res) => {
   </script>`,
       type: 'guest',
       templateVars: {
-        guide: guide.html
+        actname: guide.name,
+        actcontent: guide.html
       }
     });
   }

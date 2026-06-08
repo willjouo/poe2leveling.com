@@ -39,6 +39,11 @@ function renderExtras(extras: PageExtra[]): string {
 export async function renderPage(req: Request, params: PageParams): Promise<string> {
   if (params.type === 'none') {
     return await renderTemplate(params.template, {
+      ...(params.templateVars ? params.templateVars : {})
+    });
+  }
+  else if (params.type === 'guest') {
+    const header = await renderTemplate('parts/header', {
       pageTitle: params.title ? params.title : `PoE 2 Leveling`,
       pageDescription: params.description ?? '',
       url: params.canonical ?? '',
@@ -46,9 +51,6 @@ export async function renderPage(req: Request, params: PageParams): Promise<stri
       extras: params.extraHeader ? renderExtras(params.extraHeader) : '',
       ...(params.templateVars ? params.templateVars : {})
     });
-  }
-  else if (params.type === 'guest') {
-    const header = await renderTemplate('parts/header', {});
 
     const content = await renderTemplate(params.template, {
       ...(params.templateVars ? params.templateVars : {})
@@ -71,6 +73,6 @@ export async function send404(req: Request, res: Response) {
   res.status(404);
   sendPage(req, res, {
     type: 'guest',
-    template: 'core/404'
+    template: '404'
   });
 }

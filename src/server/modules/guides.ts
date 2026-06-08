@@ -97,8 +97,7 @@ class GuideService {
 
       // Lines
       if (currentStep === null) {
-        console.error('Zone steps before header!');
-        process.exit(1);
+        throw new Error(`Zone steps before header at line ${i + 1}`);
       }
       const typeIndex = line.indexOf(':');
 
@@ -117,8 +116,7 @@ class GuideService {
           });
         }
         else {
-          console.error('Unknow type: ' + line);
-          process.exit(1);
+          throw new Error(`Unknown type at line ${i + 1}: ${line}`);
         }
         continue;
       }
@@ -130,12 +128,10 @@ class GuideService {
       const flags = line.substring(0, typeIndex).trim().split(',');
       const content = line.substring(typeIndex + 1).trim();
       if (!flags.every(f => allFlags.includes(f))) {
-        console.error('There is an unknow flags in this: ' + flags);
-        process.exit(1);
+        throw new Error(`Unknown flags at line ${i + 1}: ${flags}`);
       }
       if (!flags.some(f => validType.includes(f))) {
-        console.error('No valid type in ' + flags);
-        process.exit(1);
+        throw new Error(`No valid type at line ${i + 1}: ${flags}`);
       }
       const step: GuideStep = {
         type: (validType.find(t => flags.includes(t)) as any),
@@ -161,11 +157,7 @@ class GuideService {
   }
 
   private renderSingleGuide(content: Guide): string {
-    return `
-    <details id="${content.id}">
-      <summary><h2 class="guide-chapter-title">${content.name}</h2></summary>
-      ${content.zones.map(z => this.renderZone(z)).join('')}
-    </details>`;
+    return `${content.zones.map(z => this.renderZone(z)).join('')}`;
   }
 
   private renderZone(zone: GuideZone): string {

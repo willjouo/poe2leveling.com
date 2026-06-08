@@ -23,6 +23,9 @@ import { join } from "path";
     bundle: true,
     minify: isProd,
     sourcemap: !isProd,
+    // pino spawns worker threads whose paths are resolved from __dirname at
+    // runtime; bundling them breaks that lookup, so keep them external.
+    external: ['pino', 'pino-pretty', 'thread-stream'],
     banner: {
       js: '// Copyright'
     }
@@ -56,4 +59,5 @@ import { join } from "path";
   console.log('Copying assets...');
   await cp(join(__dirname, '../src/server/assets/public'), join(__dirname, '../dist/public'), { recursive: true });
   await cp(join(__dirname, '../src/server/content'), join(__dirname, '../dist/data/content'), { recursive: true });
+  await cp(join(__dirname, '../src/server/views'), join(__dirname, '../dist/data/views'), { recursive: true });
 })();

@@ -18,7 +18,7 @@ export async function renderTemplate(tpl: string, vars: Record<string, string> =
     throw new Error(`Invalid template name: ${tpl}`);
   }
   if (!(tpl in cache)) {
-    cache[tpl] = await readFile(fromRoot(`resources/templates/${tpl}.html`), 'utf-8');
+    cache[tpl] = await readFile(fromRoot(`data/views/${tpl}.html`), 'utf-8');
   }
   return render(cache[tpl], vars);
 }
