@@ -77,8 +77,8 @@ export class WebServer {
       res.status(500).send('An error occured.');
     });
 
-    // Start main HTTP server on a random internal port
-    const port = process.env.PORT ?? 80;
+    // Start main HTTP server
+    const port = process.env.PORT ?? 3000;
     createServer(this.server).listen(port, async () => {
       await info(`Main server listening on port ${port}`);
     });
