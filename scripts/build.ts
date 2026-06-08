@@ -34,7 +34,6 @@ import { join } from "path";
   // CSS & JS
   console.log('Building frontend...');
   const FRONTEND = [
-    { input: '../src/server/assets/js/client.ts', output: '../dist/public/assets/main.min.js' },
     { input: '../src/server/assets/css/main.css', output: '../dist/public/assets/main.min.css' }
   ];
   for (let i = 0; i < FRONTEND.length; ++i) {
