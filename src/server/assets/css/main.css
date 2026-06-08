@@ -60,6 +60,89 @@ footer {
 }
 
 /*******************************************************************************
+ * NAVBAR
+ ******************************************************************************/
+.navbar {
+  background-color: #050505;
+  border-bottom: 1px solid #2a2a2a;
+  position: sticky;
+  top: 0;
+  z-index: 1001;
+  margin-bottom: 2rem;
+}
+
+.navbar-inner {
+  max-width: 1024px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.navbar-brand {
+  font-family: 'FontinSC';
+  font-size: 1.1rem;
+  color: #d7c3a6;
+  text-decoration: none;
+  padding: 0.65rem 0;
+  margin-right: auto;
+}
+
+.nav-toggle {
+  display: none;
+}
+
+.nav-toggle-label {
+  display: none;
+  cursor: pointer;
+  font-size: 1.4rem;
+  color: #d7c3a6;
+  padding: 0.65rem 0;
+  line-height: 1;
+}
+
+.nav-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 0.15rem;
+}
+
+.nav-links a {
+  font-family: 'FontinSC';
+  color: #d7c3a6;
+  text-decoration: none;
+  padding: 0.45rem 0.65rem;
+  border-radius: 3px;
+  font-size: 1rem;
+  display: block;
+}
+
+.nav-links a:hover {
+  background-color: #1a1a1a;
+  color: #fff;
+}
+
+@media (max-width: 640px) {
+  .nav-toggle-label {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    padding-bottom: 0.5rem;
+  }
+
+  .nav-toggle:checked~.nav-links {
+    display: flex;
+  }
+}
+
+/*******************************************************************************
  * TABLE OF CONTENTS
  ******************************************************************************/
 nav {
@@ -99,6 +182,55 @@ ul#selector a:hover {
   background-color: #cfcfcf;
   color: #000000;
   border: 1px solid #5b5b5b;
+}
+
+/*******************************************************************************
+ * ACT CARDS
+ ******************************************************************************/
+.act-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.act-cards-full {
+  grid-template-columns: 1fr;
+}
+
+.act-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1rem;
+  background-color: #0d0d0d;
+  border: 1px solid #3a3a3a;
+  border-radius: 6px;
+  font-family: 'FontinSC';
+  font-size: 1.6rem;
+  color: #d7c3a6;
+  text-decoration: none;
+}
+
+.act-card:hover {
+  background-color: #141414;
+  border-color: #8a7a5a;
+  color: #fff;
+}
+
+.act-card-interlude {
+  border-color: #1a3252;
+}
+
+.act-card-interlude:hover {
+  border-color: #2a5282;
+  background-color: rgba(26, 50, 82, 0.1);
+}
+
+@media (max-width: 480px) {
+  .act-cards {
+    grid-template-columns: 1fr;
+  }
 }
 
 /*******************************************************************************

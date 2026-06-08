@@ -54,7 +54,15 @@ travel: Travel to [zone:Mastodon Badlands]
 # Mastodon Badlands
 
 loot,opt: Loot the [rare:Effigy] near a checkpoint for a [gem:Support Gem Lvl 2]
-exit: Enter [zone:The Bone Pits]
+exit: Enter [zone:The Bone Pits], take the Waypoint and go back
+exit: Find [zone:The Lightless Passage]
+
+# The Lightless Passage
+
+exit: Find and enter [zone:The Well of Souls]
+npc: Talk to the [npc:Lurking Creature], then [npc:The Hooded One]
+use: Use [entity:The Well of Souls]
+tp: Teleport to [zone:The Bone Pits] 
 
 # The Bone Pits
 
@@ -114,6 +122,18 @@ npc: Talk to [npc:Zarka] and [npc:Sekhema Asala]
 travel: Travel to [zone:Hilani Gates] but don't enter the zone
 use: [entity:Sound the Horn] at the top of the caravan
 npc: Talk to [npc:Sekhema Asala]
+league,travel: Travel to [zone:Skull of the Titan] (left side)
+
+# Skull of the Titan
+
+league,travel: Travel to [zone:Deshar] and enter [zone:Cave Mouth]
+league,use: Open the [entity:Rune Vault]
+league,npc: Talk to [npc:Farrow]
+league,use: Use the [entity:Forge]
+tp
+
+# town: The Ardura Caravan
+
 travel: Travel to [zone:Deshar]
 
 # Deshar

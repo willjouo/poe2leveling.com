@@ -2,9 +2,10 @@
 
 npc: Talk to [npc:Doryani]
 npc: Continue and talk to [npc:Alva] to get the reward
-npc: Continue and talk to [npc:Rog] in the house
+npc: Continue and talk to [npc:Tujen] in the house
 npc: Talk to [npc:Makoru] on the boat and choose a destination
 info: This act is not linear. This section is a suggestion.
+exit: Sail to [zone:Whakapanu]
 
 # Whakapanu
 
@@ -17,21 +18,22 @@ exit: Enter [zone:The Singing Caverns]
 
 kill,opt: Find the [entity:Beckoning Clam], kill the rare and loot the [item:Humming Pearl]
 kill: Kill [boss:Diamora, Song of Death]
-npc: Talk to [npc:The Hooded One]
+npc: Talk to [npc:Matiki]
 tp
 
 # town: Kingsmarch
 
 npc: Talk to [npc:Ange] and travel to [zone:Shoreline Hideout]
-kill: Clear the Hideout
+firstchar,kill: Clear the Hideout
 npc: Talk to [npc:Ange]
+exit: Sail to [zone:Shrike Island]
 
 # Shrike Island
 
 loot,opt: Loot the [item:Corpse Nest]
 kill: Kill [boss:Scourge of the Skies]
 npc: Talk to [npc:The Hooded One]
-tp
+exit: Sail to [zone:Abandoned Prison]
 
 # Abandoned Prison
 
@@ -43,6 +45,7 @@ exit: Enter [zone:Solitary Confinement]
 
 kill: Kill [boss:The Prisoner]
 npc: Talk to [npc:The Hooded One]
+exit: Sail to [zone:Isle of Kin]
 
 # Isle of Kin
 
@@ -54,7 +57,7 @@ exit: Enter [zone:Volcanic Warrens]
 # Isle of Kin - Volcanic Warrens
 
 kill: Kill [boss:Krutog, Lord of Kin]
-npc: Click on the cage to talk to [npc:Matiki]
+npc: Talk to [npc:The Hooded One]
 tp
 
 # Kedge Bay
@@ -67,13 +70,13 @@ exit: Enter [zone:Journey's End]
 
 npc: Talk to [npc:Tujen]
 kill: Kill [boss:Captain Harlin] and loot the [item:Verisium]
-npc: Teleport at the beginning and talk to [npc:Freya Hartlin]
+npc: Take the portal and talk to [npc:Freya Hartlin]
 tp: Teleport to town
 npc: Talk to [npc:Dannig] and get [item:Versium Spikes]
 tp: Teleport back to [zone:Journey's End]
 npc: Talk to [npc:Freya Harlin]
 kill: Click on a totem, do the encounter and kill [boss:Omniphobia]
-tp
+exit: Sail to [zone:Eye of Hinekora]
 
 # Eye of Hinekora
 
@@ -81,11 +84,11 @@ npc: Talk to [npc:Matiki] and click on the well
 loot,opt: Loot the chest behind the waterfall for a [gem:Skill Gem Lvl 12]
 kill: Do all tests: Fire, Nature and Cold
 use: Find the Silent Hall and an altar to [entity:Pay your Respects], than talk to [npc:Navali]
-exit: Enter [zone:Hall of the Dead]
+exit: Enter [zone:Hall of the Dead] (elsewhere on the map)
 
 # Eye of Hinekora - Hall of the Dead
 
-loot: Loot the [item:Blank Tattoos] from the 3 tests
+loot: Loot the [item:Blank Tattoos] from the 3 tests and choose rewards from statues
 kill: Fight [boss:Yama the White] and loot the [item:Silver Coin]
 exit: Enter [zone:Trial of the Ancestors]
 
@@ -93,14 +96,15 @@ exit: Enter [zone:Trial of the Ancestors]
 
 npc: Talk to [npc:Navali] to get the [item:Tattoo]
 info: This zone will contain the third way to get ascendency points in a future game version
-tp
+exit: Sail to [zone:Plunder's Point]
 
 # Plunder's Point
 
-info: This island is optional and available when you have all four torn map pieces. You have to talk to [npc:Makuro] with the "Map treasure" lines to unlock the island.
+info: This island is optional and available when you have all four torn map pieces. You have to talk to [npc:Makuro] to unlock the island.
 npc: Talk to [npc:Danning]
 kill: Do the expedition encounter by placing explosives
-tp
+npc: Go in the [zone:Deserted Post] next to Danning, and talk to [npc:Farrow]
+exit: Sail to [zone:Arasthas]
 
 # Arasthas
 
@@ -114,6 +118,7 @@ exit: Enter the Excavation
 kill: Kill [boss:Benedictus, First Heral of Utopia]
 npc: Continue for lore then talk to [npc:The Hooded One]
 tp
+exit: Sail to [zone:Ngakanu]
 
 # Ngakanu
 

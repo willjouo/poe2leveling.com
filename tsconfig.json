@@ -1,5 +1,21 @@
 {
   "compilerOptions": {
-    "esModuleInterop": true
-  }
+    "target": "ES2020",
+    "module": "node20",
+    "outDir": "dist",
+    "rootDir": ".",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "moduleResolution": "node16",
+    "resolveJsonModule": true,
+    "types": [
+      "node"
+    ]
+  },
+  "include": [
+    "src/**/*",
+    "scripts/**/*"
+  ]
 }

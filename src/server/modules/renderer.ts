@@ -1,0 +1,77 @@
+import { Request, Response } from "express";
+import { renderTemplate } from "./template";
+
+export interface PageExtra {
+  type: 'js' | 'css' | 'custom';
+  content: string;
+}
+
+export interface PageParams {
+  type: 'none' | 'guest';
+  title?: string;
+  description?: string;
+  canonical?: string;
+  ldjson?: string;
+  template: string;
+  templateVars?: { [key: string]: string };
+  extraHeader?: PageExtra[];
+  extraFooter?: PageExtra[];
+}
+
+function renderExtra(extra: PageExtra): string {
+  if (extra.type == 'js') {
+    return `<script src="${extra.content}"></script>`;
+  }
+  else if (extra.type == 'css') {
+    return `<link rel="stylesheet" href="${extra.content}">`;
+  }
+  else if (extra.type == 'custom') {
+    return extra.content;
+  }
+  throw new Error(`Could not render extra type: ${extra.type}`);
+}
+
+function renderExtras(extras: PageExtra[]): string {
+  return extras.map(e => renderExtra(e)).join('');
+}
+
+export async function renderPage(req: Request, params: PageParams): Promise<string> {
+  if (params.type === 'none') {
+    return await renderTemplate(params.template, {
+      ...(params.templateVars ? params.templateVars : {})
+    });
+  }
+  else if (params.type === 'guest') {
+    const header = await renderTemplate('parts/header', {
+      pageTitle: params.title ? params.title : `PoE 2 Leveling`,
+      pageDescription: params.description ?? '',
+      url: params.canonical ?? '',
+      ldjson: params.ldjson ?? '',
+      extras: params.extraHeader ? renderExtras(params.extraHeader) : '',
+      ...(params.templateVars ? params.templateVars : {})
+    });
+
+    const content = await renderTemplate(params.template, {
+      ...(params.templateVars ? params.templateVars : {})
+    });
+
+    const footer = await renderTemplate('parts/footer', {
+      extras: params.extraFooter ? renderExtras(params.extraFooter) : ''
+    });
+
+    return `${header}${content}${footer}`;
+  }
+  throw new Error(`Unknown page type: ${params.type}`);
+}
+
+export async function sendPage(req: Request, res: Response, params: PageParams): Promise<void> {
+  res.send(await renderPage(req, params));
+}
+
+export async function send404(req: Request, res: Response) {
+  res.status(404);
+  sendPage(req, res, {
+    type: 'guest',
+    template: '404'
+  });
+}

@@ -10,30 +10,30 @@
   <!-- generic -->
   <meta name="description" content="{{pageDescription}}">
   <link rel="canonical" href="{{url}}">
-  <meta name="author" content="{{author}}">
+  <meta name="author" content="PoE 2 Leveling">
 
   <!-- icons -->
   <link rel="icon" type="image/png" href="/assets/favicon-96x96.png" sizes="96x96" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="shortcut icon" href="/assets/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
-  <meta name="apple-mobile-web-app-title" content="{{siteName}}" />
+  <meta name="apple-mobile-web-app-title" content="PoE 2 Leveling" />
   <link rel="manifest" href="/assets/site.webmanifest" />
 
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="{{socialTitle}}">
-  <meta property="og:description" content="{{socialDescription}}">
+  <meta property="og:title" content="{{pageTitle}}">
+  <meta property="og:description" content="{{pageDescription}}">
   <meta property="og:url" content="{{url}}">
-  <meta property="og:site_name" content="{{siteName}}">
+  <meta property="og:site_name" content="PoE 2 Leveling">
   <meta property="og:image" content="https://poe2leveling.com/assets/card.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{{socialTitle}}">
-  <meta name="twitter:description" content="{{socialDescription}}">
+  <meta name="twitter:title" content="{{pageTitle}}">
+  <meta name="twitter:description" content="{{pageDescription}}">
   <meta name="twitter:image" content="https://poe2leveling.com/assets/card.jpg">
 
   <!-- Google SEO -->
@@ -41,10 +41,24 @@
 
   <!-- assets -->
   <link rel="stylesheet" href="/assets/main.min.css">
+  {{extras}}
 </head>
 
 <body>
-  {{content}}
-</body>
 
-</html>
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a class="navbar-brand" href="/">PoE 2 Leveling</a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-label">&#9776;</label>
+      <ul class="nav-links">
+        <li><a href="/act-1">Act 1</a></li>
+        <li><a href="/act-2">Act 2</a></li>
+        <li><a href="/act-3">Act 3</a></li>
+        <li><a href="/act-4">Act 4</a></li>
+        <li><a href="/interlude-1">Int. 1</a></li>
+        <li><a href="/interlude-2">Int. 2</a></li>
+        <li><a href="/interlude-3">Int. 3</a></li>
+      </ul>
+    </div>
+  </nav>
