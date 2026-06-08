@@ -50,7 +50,7 @@ export class WebServer {
       res.setHeader('Content-Type', 'text/plain');
       res.send('User-agent: *\nDisallow: /');
     });
-    this.server.use('/assets', express.static(fromRoot('resources/static')));
+    this.server.use('/', express.static(fromRoot('public')));
 
     // no-cache
     this.server.use((req, res, next) => {
@@ -100,3 +100,5 @@ export class WebServer {
     process.exit(code);
   }
 }
+
+(new WebServer()).start();

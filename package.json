@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "main": "build.js",
   "scripts": {
-    "build": "ts-node ./src/build.ts",
-    "build-prod": "ts-node ./src/build.ts --production",
-    "server": "ts-node ./src/server.ts"
+    "build": "ts-node ./scripts/build.ts",
+    "build-prod": "ts-node ./scripts/build.ts --production",
+    "start": "node ./dist/server.min.js"
   },
   "repository": {
     "type": "git",
@@ -30,6 +30,7 @@
   },
   "dependencies": {
     "dotenv": "^17.4.2",
-    "pino": "^10.3.1"
+    "pino": "^10.3.1",
+    "pino-pretty": "^13.1.3"
   }
 }

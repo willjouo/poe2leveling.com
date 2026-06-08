@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { fromRoot } from "./root";
 
 interface Guide {
   id: string;
@@ -42,7 +43,7 @@ class GuideService {
 
   async initialize() {
     for (const [id, name] of Object.entries(GUIDES)) {
-      const fileContent = await readFile(join(__dirname, `assets/content/${id}.md`), 'utf8');
+      const fileContent = await readFile(fromRoot(`data/content/${id}.md`), 'utf8');
       const parsed: Guide = this.analyseGuideFile(id, name, fileContent);
       this.cache[id] = {
         id,

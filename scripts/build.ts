@@ -11,13 +11,28 @@ import { join } from "path";
   // Folder
   console.log('Creating/cleaning dist folder...');
   await rm(join(__dirname, '../dist'), { recursive: true, force: true });
-  await mkdir(join(__dirname, '../dist'), { recursive: true });
+  await mkdir(join(__dirname, '../dist/data'), { recursive: true });
+
+  // Server
+  console.log(`  - server.ts`);
+  await build({
+    absWorkingDir: __dirname,
+    entryPoints: ['../src/server/main.ts'],
+    outfile: '../dist/server.min.js',
+    platform: 'node',
+    bundle: true,
+    minify: isProd,
+    sourcemap: !isProd,
+    banner: {
+      js: '// Copyright'
+    }
+  });
 
   // CSS & JS
   console.log('Building frontend...');
   const FRONTEND = [
-    { input: '../src/server/public/js/client.ts', output: '../dist/assets/main.min.js' },
-    { input: '../src/server/public/css/main.css', output: '../dist/assets/main.min.css' }
+    { input: '../src/server/assets/js/client.ts', output: '../dist/public/assets/main.min.js' },
+    { input: '../src/server/assets/css/main.css', output: '../dist/public/assets/main.min.css' }
   ];
   for (let i = 0; i < FRONTEND.length; ++i) {
     console.log(`  - ${FRONTEND[i].output}`);
@@ -39,5 +54,6 @@ import { join } from "path";
 
   // Copy public assets
   console.log('Copying assets...');
-  await cp(join(__dirname, '../src/server/assets'), join(__dirname, '../dist'), { recursive: true });
+  await cp(join(__dirname, '../src/server/assets/public'), join(__dirname, '../dist/public'), { recursive: true });
+  await cp(join(__dirname, '../src/server/content'), join(__dirname, '../dist/data/content'), { recursive: true });
 })();

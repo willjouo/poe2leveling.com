@@ -88,7 +88,7 @@ tp: Teleport to [zone:The Molten Vault] if it's your first character or to town 
 
 # The Molten Vault
 
-opt,item: Loot the [item:Frost core] and use it on the [entity:Stone altar] for a chest
+opt,loot: Loot the [item:Frost core] and use it on the [entity:Stone altar] for a chest
 firstchar,kill: Find the [entity:Sluice Gate Lever], kill [boss:Mektul] to unlock the [item:Reforging Bench]
 tp
 
