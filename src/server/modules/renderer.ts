@@ -1,6 +1,5 @@
 import { Request, Response } from "express";
 import { renderTemplate } from "./template";
-import { escapeHTML } from "./escape";
 
 export interface PageExtra {
   type: 'js' | 'css' | 'custom';

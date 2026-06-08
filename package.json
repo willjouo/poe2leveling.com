@@ -5,7 +5,9 @@
   "scripts": {
     "build": "ts-node ./scripts/build.ts",
     "build-prod": "ts-node ./scripts/build.ts --production",
-    "start": "node ./dist/server.min.js"
+    "lint": "eslint src",
+    "start": "node ./dist/server.min.js",
+    "tsc": "tsc --noEmit"
   },
   "repository": {
     "type": "git",
@@ -20,13 +22,15 @@
   "homepage": "https://github.com/willjouo/poe2campaignguide#readme",
   "description": "",
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@types/express": "^5.0.5",
-    "@types/html-minifier-terser": "^7.0.2",
     "@types/node": "^24.10.0",
     "esbuild": "^0.26.0",
+    "eslint": "^10.4.1",
     "express": "^5.2.1",
-    "html-minifier-terser": "^7.2.0",
-    "ts-node": "^10.9.2"
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.60.1"
   },
   "dependencies": {
     "dotenv": "^17.4.2",

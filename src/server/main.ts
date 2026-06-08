@@ -65,7 +65,7 @@ export class WebServer {
     this.server.use(guideRouter);
 
     // 404
-    this.server.use((req, res, next) => {
+    this.server.use((req, res, _next) => {
       send404(req, res);
     });
 
