@@ -185,6 +185,55 @@ ul#selector a:hover {
 }
 
 /*******************************************************************************
+ * ACT CARDS
+ ******************************************************************************/
+.act-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.act-cards-full {
+  grid-template-columns: 1fr;
+}
+
+.act-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1rem;
+  background-color: #0d0d0d;
+  border: 1px solid #3a3a3a;
+  border-radius: 6px;
+  font-family: 'FontinSC';
+  font-size: 1.6rem;
+  color: #d7c3a6;
+  text-decoration: none;
+}
+
+.act-card:hover {
+  background-color: #141414;
+  border-color: #8a7a5a;
+  color: #fff;
+}
+
+.act-card-interlude {
+  border-color: #1a3252;
+}
+
+.act-card-interlude:hover {
+  border-color: #2a5282;
+  background-color: rgba(26, 50, 82, 0.1);
+}
+
+@media (max-width: 480px) {
+  .act-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+/*******************************************************************************
  * SUMMARY / H2
  ******************************************************************************/
 summary {

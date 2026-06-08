@@ -6,7 +6,7 @@ const guideRouter = Router();
 
 guideRouter.get('/', (req, res) => {
   sendPage(req, res, {
-    template: 'guide',
+    template: 'home',
     title: `Path of Exile 2 Leveling Guide`,
     description: `Path of Exile 2 Leveling Guide - Act 1-4 and interludes walkthrough - Fast, simple, zone-by-zone steps to level efficiently and never miss key quests or items.`,
     canonical: `https://poe2leveling.com/`,

@@ -1,5 +1,4 @@
 import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { fromRoot } from "./root";
 
 interface Guide {
@@ -28,27 +27,61 @@ export interface GuideRender {
   html: string;
 }
 
-const GUIDES: { [key: string]: string } = {
-  'act1': 'Act 1',
-  'act2': 'Act 2',
-  'act3': 'Act 3',
-  'act4': 'Act 4',
-  'i1': 'Interlude 1',
-  'i2': 'Interlude 2',
-  'i3': 'Interlude 3'
+interface GuideParams {
+  id: string;
+  name: string;
+  nextId: string | null;
 }
+
+const GUIDES: GuideParams[] = [
+  {
+    id: 'act-1',
+    name: 'Act 1',
+    nextId: 'act-2'
+  },
+  {
+    id: 'act-2',
+    name: 'Act 2',
+    nextId: 'act-3'
+  },
+  {
+    id: 'act-3',
+    name: 'Act 3',
+    nextId: 'act-4'
+  },
+  {
+    id: 'act-4',
+    name: 'Act 4',
+    nextId: 'interlude-1'
+  },
+  {
+    id: 'interlude-1',
+    name: 'Interlude 1',
+    nextId: 'interlude-2'
+  },
+  {
+    id: 'interlude-2',
+    name: 'Interlude 2',
+    nextId: 'interlude-3'
+  },
+  {
+    id: 'interlude-3',
+    name: 'Interlude 3',
+    nextId: null
+  },
+];
 
 class GuideService {
   private cache: Record<string, GuideRender> = {};
 
   async initialize() {
-    for (const [id, name] of Object.entries(GUIDES)) {
-      const fileContent = await readFile(fromRoot(`data/content/${id}.md`), 'utf8');
-      const parsed: Guide = this.analyseGuideFile(id, name, fileContent);
-      this.cache[id] = {
-        id,
-        name,
-        html: this.renderSingleGuide(parsed)
+    for (const guide of GUIDES) {
+      const fileContent = await readFile(fromRoot(`data/content/${guide.id}.md`), 'utf8');
+      const parsed: Guide = this.analyseGuideFile(guide.id, guide.name, fileContent);
+      this.cache[guide.id] = {
+        id: guide.id,
+        name: guide.name,
+        html: this.renderSingleGuide(parsed, guide.nextId)
       };
     }
   }
@@ -156,8 +189,13 @@ class GuideService {
     return { id: actId, name: actName, zones: steps };
   }
 
-  private renderSingleGuide(content: Guide): string {
-    return `${content.zones.map(z => this.renderZone(z)).join('')}`;
+  private renderSingleGuide(content: Guide, nextId: string | null): string {
+    return `
+    ${content.zones.map(z => this.renderZone(z)).join('')}
+    ${nextId ? `<div class="act-cards act-cards-full">
+      <a class="act-card" href="/${nextId}">Next section</a>
+    </div>` : ''}
+    `;
   }
 
   private renderZone(zone: GuideZone): string {
