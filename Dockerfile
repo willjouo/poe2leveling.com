@@ -18,6 +18,7 @@ RUN npm ci --omit=dev && npm cache clean --force
 
 # dist/ is self-contained: the build script copies data/ and views/ into it.
 COPY --from=build /app/dist ./dist
+RUN mkdir -p dist/data/logs && chown node:node dist/data/logs
 
 # Run from dist/ so SourceManager finds data/ at process.cwd() == /app/dist
 WORKDIR /app/dist
