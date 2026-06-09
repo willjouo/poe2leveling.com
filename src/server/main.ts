@@ -4,6 +4,7 @@ import { createServer } from "node:http";
 import { error, info, initialize, logErrorSync } from "./modules/log";
 import { fromRoot } from "./modules/root";
 import { send404 } from "./modules/renderer";
+import { matomoTracker } from "./modules/matomo";
 import guideRouter from "./routes/guide";
 import { guideService } from "./modules/guides";
 import legalRouter from "./routes/legal";
@@ -57,6 +58,18 @@ export class WebServer {
       res.header('Cache-Control', 'private, no-cache, no-store, must-revalidate');
       res.header('Expires', '-1');
       res.header('Pragma', 'no-cache');
+      next();
+    });
+
+    // Analytics
+    matomoTracker.on('error', (err: Error) => error(`[matomo] ${err.message}`));
+    this.server.use((req, _res, next) => {
+      matomoTracker.track({
+        url: `https://poe2leveling.com${req.path}`,
+        ua: req.headers['user-agent'] ?? '',
+        lang: req.headers['accept-language'] ?? '',
+        urlref: req.headers['referer'] ?? '',
+      });
       next();
     });
 
