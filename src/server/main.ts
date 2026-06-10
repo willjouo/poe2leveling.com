@@ -48,10 +48,6 @@ export class WebServer {
     this.server.set('trust proxy', 1);
 
     // Static files (before no-cache header)
-    this.server.get('/robots.txt', (req, res) => {
-      res.setHeader('Content-Type', 'text/plain');
-      res.send('User-agent: *\nDisallow: /');
-    });
     this.server.use('/', express.static(fromRoot('public')));
 
     // no-cache
