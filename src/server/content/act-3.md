@@ -19,11 +19,11 @@ kill: Kill [boss:Silverfist] for a [item:Book of Specialisation]
 wp: Find waypoint near [zone:The Venom Crypts]
 exit: Enter [zone:Infested Barrens]
 
-# Infested Barrends
+# Infested Barrens
 
 opt,kill: Kill mobs around the [entity:Vaal Beacon]
 npc: Find and talk to [npc:Alva] and take the waypoint near her
-exit: Enter [zone:Chimera Wetlands], take waypoint and go back
+exit: Enter [zone:Chimeral Wetlands], take waypoint and go back
 league,exit: Enter [zone:Mystic Refuge], take waypoint and go back
 tp: Teleport to [zone:Venom Crypts]
 

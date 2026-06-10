@@ -5,7 +5,7 @@ exit: Enter [zone:Ashen Forest]
 
 # Ashen Forest
 
-loot,opt: Interact with [entity:Ancien Monument] for a [gem:Skill Gem Lvl 14]
+loot,opt: Interact with [entity:Ancient Monument] for a [gem:Skill Gem Lvl 14]
 exit: Enter [zone:Kriar Village]
 
 # Kriar Village

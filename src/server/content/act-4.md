@@ -115,7 +115,7 @@ exit: Enter the Excavation
 
 # Arasthas - Excavation
 
-kill: Kill [boss:Benedictus, First Heral of Utopia]
+kill: Kill [boss:Benedictus, First Herald of Utopia]
 npc: Continue for lore then talk to [npc:The Hooded One]
 tp
 exit: Sail to [zone:Ngakanu]
