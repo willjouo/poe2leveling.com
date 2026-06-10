@@ -13,12 +13,15 @@ exit: Enter [zone:Jungle Ruins] on top
 
 # Jungle Ruins
 
+league,npc: Talk to [npc:Farrow] and find the [entity:Runestone]
+opt,kill: Kill mobs around the [entity:Vaal Beacon]
 kill: Kill [boss:Silverfist] for a [item:Book of Specialisation]
 wp: Find waypoint near [zone:The Venom Crypts]
 exit: Enter [zone:Infested Barrens]
 
 # Infested Barrends
 
+opt,kill: Kill mobs around the [entity:Vaal Beacon]
 npc: Find and talk to [npc:Alva] and take the waypoint near her
 exit: Enter [zone:Chimera Wetlands], take waypoint and go back
 league,exit: Enter [zone:Mystic Refuge], take waypoint and go back
@@ -26,6 +29,8 @@ tp: Teleport to [zone:Venom Crypts]
 
 # The Venom Crypts
 
+league,use: Find the [entity:Runestone]
+opt,kill: Kill mobs around the [entity:Vaal Beacon]
 loot: Find a [item:Corpse] to loot [item:Corpse-snake Venom]
 tp
 
@@ -36,7 +41,8 @@ tp: Teleport to [zone:Chimeral Wetlands]
 
 # Chimeral Wetlands
 
-exit: Enter [zone:The Temple of Chaos], take the waypoint and go back (this is the second ascension zone)
+opt,kill: Kill mobs around the [entity:Vaal Beacon]
+exit: Enter [zone:The Temple of Chaos], take the waypoint and go back (second ascension zone)
 kill: Kill [boss:Xyclucian, the Chimera] and loot [item:Chimeral Inscribed Ultimatum]
 exit: Enter [zone:Jiquani's Machinarium] behind the boss
 
@@ -51,6 +57,7 @@ exit: Open a door to enter [zone:Jiquani's Sanctum]
 # Jiquani's Sanctum
 
 npc: Summon and talk to [npc:Alva]
+opt,kill: Kill mobs around the [entity:Vaal Beacon]
 loot: Loot two [item:Medium Soul Cores] and place them in the [item:Generators]
 kill: Go back at the beginning, click the [item:Large Soul Core], kill [boss:Zicoatly] and loot the core
 tp: Teleport to [zone:Jungle Ruins]
@@ -62,6 +69,7 @@ exit: Enter [zone:The Matlan Waterways]
 
 # The Matlan Waterways
 
+opt,kill: Kill mobs around the [entity:Vaal Beacon]
 kill,opt: Go to the hut and kill the rare for random loot
 npc,opt: Find [npc:Servi] for a reward
 exit: Enter [zone:Azak Bog], take waypoint and go back
@@ -82,6 +90,7 @@ tp: Teleport to [zone:Azak Bog]
 # Azak Bog
 
 npc: Summon and talk to [npc:Servi]
+league,npc: Talk to [npc:Farrow] and find the [entity:Runestone]
 use,opt: Activate [entity:Flameskin rituals] you encounter for fire resistance and rarity for the rest of the zone
 kill: Kill [boss:Ignagduk], loot the [item:Spear] and use his [item:Gemrot Skull] for +30 spirit
 tp: Teleport to [zone:The Molten Vault] if it's your first character or to town otherwise
@@ -127,6 +136,7 @@ exit: Go downstairs to enter [zone:Utzaal]
 
 # Utzaal
 
+info: Follow paved road
 loot,opt: Loot [item:Sacrificial Heart] on magic/rare mobs. Can also drop in the next zone.
 loot,opt: You can go in small doors to find idols which can be traded for gold with [npc:Oswald] in town
 kill: Kill [boss:Viper Napuatzi]

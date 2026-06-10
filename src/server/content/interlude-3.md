@@ -42,8 +42,8 @@ npc: Talk to [npc:The Hooded One], take reward and "Travel to Oriah"
 
 # town: The Ziggurat Refuge
 
-npc: Talk to [npc:Alva] on the bottom
+npc: Talk to [npc:The Hooded One] on the top right
 npc: Talk to [npc:Doryani] on the top
 info: You are now in the Endgame!
 kill: Do your first map
-npc: Talk [npc:Doryani]
+npc: Talk to [npc:Doryani]

@@ -100,10 +100,10 @@ exit: Sail to [zone:Plunder's Point]
 
 # Plunder's Point
 
-info: This island is optional and available when you have all four torn map pieces. You have to talk to [npc:Makuro] to unlock the island.
+info: This island is optional and available when you have all four torn map pieces
 npc: Talk to [npc:Danning]
 kill: Do the expedition encounter by placing explosives
-npc: Go in the [zone:Deserted Post] next to Danning, and talk to [npc:Farrow]
+npc: Go in the [zone:Deserted Post] next to Danning, then find and talk to [npc:Farrow]
 exit: Sail to [zone:Arasthas]
 
 # Arasthas

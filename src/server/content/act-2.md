@@ -12,7 +12,7 @@ npc: Talk to [npc:The Hooded One] and to [npc:Sekhema Asala] two times
 travel: Use the [entity:Desert Map] to travel to [zone:The Halani Gates]
 npc: Enter [zone:The Halani Gates] and talk to [npc:Sekhema Asala]
 npc: Go back in [zone:The Ardura Caravan] and talk to [npc:Sekhema Asala]
-travel: Use the [entity:Desert Map] to travel to [zone:Mawdun Quarry] and enter it
+travel: Use the [entity:Desert Map] to travel to [zone:Mawdun Quarry]
 
 # Mawdun Quarry
 
@@ -21,6 +21,7 @@ exit: Enter [zone:Mawdun Mine] (follow checkpoints)
 
 # Mawdun Mine
 
+info: Follow the connecting railroad tracks
 kill: Kill [boss:Rudja]
 npc: Talk to [npc:Risu] in the cage
 tp
@@ -34,9 +35,9 @@ travel: Travel to [zone:Traitor's Passage]
 
 kill: Interact with the [entity:Ancient Seal] door and the [entity:Runic Seals] to kill and loot [boss:Balbala]
 loot,opt: Loot the [entity:Bell Chest] in a dead end with gold on ground for random loots
-exit: Enter [zone:The Halini Gates] (follow the stairs up)
+exit: Enter [zone:The Halani Gates] (follow the stairs up)
 
-# The Halini Gates
+# The Halani Gates
 
 npc: Summon [npc:Asala] to open the gates
 kill,opt: Kill the rare in the middle near checkpoint for random loots
@@ -53,9 +54,9 @@ travel: Travel to [zone:Mastodon Badlands]
 
 # Mastodon Badlands
 
-loot,opt: Loot the [rare:Effigy] near a checkpoint for a [gem:Support Gem Lvl 2]
+loot,opt: Loot the Effigy near a checkpoint for a [gem:Support Gem Lvl 2]
 exit: Enter [zone:The Bone Pits], take the Waypoint and go back
-exit: Find [zone:The Lightless Passage]
+exit: Find [zone:The Lightless Passage] by following green cracks on the ground
 
 # The Lightless Passage
 
@@ -66,6 +67,7 @@ tp: Teleport to [zone:The Bone Pits]
 
 # The Bone Pits
 
+league,use: Find the [entity:Runestone]
 loot: Kill mobs until you drop [item:Sun Clan Relic]
 kill: Kill [boss:Iktab] & [boss:Ekbab] and loot [item:Mastodon Tusks]
 tp
@@ -77,9 +79,10 @@ travel: Travel to [zone:Keth]
 
 # Keth
 
+league,use: Find the [entity:Runestone]
 loot: Kill mobs until you drop [item:Kabala Clan Relic]
 loot,opt: Enter [entity:Stairs] near checkpoint for random valuable loots
-kill: Kill [boss:Kabala] and use the looted [item:Book of Specialisation] for two passive points
+kill: Kill [boss:Kabala] and for two passive points with [item:Book of Specialisation]
 exit: Enter [zone:The Lost City]
 
 # The Lost City
@@ -108,7 +111,7 @@ travel: Travel to [zone:Valley of the Titans]
 # Valley of the Titans
 
 loot: Find three [item:Ancient Seals]
-loot: Interact with the [entity:Medallion] near the waypoint, place the two relics from earlier and choose a boon
+loot: Interact with the [entity:Medallion] near the waypoint, place the two relics from earlier and choose a changeable boon
 exit: Unlock and enter [zone:The Titan Grotto] near a checkpoint
 
 # The Titan Grotto
@@ -122,22 +125,11 @@ npc: Talk to [npc:Zarka] and [npc:Sekhema Asala]
 travel: Travel to [zone:Hilani Gates] but don't enter the zone
 use: [entity:Sound the Horn] at the top of the caravan
 npc: Talk to [npc:Sekhema Asala]
-league,travel: Travel to [zone:Skull of the Titan] (left side)
-
-# Skull of the Titan
-
-league,travel: Travel to [zone:Deshar] and enter [zone:Cave Mouth]
-league,use: Open the [entity:Rune Vault]
-league,npc: Talk to [npc:Farrow]
-league,use: Use the [entity:Forge]
-tp
-
-# town: The Ardura Caravan
-
 travel: Travel to [zone:Deshar]
 
 # Deshar
 
+league,use: Find the [entity:Runestone]
 loot: Find and loot [item:Fallen Dekhara], generally near a tower
 exit: Enter [zone:Path of Mourning]
 
@@ -154,13 +146,20 @@ tp
 # town: The Ardura Caravan
 
 npc: Talk to [npc:Sekhema Asala]
+league,travel: Travel to [zone:Skull of the Titan] (left side)
+
+# Skull of the Titan
+
+league,travel: Travel to [zone:Deshar] and enter [zone:Cave Mouth]
+league,use: Open the [entity:Rune Vault]
+league,npc: Talk to [npc:Farrow]
+league,use: Use the [entity:Forge]
+tp
+
+# town: The Ardura Caravan
 travel: Travel to [zone:The Dreadnought]
 
 # The Dreadnought
-
-exit: Enter [zone:Dreadnought Vanguard]
-
-# Dreadnought Vanguard
 
 kill: Kill [boss:Jamara]
 tp
