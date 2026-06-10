@@ -45,6 +45,7 @@ export class WebServer {
     // Start HTTP server
     this.server = express();
     this.server.disable('x-powered-by');
+    this.server.set('trust proxy', 1);
 
     // Static files (before no-cache header)
     this.server.get('/robots.txt', (req, res) => {
@@ -64,12 +65,27 @@ export class WebServer {
     // Analytics
     matomoTracker.on('error', (err: Error) => error(`[matomo] ${err.message}`));
     this.server.use((req, _res, next) => {
-      matomoTracker.track({
-        url: `https://poe2leveling.com${req.path}`,
-        ua: req.headers['user-agent'] ?? '',
-        lang: req.headers['accept-language'] ?? '',
-        urlref: req.headers['referer'] ?? '',
-      });
+      if ((req.headers['user-agent'] ?? '').toLowerCase().includes('uptime-kuma')) {
+        return next();
+      }
+      try {
+        const clientIp = req.ip ?? '';
+        const token = process.env.MATOMO_TOKEN ?? '';
+        const params: Record<string, string> = {
+          url: `https://poe2leveling.com${req.originalUrl}`,
+          ua: req.headers['user-agent'] ?? '',
+          lang: req.headers['accept-language'] ?? '',
+          urlref: req.headers['referer'] ?? '',
+          cip: clientIp,
+        };
+        if (token) {
+          params.token_auth = token;
+        }
+        matomoTracker.track(params);
+      }
+      catch (e: unknown) {
+        error(`${e}`);
+      }
       next();
     });
 
