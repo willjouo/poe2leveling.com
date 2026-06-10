@@ -5,7 +5,7 @@ RUN npm ci
 COPY tsconfig.json ./
 COPY scripts/ scripts/
 COPY src/ src/
-RUN npm run build
+RUN npm run build-prod
 
 FROM node:24-alpine
 RUN apk upgrade --no-cache
