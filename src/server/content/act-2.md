@@ -21,7 +21,7 @@ exit: Enter [zone:Mawdun Mine] (follow checkpoints)
 
 # Mawdun Mine
 
-info: Follow the connecting railroad tracks
+kill,opt: Do the essence event
 kill: Kill [boss:Rudja]
 npc: Talk to [npc:Risu] in the cage
 tp
@@ -55,8 +55,9 @@ travel: Travel to [zone:Mastodon Badlands]
 # Mastodon Badlands
 
 loot,opt: Loot the Effigy near a checkpoint for a [gem:Support Gem Lvl 2]
+kill,opt: Do the Abyss event
 exit: Enter [zone:The Bone Pits], take the Waypoint and go back
-exit: Find [zone:The Lightless Passage] by following green cracks on the ground
+exit: Find [zone:The Lightless Passage]
 
 # The Lightless Passage
 
@@ -67,7 +68,7 @@ tp: Teleport to [zone:The Bone Pits]
 
 # The Bone Pits
 
-league,use: Find the [entity:Runestone]
+league,use: Find the [entity:Runestone] and summon [npc:Farrow]
 loot: Kill mobs until you drop [item:Sun Clan Relic]
 kill: Kill [boss:Iktab] & [boss:Ekbab] and loot [item:Mastodon Tusks]
 tp
@@ -79,7 +80,7 @@ travel: Travel to [zone:Keth]
 
 # Keth
 
-league,use: Find the [entity:Runestone]
+league,use: Find the [entity:Runestone] and summon [npc:Farrow]
 loot: Kill mobs until you drop [item:Kabala Clan Relic]
 loot,opt: Enter [entity:Stairs] near checkpoint for random valuable loots
 kill: Kill [boss:Kabala] and for two passive points with [item:Book of Specialisation]
@@ -110,12 +111,14 @@ travel: Travel to [zone:Valley of the Titans]
 
 # Valley of the Titans
 
+kill,opt: Do the guaranteed Abyss event
 loot: Find three [item:Ancient Seals]
 loot: Interact with the [entity:Medallion] near the waypoint, place the two relics from earlier and choose a changeable boon
 exit: Unlock and enter [zone:The Titan Grotto] near a checkpoint
 
 # The Titan Grotto
 
+opt,use: Find the [entity:Titan's Sword] for loot
 kill: Kill [boss:Zalmarath] and loot [item:The Flame Ruby]
 tp
 
