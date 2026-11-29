@@ -13,7 +13,10 @@ function render(content: string, vars: Record<string, string>): string {
  * @param tpl the template fileName relative to resources/templates and without .html extension
  * @param vars variables to replace. Caller is RESPONSIBLE to SANITIZE the output.
  */
-export async function renderTemplate(tpl: string, vars: Record<string, string> = {}): Promise<string> {
+export async function renderTemplate(
+  tpl: string,
+  vars: Record<string, string> = {},
+): Promise<string> {
   if (!/^[a-zA-Z0-9_\-/]+$/.test(tpl)) {
     throw new Error(`Invalid template name: ${tpl}`);
   }

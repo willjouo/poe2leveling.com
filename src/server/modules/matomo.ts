@@ -1,4 +1,4 @@
-import EventEmitter from "node:events";
+import EventEmitter from 'node:events';
 
 export class MatomoTracker extends EventEmitter {
   private siteId: number;
@@ -33,10 +33,10 @@ export class MatomoTracker extends EventEmitter {
     }
 
     fetch(`${this.trackerUrl}?${params}`)
-      .then(res => {
+      .then((res) => {
         if (!res.ok) this.emit('error', new Error(`Matomo returned HTTP ${res.status}`));
       })
-      .catch(err => this.emit('error', err));
+      .catch((err) => this.emit('error', err));
   }
 }
 

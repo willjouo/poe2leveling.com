@@ -1,5 +1,5 @@
-import { readFile } from "node:fs/promises";
-import { fromRoot } from "./root";
+import { readFile } from 'node:fs/promises';
+import { fromRoot } from './root';
 
 interface Guide {
   id: string;
@@ -37,37 +37,37 @@ const GUIDES: GuideParams[] = [
   {
     id: 'act-1',
     name: 'Act 1',
-    nextId: 'act-2'
+    nextId: 'act-2',
   },
   {
     id: 'act-2',
     name: 'Act 2',
-    nextId: 'act-3'
+    nextId: 'act-3',
   },
   {
     id: 'act-3',
     name: 'Act 3',
-    nextId: 'act-4'
+    nextId: 'act-4',
   },
   {
     id: 'act-4',
     name: 'Act 4',
-    nextId: 'interlude-1'
+    nextId: 'interlude-1',
   },
   {
     id: 'interlude-1',
     name: 'Interlude 1',
-    nextId: 'interlude-2'
+    nextId: 'interlude-2',
   },
   {
     id: 'interlude-2',
     name: 'Interlude 2',
-    nextId: 'interlude-3'
+    nextId: 'interlude-3',
   },
   {
     id: 'interlude-3',
     name: 'Interlude 3',
-    nextId: null
+    nextId: null,
   },
 ];
 
@@ -81,7 +81,7 @@ class GuideService {
       this.cache[guide.id] = {
         id: guide.id,
         name: guide.name,
-        html: this.renderSingleGuide(parsed, guide.nextId)
+        html: this.renderSingleGuide(parsed, guide.nextId),
       };
     }
   }
@@ -123,7 +123,7 @@ class GuideService {
         currentStep = {
           type,
           name,
-          steps: []
+          steps: [],
         };
         continue;
       }
@@ -139,36 +139,45 @@ class GuideService {
         if (line === 'npc') {
           currentStep.steps.push({
             type: 'npc',
-            text: 'Talk to NPCs'
+            text: 'Talk to NPCs',
           });
-        }
-        else if (line === 'tp') {
+        } else if (line === 'tp') {
           currentStep.steps.push({
             type: 'tp',
-            text: 'Teleport back to town'
+            text: 'Teleport back to town',
           });
-        }
-        else {
+        } else {
           throw new Error(`Unknown type at line ${i + 1}: ${line}`);
         }
         continue;
       }
 
       // Content
-      const validType = ['tp', 'kill', 'use', 'find', 'exit', 'travel', 'loot', 'npc', 'wp', 'info'];
+      const validType = [
+        'tp',
+        'kill',
+        'use',
+        'find',
+        'exit',
+        'travel',
+        'loot',
+        'npc',
+        'wp',
+        'info',
+      ];
       const validFlags = ['opt', 'league', 'firstchar'];
       const allFlags = [...validType, ...validFlags];
       const flags = line.substring(0, typeIndex).trim().split(',');
       const content = line.substring(typeIndex + 1).trim();
-      if (!flags.every(f => allFlags.includes(f))) {
+      if (!flags.every((f) => allFlags.includes(f))) {
         throw new Error(`Unknown flags at line ${i + 1}: ${flags}`);
       }
-      if (!flags.some(f => validType.includes(f))) {
+      if (!flags.some((f) => validType.includes(f))) {
         throw new Error(`No valid type at line ${i + 1}: ${flags}`);
       }
       const step: GuideStep = {
-        type: (validType.find(t => flags.includes(t)) as any),
-        text: content
+        type: validType.find((t) => flags.includes(t)) as any,
+        text: content,
       };
       if (flags.includes('opt')) {
         step.optional = true;
@@ -191,17 +200,21 @@ class GuideService {
 
   private renderSingleGuide(content: Guide, nextId: string | null): string {
     return `
-    ${content.zones.map(z => this.renderZone(z)).join('')}
-    ${nextId ? `<div class="act-cards act-cards-full">
+    ${content.zones.map((z) => this.renderZone(z)).join('')}
+    ${
+      nextId
+        ? `<div class="act-cards act-cards-full">
       <a class="act-card" href="/${nextId}">Next section</a>
-    </div>` : ''}
+    </div>`
+        : ''
+    }
     `;
   }
 
   private renderZone(zone: GuideZone): string {
     return `<div class="guide-zone guide-zone-${zone.type}">
       <h3>${zone.name}</h3>
-      <ul>${zone.steps.map(s => this.renderSingleStep(s)).join('')}</ul>
+      <ul>${zone.steps.map((s) => this.renderSingleStep(s)).join('')}</ul>
     </div>`;
   }
 
@@ -209,11 +222,9 @@ class GuideService {
     const extra = [];
     if (step.optional) {
       extra.push('(Optional)');
-    }
-    else if (step.league) {
+    } else if (step.league) {
       extra.push('(Current league)');
-    }
-    else if (step.firstChar) {
+    } else if (step.firstChar) {
       extra.push('(First character)');
     }
     return `<li class="guide-step-${step.type}"><img class="guide-step-icon" src="assets/type-${step.type}.svg" alt="Step type: ${step.type}">${extra.length > 0 ? `${extra.join('')} ` : ''}${this.renderText(step.text)}</li>`;

@@ -1,6 +1,6 @@
-import { rm, mkdir, cp } from "fs/promises";
+import { rm, mkdir, cp } from 'fs/promises';
 import { build } from 'esbuild';
-import { join } from "path";
+import { join } from 'path';
 
 (async () => {
   // Production flag
@@ -27,14 +27,14 @@ import { join } from "path";
     // runtime; bundling them breaks that lookup, so keep them external.
     external: ['pino', 'pino-pretty', 'thread-stream'],
     banner: {
-      js: '// Copyright'
-    }
+      js: '// Copyright',
+    },
   });
 
   // CSS & JS
   console.log('Building frontend...');
   const FRONTEND = [
-    { input: '../src/server/assets/css/main.css', output: '../dist/public/assets/main.min.css' }
+    { input: '../src/server/assets/css/main.css', output: '../dist/public/assets/main.min.css' },
   ];
   for (let i = 0; i < FRONTEND.length; ++i) {
     console.log(`  - ${FRONTEND[i].output}`);
@@ -49,14 +49,20 @@ import { join } from "path";
       sourcemap: !isProd,
       banner: {
         js: '// Copyright',
-        css: '/* Copyright */'
-      }
+        css: '/* Copyright */',
+      },
     });
   }
 
   // Copy public assets
   console.log('Copying assets...');
-  await cp(join(__dirname, '../src/server/assets/public'), join(__dirname, '../dist/public'), { recursive: true });
-  await cp(join(__dirname, '../src/server/content'), join(__dirname, '../dist/data/content'), { recursive: true });
-  await cp(join(__dirname, '../src/server/views'), join(__dirname, '../dist/data/views'), { recursive: true });
+  await cp(join(__dirname, '../src/server/assets/public'), join(__dirname, '../dist/public'), {
+    recursive: true,
+  });
+  await cp(join(__dirname, '../src/server/content'), join(__dirname, '../dist/data/content'), {
+    recursive: true,
+  });
+  await cp(join(__dirname, '../src/server/views'), join(__dirname, '../dist/data/views'), {
+    recursive: true,
+  });
 })();

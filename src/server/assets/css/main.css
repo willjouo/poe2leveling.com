@@ -137,7 +137,7 @@ footer {
     padding-bottom: 0.5rem;
   }
 
-  .nav-toggle:checked~.nav-links {
+  .nav-toggle:checked ~ .nav-links {
     display: flex;
   }
 }
@@ -164,7 +164,7 @@ ul#selector li {
 
 ul#selector a {
   display: inline-block;
-  font-family: "FontinSC";
+  font-family: 'FontinSC';
   color: #fff;
   text-decoration: none;
   padding: 10px;
@@ -323,7 +323,7 @@ h3 {
 
 .guide-text-boss {
   font-family: 'FontinSC';
-  color: #FF0000;
+  color: #ff0000;
 }
 
 .guide-text-item {

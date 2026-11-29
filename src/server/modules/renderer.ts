@@ -1,5 +1,5 @@
-import { Request, Response } from "express";
-import { renderTemplate } from "./template";
+import { Request, Response } from 'express';
+import { renderTemplate } from './template';
 
 export interface PageExtra {
   type: 'js' | 'css' | 'custom';
@@ -21,42 +21,39 @@ export interface PageParams {
 function renderExtra(extra: PageExtra): string {
   if (extra.type == 'js') {
     return `<script src="${extra.content}"></script>`;
-  }
-  else if (extra.type == 'css') {
+  } else if (extra.type == 'css') {
     return `<link rel="stylesheet" href="${extra.content}">`;
-  }
-  else if (extra.type == 'custom') {
+  } else if (extra.type == 'custom') {
     return extra.content;
   }
   throw new Error(`Could not render extra type: ${extra.type}`);
 }
 
 function renderExtras(extras: PageExtra[]): string {
-  return extras.map(e => renderExtra(e)).join('');
+  return extras.map((e) => renderExtra(e)).join('');
 }
 
 export async function renderPage(req: Request, params: PageParams): Promise<string> {
   if (params.type === 'none') {
     return await renderTemplate(params.template, {
-      ...(params.templateVars ? params.templateVars : {})
+      ...(params.templateVars ? params.templateVars : {}),
     });
-  }
-  else if (params.type === 'guest') {
+  } else if (params.type === 'guest') {
     const header = await renderTemplate('parts/header', {
       pageTitle: params.title ? params.title : `PoE 2 Leveling`,
       pageDescription: params.description ?? '',
       url: params.canonical ?? '',
       ldjson: params.ldjson ?? '',
       extras: params.extraHeader ? renderExtras(params.extraHeader) : '',
-      ...(params.templateVars ? params.templateVars : {})
+      ...(params.templateVars ? params.templateVars : {}),
     });
 
     const content = await renderTemplate(params.template, {
-      ...(params.templateVars ? params.templateVars : {})
+      ...(params.templateVars ? params.templateVars : {}),
     });
 
     const footer = await renderTemplate('parts/footer', {
-      extras: params.extraFooter ? renderExtras(params.extraFooter) : ''
+      extras: params.extraFooter ? renderExtras(params.extraFooter) : '',
     });
 
     return `${header}${content}${footer}`;
@@ -72,6 +69,6 @@ export async function send404(req: Request, res: Response) {
   res.status(404);
   sendPage(req, res, {
     type: 'guest',
-    template: '404'
+    template: '404',
   });
 }

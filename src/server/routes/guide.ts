@@ -1,6 +1,6 @@
-import { Router } from "express";
-import { send404, sendPage } from "../modules/renderer";
-import { guideService } from "../modules/guides";
+import { Router } from 'express';
+import { send404, sendPage } from '../modules/renderer';
+import { guideService } from '../modules/guides';
 
 const guideRouter = Router();
 
@@ -19,7 +19,7 @@ guideRouter.get('/', (req, res) => {
     "totalTime": "PT2H"
   }
   </script>`,
-    type: 'guest'
+    type: 'guest',
   });
 });
 
@@ -43,11 +43,10 @@ guideRouter.get('/:id', (req, res) => {
       type: 'guest',
       templateVars: {
         actname: guide.name,
-        actcontent: guide.html
-      }
+        actcontent: guide.html,
+      },
     });
-  }
-  catch {
+  } catch {
     send404(req, res);
   }
 });

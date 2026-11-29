@@ -1,13 +1,13 @@
-import { NextFunction, Request, Response } from "express";
+import { NextFunction, Request, Response } from 'express';
 import express from 'express';
-import { createServer } from "node:http";
-import { error, info, initialize, logErrorSync } from "./modules/log";
-import { fromRoot } from "./modules/root";
-import { send404 } from "./modules/renderer";
-import { matomoTracker } from "./modules/matomo";
-import guideRouter from "./routes/guide";
-import { guideService } from "./modules/guides";
-import legalRouter from "./routes/legal";
+import { createServer } from 'node:http';
+import { error, info, initialize, logErrorSync } from './modules/log';
+import { fromRoot } from './modules/root';
+import { send404 } from './modules/renderer';
+import { matomoTracker } from './modules/matomo';
+import guideRouter from './routes/guide';
+import { guideService } from './modules/guides';
+import legalRouter from './routes/legal';
 
 export class WebServer {
   private isExiting: boolean = false;
@@ -78,8 +78,7 @@ export class WebServer {
           params.token_auth = token;
         }
         matomoTracker.track(params);
-      }
-      catch (e: unknown) {
+      } catch (e: unknown) {
         error(`${e}`);
       }
       next();
@@ -126,4 +125,4 @@ export class WebServer {
   }
 }
 
-(new WebServer()).start();
+new WebServer().start();

@@ -64,15 +64,15 @@ export async function initialize(logFolder: string): Promise<void> {
   // stdout: pretty when running interactively, NDJSON when piped/containerized
   const stdoutTarget: TransportTargetOptions = process.stdout.isTTY
     ? {
-      target: 'pino-pretty',
-      level: LOG_LEVEL,
-      options: { colorize: true, translateTime: 'yyyy-mm-dd HH:MM:ss', ignore: 'pid,hostname' },
-    }
+        target: 'pino-pretty',
+        level: LOG_LEVEL,
+        options: { colorize: true, translateTime: 'yyyy-mm-dd HH:MM:ss', ignore: 'pid,hostname' },
+      }
     : {
-      target: 'pino/file',
-      level: LOG_LEVEL,
-      options: { destination: 1 },
-    };
+        target: 'pino/file',
+        level: LOG_LEVEL,
+        options: { destination: 1 },
+      };
 
   const transport = pino.transport({
     targets: [
@@ -132,9 +132,7 @@ export async function error(message: string, _color?: string): Promise<void> {
 export function logErrorSync(err: unknown): void {
   const separator = '='.repeat(80);
   const timestamp = new Date().toISOString().replace('T', ' ').split('.')[0];
-  const message = err instanceof Error
-    ? `${err.message}\n${err.stack ?? ''}`
-    : String(err);
+  const message = err instanceof Error ? `${err.message}\n${err.stack ?? ''}` : String(err);
 
   const entry = `${separator}\n[${timestamp}] FATAL:\n${message}\n${separator}\n`;
 
