@@ -7,7 +7,7 @@ import { createServer } from 'node:http';
 import { error, info, initialize, logErrorSync } from './modules/log';
 import { fromRoot } from './modules/root';
 import { send404 } from './modules/renderer';
-import { matomoTracker } from './modules/matomo';
+import { createMatomoMiddleware } from './modules/matomo';
 import guideRouter from './routes/guide';
 import { guideService } from './modules/guides';
 import legalRouter from './routes/legal';
@@ -65,33 +65,7 @@ export class WebServer {
     });
 
     // Analytics
-    const tracker = matomoTracker;
-    if (tracker) {
-      tracker.on('error', (err: Error) => error(`[matomo] ${err.message}`));
-      this.server.use((req, _res, next) => {
-        if ((req.headers['user-agent'] ?? '').toLowerCase().includes('uptime-kuma')) {
-          return next();
-        }
-        try {
-          const params: Record<string, string> = {
-            url: `${config.siteUrl}${req.originalUrl}`,
-            ua: req.headers['user-agent'] ?? '',
-            lang: req.headers['accept-language'] ?? '',
-            urlref: req.headers['referer'] ?? '',
-            cip: req.ip ?? '',
-          };
-          if (config.matomo.token) {
-            params.token_auth = config.matomo.token;
-          }
-          tracker.track(params);
-        } catch (e: unknown) {
-          error(`${e}`);
-        }
-        next();
-      });
-    } else {
-      await info('[matomo] MATOMO_URL not set, tracking disabled');
-    }
+    this.server.use(await createMatomoMiddleware());
 
     // Non-session routes
     this.server.use(seoRouter);

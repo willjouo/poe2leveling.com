@@ -2,6 +2,7 @@ import { Request, Response } from 'express';
 import { renderTemplate } from './template';
 import { config } from './config';
 import { siteInfo } from './site';
+import { markPageView } from './matomo';
 
 export interface PageExtra {
   type: 'js' | 'css' | 'custom';
@@ -73,6 +74,7 @@ export async function renderPage(req: Request, params: PageParams): Promise<stri
 }
 
 export async function sendPage(req: Request, res: Response, params: PageParams): Promise<void> {
+  markPageView(res, params.title ?? '');
   res.send(await renderPage(req, params));
 }
 
