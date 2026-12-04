@@ -28,7 +28,7 @@ guideRouter.get('/:id.md', (req, res) => {
     const guide = guideService.getGuide(req.params.id);
     res.type('text/markdown; charset=utf-8').send(`# ${guide.name}\n\n${guide.md}`);
   } catch {
-    res.status(404).send(`Could not find guide.`);
+    res.status(404).type('text/plain').send(`Could not find guide.`);
   }
 });
 
