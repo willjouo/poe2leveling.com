@@ -31,3 +31,11 @@ networks:
   traefik:
     external: true
 ```
+
+## License
+
+- **Source code**: [MIT](LICENSE).
+- **Guide content** (`src/server/content/*.yml`): [CC BY-NC-SA 4.0](src/server/content/LICENSE). You can share and adapt it for non-commercial purposes, as long as you credit poe2leveling.com and share your changes under the same license.
+- **Not covered by these licenses**: Path of Exile artwork, names and other game assets are the property of [Grinding Gear Games](https://www.grindinggear.com/). The Fontin font is the property of [exljbris](https://www.exljbris.com/) and distributed under its own license.
+
+poe2leveling.com is a fan-made site, not affiliated with or endorsed by Grinding Gear Games.
