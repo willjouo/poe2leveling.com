@@ -3,7 +3,7 @@ import { config } from './modules/config';
 
 import { NextFunction, Request, Response } from 'express';
 import express from 'express';
-import { createServer } from 'node:http';
+import { createServer, Server } from 'node:http';
 import { error, info, initialize, logErrorSync } from './modules/log';
 import { fromRoot } from './modules/root';
 import { send404 } from './modules/renderer';
@@ -20,6 +20,8 @@ export class WebServer {
   private isExiting: boolean = false;
 
   private server: express.Express | null = null;
+
+  private httpServer: Server | null = null;
 
   constructor() {
     this.gracefulShutdown = this.gracefulShutdown.bind(this);
@@ -87,7 +89,8 @@ export class WebServer {
     });
 
     // Start main HTTP server
-    createServer(this.server).listen(config.port, async () => {
+    this.httpServer = createServer(this.server);
+    this.httpServer.listen(config.port, async () => {
       await info(`Main server listening on port ${config.port}`);
     });
   }
@@ -103,6 +106,19 @@ export class WebServer {
 
     await info(`[main] Shutting down${source ? ` (from ${source})` : ''}...`);
     this.isExiting = true;
+
+    // Stop accepting connections and let in-flight requests finish (10s max)
+    if (this.httpServer) {
+      const httpServer = this.httpServer;
+      httpServer.closeIdleConnections();
+      await new Promise<void>((resolve) => {
+        const timer = setTimeout(resolve, 10_000);
+        httpServer.close(() => {
+          clearTimeout(timer);
+          resolve();
+        });
+      });
+    }
 
     await info('[main] Exiting...');
     process.exit(code);
