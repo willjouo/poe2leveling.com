@@ -2,6 +2,8 @@ import { Request, Response, Router } from 'express';
 import { send404, sendPage } from '../modules/renderer';
 import { guideService } from '../modules/guides';
 import { config } from '../modules/config';
+import { siteInfo } from '../modules/site';
+import { guideJsonLd, homeJsonLd } from '../modules/structured-data';
 
 const guideRouter = Router();
 
@@ -15,20 +17,13 @@ guideRouter.get('/', (req, res) => {
     res.type('text/markdown; charset=utf-8').send(guideService.getLlmsTxt());
     return;
   }
+  const homeDescription = `Path of Exile 2 campaign guide for patch ${siteInfo().gameVersion}: fast, zone-by-zone walkthrough of Acts 1-4 and Interludes 1-3. Level efficiently and never miss key quests, permanent buffs or items.`;
   sendPage(req, res, {
     template: 'home',
     title: `Path of Exile 2 Campaign Guide`,
-    description: `Path of Exile 2 Campaign Guide - Act 1-4 and interludes walkthrough - Fast, simple, zone-by-zone steps to level efficiently and never miss key quests or items.`,
+    description: homeDescription,
     canonical: `${config.siteUrl}/`,
-    ldjson: `<script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "HowTo",
-    "name": "Path of Exile 2 Campaign Guide",
-    "description": "Fast, minimal Path of Exile 2 campaign guide covering all acts (Act 1-4) and interludes. Step-by-step walkthrough designed for efficient campaign progression.",
-    "totalTime": "PT2H"
-  }
-  </script>`,
+    ldjson: homeJsonLd(homeDescription),
     type: 'guest',
     extraHeader: [
       {
@@ -69,20 +64,13 @@ guideRouter.get('/:id', (req, res) => {
       res.type('text/markdown; charset=utf-8').send(guide.md);
       return;
     }
+    const description = `${guide.name} walkthrough for Path of Exile 2 (${siteInfo().gameVersion}): ${guide.summary}. Zone-by-zone steps to level fast and never miss key quests or items.`;
     sendPage(req, res, {
       template: 'guide',
       title: `${guide.name} | Path of Exile 2 Campaign Guide`,
-      description: `${guide.name} walkthrough - Path of Exile 2 Campaign Guide - Fast, simple, zone-by-zone steps to level efficiently and never miss key quests or items.`,
+      description,
       canonical: `${config.siteUrl}/${req.params.id}`,
-      ldjson: `<script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "HowTo",
-    "name": "Path of Exile 2 Campaign Guide (${guide.name})",
-    "description": "Fast, minimal Path of Exile 2 campaign guide covering ${guide.name}. Step-by-step walkthrough designed for efficient campaign progression.",
-    "totalTime": "PT2H"
-  }
-  </script>`,
+      ldjson: guideJsonLd(guide, description),
       type: 'guest',
       extraHeader: [
         {

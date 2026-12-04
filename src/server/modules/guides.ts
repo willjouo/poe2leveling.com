@@ -27,6 +27,7 @@ interface GuideStep {
 export interface GuideRender {
   id: string;
   name: string;
+  summary: string;
   html: string;
   md: string;
 }
@@ -116,6 +117,7 @@ class GuideService {
       this.cache[guide.id] = {
         id: guide.id,
         name: guide.name,
+        summary: guide.summary,
         html: this.renderHTMLGuide(fileContent, guide.nextId),
         md: this.renderMarkdownGuide(guide, fileContent, 1),
       };
