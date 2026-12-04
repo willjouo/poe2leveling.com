@@ -1,5 +1,7 @@
 # poe2leveling.com
 
+A "motherfucking website" for a lightweight leveling guide for Path of Exile 2.
+
 ## Deployment
 
 Tag as `v*`. Then:
