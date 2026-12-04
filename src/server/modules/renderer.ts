@@ -14,6 +14,7 @@ export interface PageParams {
   title?: string;
   description?: string;
   canonical?: string;
+  robots?: string;
   ldjson?: string;
   template: string;
   templateVars?: { [key: string]: string };
@@ -52,6 +53,7 @@ export async function renderPage(req: Request, params: PageParams): Promise<stri
       ...globalVars(),
       pageTitle: params.title ? params.title : `PoE 2 Leveling`,
       pageDescription: params.description ?? '',
+      robots: params.robots ?? 'index, follow',
       url: params.canonical ?? '',
       ldjson: params.ldjson ?? '',
       extras: params.extraHeader ? renderExtras(params.extraHeader) : '',
@@ -83,5 +85,6 @@ export async function send404(req: Request, res: Response) {
   sendPage(req, res, {
     type: 'guest',
     template: '404',
+    robots: 'noindex, follow',
   });
 }
