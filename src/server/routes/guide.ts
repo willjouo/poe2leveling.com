@@ -50,6 +50,12 @@ guideRouter.get('/:id', (req, res) => {
   }
   </script>`,
       type: 'guest',
+      extraHeader: [
+        {
+          type: 'custom',
+          content: `<link rel="alternate" type="text/markdown" href="/${req.params.id}.md">`,
+        },
+      ],
       templateVars: {
         actname: guide.name,
         actcontent: guide.html,
