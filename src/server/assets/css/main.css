@@ -51,6 +51,28 @@ a {
   text-decoration: underline;
 }
 
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid #d7c3a6;
+  outline-offset: 2px;
+}
+
+/* Hidden until focused with the keyboard */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 2000;
+  padding: 0.5rem 1rem;
+  background-color: #d7c3a6;
+  color: #050505;
+  font-family: 'FontinSC';
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+}
+
 footer {
   text-align: center;
   font-size: 0.9rem;
@@ -93,6 +115,11 @@ footer {
   display: none;
 }
 
+.nav-toggle:focus-visible + .nav-toggle-label {
+  outline: 2px solid #d7c3a6;
+  outline-offset: 2px;
+}
+
 .nav-toggle-label {
   display: none;
   cursor: pointer;
@@ -120,9 +147,15 @@ footer {
   display: block;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a:focus-visible {
   background-color: #1a1a1a;
   color: #fff;
+}
+
+.nav-links a[aria-current='page'] {
+  color: #fff;
+  box-shadow: inset 0 0 4px #8a7a5a;
 }
 
 .nav-links .nav-github {
@@ -140,6 +173,19 @@ footer {
 }
 
 @media (max-width: 640px) {
+  /* Visually hidden but still reachable with Tab and toggled with Space */
+  .nav-toggle {
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    opacity: 0;
+  }
+
   .nav-toggle-label {
     display: block;
   }
@@ -230,7 +276,8 @@ ul#selector a:hover {
   text-decoration: none;
 }
 
-.act-card:hover {
+.act-card:hover,
+.act-card:focus-visible {
   background-color: #141414;
   border-color: #8a7a5a;
   color: #fff;
@@ -240,7 +287,8 @@ ul#selector a:hover {
   border-color: #1a3252;
 }
 
-.act-card-interlude:hover {
+.act-card-interlude:hover,
+.act-card-interlude:focus-visible {
   border-color: #2a5282;
   background-color: rgba(26, 50, 82, 0.1);
 }
@@ -270,9 +318,9 @@ summary h2 {
 }
 
 /*******************************************************************************
- * ACT / H3 & LIST
+ * ACT / ZONE TITLE & LIST
  ******************************************************************************/
-h3 {
+.guide-zone h2 {
   font-family: 'FontinSC';
   font-weight: normal;
   font-size: 1.4rem;
@@ -290,7 +338,7 @@ h3 {
   border: 1px solid rgba(26, 50, 82, 1);
 }
 
-.guide-zone-town h3 {
+.guide-zone-town h2 {
   background-color: rgba(26, 50, 82, 0.33);
 }
 

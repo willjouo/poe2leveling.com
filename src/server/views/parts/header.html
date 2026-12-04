@@ -48,12 +48,14 @@
 
 <body>
 
-  <nav class="navbar">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <nav class="navbar" aria-label="Main">
     <div class="navbar-inner">
       <a class="navbar-brand" href="/">PoE 2 Leveling</a>
-      <input type="checkbox" id="nav-toggle" class="nav-toggle">
-      <label for="nav-toggle" class="nav-toggle-label">&#9776;</label>
-      <ul class="nav-links">
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Menu" aria-controls="nav-links">
+      <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true">&#9776;</label>
+      <ul class="nav-links" id="nav-links">
         <li><a href="/act-1">Act 1</a></li>
         <li><a href="/act-2">Act 2</a></li>
         <li><a href="/act-3">Act 3</a></li>

@@ -43,6 +43,11 @@ function globalVars(): Record<string, string> {
   return { siteUrl: config.siteUrl, ...siteInfo() };
 }
 
+function markCurrentNavLink(header: string, path: string): string {
+  const link = `<a href="${path}">`;
+  return header.replace(link, `<a href="${path}" aria-current="page">`);
+}
+
 export async function renderPage(req: Request, params: PageParams): Promise<string> {
   if (params.type === 'none') {
     return await renderTemplate(params.template, {
@@ -50,7 +55,7 @@ export async function renderPage(req: Request, params: PageParams): Promise<stri
       ...(params.templateVars ? params.templateVars : {}),
     });
   } else if (params.type === 'guest') {
-    const header = await renderTemplate('parts/header', {
+    const headerTemplate = await renderTemplate('parts/header', {
       ...globalVars(),
       pageTitle: escapeHTML(params.title ? params.title : `PoE 2 Leveling`),
       pageDescription: escapeHTML(params.description ?? ''),
@@ -60,6 +65,7 @@ export async function renderPage(req: Request, params: PageParams): Promise<stri
       extras: params.extraHeader ? renderExtras(params.extraHeader) : '',
       ...(params.templateVars ? params.templateVars : {}),
     });
+    const header = markCurrentNavLink(headerTemplate, req.path);
 
     const content = await renderTemplate(params.template, {
       ...globalVars(),

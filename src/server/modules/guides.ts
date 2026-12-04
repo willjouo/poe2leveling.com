@@ -162,7 +162,7 @@ class GuideService {
 
   private renderHTMLZone(zone: GuideZone): string {
     return `<div class="guide-zone guide-zone-${zone.type}">
-      <h3>${zone.name}</h3>
+      <h2>${zone.name}</h2>
       <ul>${zone.steps.map((s) => this.renderHTMLStep(s)).join('')}</ul>
     </div>`;
   }
