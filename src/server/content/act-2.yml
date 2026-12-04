@@ -223,7 +223,7 @@ zones:
       - type: travel
         text: Travel to [zone:Hilani Gates] but don't enter the zone
       - type: use
-        text: "[entity:Sound the Horn] at the top of the caravan"
+        text: '[entity:Sound the Horn] at the top of the caravan'
       - type: npc
         text: Talk to [npc:Sekhema Asala]
       - type: travel

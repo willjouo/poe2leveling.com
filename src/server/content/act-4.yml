@@ -148,7 +148,7 @@ zones:
         text: Loot the chest behind the waterfall for a [gem:Skill Gem Lvl 12]
         optional: true
       - type: kill
-        text: "Do all tests: Fire, Nature and Cold"
+        text: 'Do all tests: Fire, Nature and Cold'
       - type: use
         text: Find the Silent Hall and an altar to [entity:Pay your Respects], than talk
           to [npc:Navali]
