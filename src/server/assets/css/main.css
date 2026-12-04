@@ -1,15 +1,25 @@
+/*
+ * Alegreya and Alegreya SC: SIL Open Font License, see Alegreya-OFL.txt
+ */
 @font-face {
-  font-family: 'Fontin';
-  src: url('./Fontin-Regular.ttf') format('truetype');
+  font-family: 'Alegreya';
+  src: url('./Alegreya-Medium.woff2') format('woff2');
+  font-display: swap;
 }
 
 @font-face {
-  font-family: 'FontinSC';
-  src: url('./Fontin-SmallCaps.ttf') format('truetype');
+  font-family: 'Alegreya SC';
+  src: url('./AlegreyaSC-Medium.woff2') format('woff2');
+  font-display: swap;
+}
+
+:root {
+  --font-body: 'Alegreya', Georgia, serif;
+  --font-heading: 'Alegreya SC', Georgia, serif;
 }
 
 body {
-  font-family: 'Fontin';
+  font-family: var(--font-body);
   color: #d7c3a6;
   background-color: #050505;
   font-size: 18px;
@@ -31,7 +41,7 @@ main,
 
 h1,
 h2 {
-  font-family: 'FontinSC';
+  font-family: var(--font-heading);
   font-weight: normal;
 }
 
@@ -66,7 +76,7 @@ a {
   padding: 0.5rem 1rem;
   background-color: #d7c3a6;
   color: #050505;
-  font-family: 'FontinSC';
+  font-family: var(--font-heading);
 }
 
 .skip-link:focus {
@@ -103,7 +113,7 @@ footer {
 }
 
 .navbar-brand {
-  font-family: 'FontinSC';
+  font-family: var(--font-heading);
   font-size: 1.1rem;
   color: #d7c3a6;
   text-decoration: none;
@@ -138,7 +148,7 @@ footer {
 }
 
 .nav-links a {
-  font-family: 'FontinSC';
+  font-family: var(--font-heading);
   color: #d7c3a6;
   text-decoration: none;
   padding: 0.45rem 0.65rem;
@@ -228,7 +238,7 @@ ul#selector li {
 
 ul#selector a {
   display: inline-block;
-  font-family: 'FontinSC';
+  font-family: var(--font-heading);
   color: #fff;
   text-decoration: none;
   padding: 10px;
@@ -270,7 +280,7 @@ ul#selector a:hover {
   background-color: #0d0d0d;
   border: 1px solid #3a3a3a;
   border-radius: 6px;
-  font-family: 'FontinSC';
+  font-family: var(--font-heading);
   font-size: 1.6rem;
   color: #d7c3a6;
   text-decoration: none;
@@ -321,10 +331,10 @@ summary h2 {
  * ACT / ZONE TITLE & LIST
  ******************************************************************************/
 .guide-zone h2 {
-  font-family: 'FontinSC';
+  font-family: var(--font-heading);
   font-weight: normal;
   font-size: 1.4rem;
-  padding: 10px 5px;
+  padding: 10px 10px;
   color: #ddd;
   margin: 0;
 }
@@ -383,31 +393,31 @@ summary h2 {
 
 .guide-text-zone,
 .guide-text-entity {
-  font-family: 'FontinSC';
+  font-family: var(--font-heading);
   color: #ffffff;
 }
 
 .guide-text-boss {
-  font-family: 'FontinSC';
+  font-family: var(--font-heading);
   color: #ff0000;
 }
 
 .guide-text-item {
-  font-family: 'FontinSC';
+  font-family: var(--font-heading);
   color: #00ff00;
 }
 
 .guide-text-npc {
-  font-family: 'FontinSC';
+  font-family: var(--font-heading);
   color: #ffff00;
 }
 
 .guide-text-gem {
-  font-family: 'FontinSC';
+  font-family: var(--font-heading);
   color: #1ba29b;
 }
 
 .guide-text-rare {
-  font-family: 'FontinSC';
+  font-family: var(--font-heading);
   color: #ff7;
 }

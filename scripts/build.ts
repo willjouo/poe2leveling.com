@@ -45,7 +45,7 @@ import { join } from 'path';
       platform: 'browser',
       bundle: true,
       minify: isProd,
-      external: ['*.ttf', '*.jpg'],
+      external: ['*.woff2', '*.jpg'],
       sourcemap: !isProd,
       banner: {
         js: '// Copyright',

@@ -28,5 +28,5 @@ This license applies to the source code only. It does not cover:
   (see src/server/content/LICENSE);
 - Path of Exile artwork, names and other game assets, which are the property
   of Grinding Gear Games;
-- the Fontin font files, which are the property of exljbris and distributed
-  under their own license.
+- the Alegreya and Alegreya SC font files, licensed under the SIL Open Font
+  License 1.1 (see src/server/assets/public/assets/Alegreya-OFL.txt).
