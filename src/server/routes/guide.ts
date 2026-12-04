@@ -23,13 +23,24 @@ guideRouter.get('/', (req, res) => {
   });
 });
 
+guideRouter.get('/llms.txt', (_req, res) => {
+  res.type('text/plain; charset=utf-8').send(guideService.getLlmsTxt());
+});
+
+guideRouter.get('/llms-full.txt', (_req, res) => {
+  res
+    .type('text/plain; charset=utf-8')
+    .set('Link', `<https://poe2leveling.com/>; rel="canonical"`)
+    .send(guideService.getLlmsFullTxt());
+});
+
 guideRouter.get('/:id.md', (req, res) => {
   try {
     const guide = guideService.getGuide(req.params.id);
     res
       .type('text/markdown; charset=utf-8')
       .set('Link', `<https://poe2leveling.com/${req.params.id}>; rel="canonical"`)
-      .send(`# ${guide.name}\nSource: https://poe2leveling.com/${req.params.id}\n\n${guide.md}`);
+      .send(guide.md);
   } catch {
     res.status(404).type('text/plain').send(`Could not find guide.`);
   }

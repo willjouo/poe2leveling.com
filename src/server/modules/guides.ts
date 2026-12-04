@@ -36,6 +36,19 @@ interface GuideParams {
   summary: string;
 }
 
+const SITE_URL = 'https://poe2leveling.com';
+const SITE_TITLE = 'Path of Exile 2 Campaign Guide';
+
+const LLMS_INTRO = `> Fast, minimal zone-by-zone walkthrough of the Path of Exile 2 campaign (Acts 1-4 and Interludes 1-3), up to date for patch 0.5.1 "Return of the Ancients". Each step tells the player what to kill, loot, talk to or where to go next, so they level efficiently without missing key quests, permanent buffs or items.
+
+Guides are split by zone, listed in the order they are played. Step prefixes:
+
+- **(Optional)**: not required to progress, but usually worth doing (gems, buffs, items)
+- **(Current league)**: league mechanic content, only relevant in the current league
+- **(First character)**: only needed the first time an account plays the campaign
+
+Names in bold are bosses, NPCs, zones, items or gems as named in game.`;
+
 const GUIDES: GuideParams[] = [
   {
     id: 'act-1',
@@ -86,8 +99,11 @@ const GUIDES: GuideParams[] = [
 
 class GuideService {
   private cache: Record<string, GuideRender> = {};
+  private llmsTxt = '';
+  private llmsFullTxt = '';
 
   async initialize() {
+    const fullSections: string[] = [];
     for (const guide of GUIDES) {
       const fileContent: Guide = parse(
         await readFile(fromRoot(`data/content/${guide.id}.yml`), 'utf8'),
@@ -96,9 +112,20 @@ class GuideService {
         id: guide.id,
         name: guide.name,
         html: this.renderHTMLGuide(fileContent, guide.nextId),
-        md: this.renderMarkdownGuide(fileContent),
+        md: this.renderMarkdownGuide(guide, fileContent, 1),
       };
+      fullSections.push(this.renderMarkdownGuide(guide, fileContent, 2));
     }
+    this.llmsTxt = this.renderLlmsTxt();
+    this.llmsFullTxt = this.renderLlmsFullTxt(fullSections);
+  }
+
+  getLlmsTxt(): string {
+    return this.llmsTxt;
+  }
+
+  getLlmsFullTxt(): string {
+    return this.llmsFullTxt;
   }
 
   getGuide(id: string): GuideRender {
@@ -146,12 +173,44 @@ class GuideService {
     });
   }
 
-  private renderMarkdownGuide(content: Guide): string {
-    return content.zones.map((z) => this.renderMarkdownZone(z)).join('\n\n');
+  private renderLlmsTxt(): string {
+    const links = GUIDES.map((g) => `- [${g.name}](${SITE_URL}/${g.id}.md): ${g.summary}`);
+    return `# ${SITE_TITLE}
+
+${LLMS_INTRO}
+
+## Campaign
+
+${links.join('\n')}
+
+## Optional
+
+- [Full campaign](${SITE_URL}/llms-full.txt): every guide above in a single Markdown file
+- [Home page](${SITE_URL}/): HTML version of the site
+- [Source code](https://github.com/willjouo/poe2campaignguide): report errors or suggest changes via issues or pull requests
+`;
   }
 
-  private renderMarkdownZone(zone: GuideZone): string {
-    return `## ${zone.name}\n\n${zone.steps.map((s) => this.renderMarkdownStep(s)).join('\n')}`;
+  private renderLlmsFullTxt(sections: string[]): string {
+    const toc = GUIDES.map((g) => `- ${g.name}: ${g.summary}`);
+    return `# ${SITE_TITLE}
+
+${LLMS_INTRO}
+
+Contents:
+
+${toc.join('\n')}
+
+${sections.join('\n')}`;
+  }
+
+  private renderMarkdownGuide(guide: GuideParams, content: Guide, level: number): string {
+    const zones = content.zones.map((z) => this.renderMarkdownZone(z, level + 1)).join('\n\n');
+    return `${'#'.repeat(level)} ${guide.name}\n\nSource: ${SITE_URL}/${guide.id}\n\n${zones}\n`;
+  }
+
+  private renderMarkdownZone(zone: GuideZone, level: number): string {
+    return `${'#'.repeat(level)} ${zone.name}\n\n${zone.steps.map((s) => this.renderMarkdownStep(s)).join('\n')}`;
   }
 
   private renderMarkdownStep(step: GuideStep): string {
