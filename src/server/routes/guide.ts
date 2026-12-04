@@ -1,6 +1,7 @@
 import { Request, Response, Router } from 'express';
 import { send404, sendPage } from '../modules/renderer';
 import { guideService } from '../modules/guides';
+import { config } from '../modules/config';
 
 const guideRouter = Router();
 
@@ -18,7 +19,7 @@ guideRouter.get('/', (req, res) => {
     template: 'home',
     title: `Path of Exile 2 Campaign Guide`,
     description: `Path of Exile 2 Campaign Guide - Act 1-4 and interludes walkthrough - Fast, simple, zone-by-zone steps to level efficiently and never miss key quests or items.`,
-    canonical: `https://poe2leveling.com/`,
+    canonical: `${config.siteUrl}/`,
     ldjson: `<script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -45,7 +46,7 @@ guideRouter.get('/llms.txt', (_req, res) => {
 guideRouter.get('/llms-full.txt', (_req, res) => {
   res
     .type('text/plain; charset=utf-8')
-    .set('Link', `<https://poe2leveling.com/>; rel="canonical"`)
+    .set('Link', `<${config.siteUrl}/>; rel="canonical"`)
     .send(guideService.getLlmsFullTxt());
 });
 
@@ -54,7 +55,7 @@ guideRouter.get('/:id.md', (req, res) => {
     const guide = guideService.getGuide(req.params.id);
     res
       .type('text/markdown; charset=utf-8')
-      .set('Link', `<https://poe2leveling.com/${req.params.id}>; rel="canonical"`)
+      .set('Link', `<${config.siteUrl}/${req.params.id}>; rel="canonical"`)
       .send(guide.md);
   } catch {
     res.status(404).type('text/plain').send(`Could not find guide.`);
@@ -72,7 +73,7 @@ guideRouter.get('/:id', (req, res) => {
       template: 'guide',
       title: `${guide.name} | Path of Exile 2 Campaign Guide`,
       description: `${guide.name} walkthrough - Path of Exile 2 Campaign Guide - Fast, simple, zone-by-zone steps to level efficiently and never miss key quests or items.`,
-      canonical: `https://poe2leveling.com/${req.params.id}`,
+      canonical: `${config.siteUrl}/${req.params.id}`,
       ldjson: `<script type="application/ld+json">
   {
     "@context": "https://schema.org",

@@ -1,3 +1,6 @@
+// load config first
+import { config } from './modules/config';
+
 import { NextFunction, Request, Response } from 'express';
 import express from 'express';
 import { createServer } from 'node:http';
@@ -59,30 +62,33 @@ export class WebServer {
     });
 
     // Analytics
-    matomoTracker.on('error', (err: Error) => error(`[matomo] ${err.message}`));
-    this.server.use((req, _res, next) => {
-      if ((req.headers['user-agent'] ?? '').toLowerCase().includes('uptime-kuma')) {
-        return next();
-      }
-      try {
-        const clientIp = req.ip ?? '';
-        const token = process.env.MATOMO_TOKEN ?? '';
-        const params: Record<string, string> = {
-          url: `https://poe2leveling.com${req.originalUrl}`,
-          ua: req.headers['user-agent'] ?? '',
-          lang: req.headers['accept-language'] ?? '',
-          urlref: req.headers['referer'] ?? '',
-          cip: clientIp,
-        };
-        if (token) {
-          params.token_auth = token;
+    const tracker = matomoTracker;
+    if (tracker) {
+      tracker.on('error', (err: Error) => error(`[matomo] ${err.message}`));
+      this.server.use((req, _res, next) => {
+        if ((req.headers['user-agent'] ?? '').toLowerCase().includes('uptime-kuma')) {
+          return next();
         }
-        matomoTracker.track(params);
-      } catch (e: unknown) {
-        error(`${e}`);
-      }
-      next();
-    });
+        try {
+          const params: Record<string, string> = {
+            url: `${config.siteUrl}${req.originalUrl}`,
+            ua: req.headers['user-agent'] ?? '',
+            lang: req.headers['accept-language'] ?? '',
+            urlref: req.headers['referer'] ?? '',
+            cip: req.ip ?? '',
+          };
+          if (config.matomo.token) {
+            params.token_auth = config.matomo.token;
+          }
+          tracker.track(params);
+        } catch (e: unknown) {
+          error(`${e}`);
+        }
+        next();
+      });
+    } else {
+      await info('[matomo] MATOMO_URL not set, tracking disabled');
+    }
 
     // Non-session routes
     this.server.use(legalRouter);
@@ -102,9 +108,8 @@ export class WebServer {
     });
 
     // Start main HTTP server
-    const port = process.env.PORT ?? 3000;
-    createServer(this.server).listen(port, async () => {
-      await info(`Main server listening on port ${port}`);
+    createServer(this.server).listen(config.port, async () => {
+      await info(`Main server listening on port ${config.port}`);
     });
   }
 

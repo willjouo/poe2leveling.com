@@ -1,25 +1,16 @@
 import EventEmitter from 'node:events';
+import { config } from './config';
 
 export class MatomoTracker extends EventEmitter {
   private siteId: number;
   private trackerUrl: string;
 
-  /**
-   * @param trackerUrl https://example.com/matomo.php
-   */
   constructor(siteId: number, trackerUrl: string) {
     super();
     this.siteId = siteId;
     this.trackerUrl = trackerUrl;
   }
 
-  /**
-   * Fire-and-forget tracking call to the Matomo HTTP API.
-   * Errors are emitted as 'error' events rather than thrown.
-   *
-   * For a full list of parameters see:
-   * https://developer.matomo.org/api-reference/tracking-api
-   */
   track(options: Record<string, string | number>): void {
     if (!('url' in options)) {
       throw new Error('No URL specified.');
@@ -40,4 +31,7 @@ export class MatomoTracker extends EventEmitter {
   }
 }
 
-export const matomoTracker = new MatomoTracker(2, 'https://analytics.wllm.fr/matomo.php');
+/** null when MATOMO_URL is not configured: tracking is disabled. */
+export const matomoTracker = config.matomo.url
+  ? new MatomoTracker(config.matomo.siteId, config.matomo.url)
+  : null;

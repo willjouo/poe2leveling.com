@@ -65,4 +65,9 @@ import { join } from 'path';
   await cp(join(__dirname, '../src/server/views'), join(__dirname, '../dist/data/views'), {
     recursive: true,
   });
+
+  // dev .env
+  if (!isProd) {
+    await cp(join(__dirname, '../.env'), join(__dirname, '../dist/.env'));
+  }
 })();

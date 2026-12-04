@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { fromRoot } from './root';
 import { parse } from 'yaml';
+import { config } from './config';
 
 interface Guide {
   id: string;
@@ -36,7 +37,6 @@ interface GuideParams {
   summary: string;
 }
 
-const SITE_URL = 'https://poe2leveling.com';
 const SITE_TITLE = 'Path of Exile 2 Campaign Guide';
 
 const LLMS_INTRO = `> Fast, minimal zone-by-zone walkthrough of the Path of Exile 2 campaign (Acts 1-4 and Interludes 1-3), up to date for patch 0.5.1 "Return of the Ancients". Each step tells the player what to kill, loot, talk to or where to go next, so they level efficiently without missing key quests, permanent buffs or items.
@@ -174,7 +174,7 @@ class GuideService {
   }
 
   private renderLlmsTxt(): string {
-    const links = GUIDES.map((g) => `- [${g.name}](${SITE_URL}/${g.id}.md): ${g.summary}`);
+    const links = GUIDES.map((g) => `- [${g.name}](${config.siteUrl}/${g.id}.md): ${g.summary}`);
     return `# ${SITE_TITLE}
 
 ${LLMS_INTRO}
@@ -185,8 +185,8 @@ ${links.join('\n')}
 
 ## Optional
 
-- [Full campaign](${SITE_URL}/llms-full.txt): every guide above in a single Markdown file
-- [Home page](${SITE_URL}/): HTML version of the site
+- [Full campaign](${config.siteUrl}/llms-full.txt): every guide above in a single Markdown file
+- [Home page](${config.siteUrl}/): HTML version of the site
 - [Source code](https://github.com/willjouo/poe2campaignguide): report errors or suggest changes via issues or pull requests
 `;
   }
@@ -206,7 +206,7 @@ ${sections.join('\n')}`;
 
   private renderMarkdownGuide(guide: GuideParams, content: Guide, level: number): string {
     const zones = content.zones.map((z) => this.renderMarkdownZone(z, level + 1)).join('\n\n');
-    return `${'#'.repeat(level)} ${guide.name}\n\nSource: ${SITE_URL}/${guide.id}\n\n${zones}\n`;
+    return `${'#'.repeat(level)} ${guide.name}\n\nSource: ${config.siteUrl}/${guide.id}\n\n${zones}\n`;
   }
 
   private renderMarkdownZone(zone: GuideZone, level: number): string {
