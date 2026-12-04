@@ -125,6 +125,20 @@ footer {
   color: #fff;
 }
 
+.nav-links .nav-github {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav-github-icon {
+  display: block;
+}
+
+.nav-github-label {
+  display: none;
+}
+
 @media (max-width: 640px) {
   .nav-toggle-label {
     display: block;
@@ -139,6 +153,10 @@ footer {
 
   .nav-toggle:checked ~ .nav-links {
     display: flex;
+  }
+
+  .nav-github-label {
+    display: inline;
   }
 }
 

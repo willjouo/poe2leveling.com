@@ -9,6 +9,8 @@ export interface SiteInfo {
   gameVersionName: string;
   /** YYYY-MM-DD */
   lastUpdate: string;
+  /** Public source code repository */
+  repoUrl: string;
 }
 
 let site: SiteInfo | null = null;
@@ -28,6 +30,7 @@ export async function loadSiteInfo(): Promise<void> {
     gameVersion: read('gameVersion'),
     gameVersionName: read('gameVersionName'),
     lastUpdate: read('lastUpdate'),
+    repoUrl: read('repoUrl'),
   };
 }
 
