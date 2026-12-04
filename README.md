@@ -26,6 +26,11 @@ services:
       - "traefik.http.routers.poe2.tls=true"
       - "traefik.http.routers.poe2.tls.certresolver=letsencrypt"
       - "traefik.http.services.poe2.loadbalancer.server.port=3000"
+      # www.poe2leveling.com -> poe2leveling.com
+      - "traefik.http.routers.poe2.middlewares=poe2-www-redirect"
+      - "traefik.http.middlewares.poe2-www-redirect.redirectregex.regex=^https?://www\\.poe2leveling\\.com/(.*)"
+      - "traefik.http.middlewares.poe2-www-redirect.redirectregex.replacement=https://poe2leveling.com/$${1}"
+      - "traefik.http.middlewares.poe2-www-redirect.redirectregex.permanent=true"
     networks:
       - traefik
 
