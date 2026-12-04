@@ -33,6 +33,7 @@ interface GuideParams {
   id: string;
   name: string;
   nextId: string | null;
+  summary: string;
 }
 
 const GUIDES: GuideParams[] = [
@@ -40,36 +41,46 @@ const GUIDES: GuideParams[] = [
     id: 'act-1',
     name: 'Act 1',
     nextId: 'act-2',
+    summary: 'Riverbank, Clearfell, Grelwood, Freythorn, Ogham village and Ogham Manor',
   },
   {
     id: 'act-2',
     name: 'Act 2',
     nextId: 'act-3',
+    summary:
+      'Vastiri desert with the Ardura Caravan, Keth, Valley of the Titans, Deshar and the Dreadnought',
   },
   {
     id: 'act-3',
     name: 'Act 3',
     nextId: 'act-4',
+    summary:
+      "Sandswept March and the jungle, Jiquani's Machinarium, the Drowned City, Temple of Kopec, Utzaal and Aggorat",
   },
   {
     id: 'act-4',
     name: 'Act 4',
     nextId: 'interlude-1',
+    summary:
+      'Kingsmarch and the islands (Whakapanu, Shrike Island, Isle of Kin, Kedge Bay, Eye of Hinekora, Arasthas, Ngakanu)',
   },
   {
     id: 'interlude-1',
     name: 'Interlude 1',
     nextId: 'interlude-2',
+    summary: 'The Refuge, Scorched Farmlands, the Blackwood, Holten and Wolvenhold',
   },
   {
     id: 'interlude-2',
     name: 'Interlude 2',
     nextId: 'interlude-3',
+    summary: 'The Khari Bazaar, Pools of Khatal, Sel Khari Sanctuary, the Galai Gates and Qimah',
   },
   {
     id: 'interlude-3',
     name: 'Interlude 3',
     nextId: null,
+    summary: 'The Glade, Ashen Forest, Kriar Village, Kriar Peaks and the Cuachic Vault',
   },
 ];
 
