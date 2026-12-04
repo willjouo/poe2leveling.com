@@ -86,6 +86,9 @@ export async function send404(req: Request, res: Response) {
   sendPage(req, res, {
     type: 'guest',
     template: '404',
+    title: 'Page not found | PoE 2 Leveling',
+    description:
+      'This page does not exist. Browse the Path of Exile 2 campaign guide from the home page.',
     robots: 'noindex, follow',
   });
 }
