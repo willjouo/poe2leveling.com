@@ -1,0 +1,231 @@
+id: act-4
+name: Act 4
+zones:
+  - type: town
+    name: Kingsmarch
+    steps:
+      - type: npc
+        text: Talk to [npc:Doryani]
+      - type: npc
+        text: Continue and talk to [npc:Alva] to get the reward
+      - type: npc
+        text: Continue and talk to [npc:Tujen] in the house
+      - type: npc
+        text: Talk to [npc:Makoru] on the boat and choose a destination
+      - type: info
+        text: This act is not linear. This section is a suggestion.
+      - type: exit
+        text: Sail to [zone:Whakapanu]
+  - type: zone
+    name: Whakapanu
+    steps:
+      - type: kill
+        text: Find the [zone:Shark Pit], approach the water and kill [boss:The Great
+          One]
+        optional: true
+      - type: kill
+        text: Find the cavern and kill the rare to loot a [gem:Support Gem Lvl 4]
+        optional: true
+      - type: loot
+        text: Find and loot the [item:Pretrified Pirate]
+      - type: exit
+        text: Enter [zone:The Singing Caverns]
+  - type: zone
+    name: Whakapanu - The Singing Caverns
+    steps:
+      - type: kill
+        text: Find the [entity:Beckoning Clam], kill the rare and loot the [item:Humming
+          Pearl]
+        optional: true
+      - type: kill
+        text: Kill [boss:Diamora, Song of Death]
+      - type: npc
+        text: Talk to [npc:Matiki]
+      - type: tp
+        text: Teleport back to town
+  - type: town
+    name: Kingsmarch
+    steps:
+      - type: npc
+        text: Talk to [npc:Ange] and travel to [zone:Shoreline Hideout]
+      - type: kill
+        text: Clear the Hideout
+        firstChar: true
+      - type: npc
+        text: Talk to [npc:Ange]
+      - type: exit
+        text: Sail to [zone:Shrike Island]
+  - type: zone
+    name: Shrike Island
+    steps:
+      - type: loot
+        text: Loot the [item:Corpse Nest]
+        optional: true
+      - type: kill
+        text: Kill [boss:Scourge of the Skies]
+      - type: npc
+        text: Talk to [npc:The Hooded One]
+      - type: exit
+        text: Sail to [zone:Abandoned Prison]
+  - type: zone
+    name: Abandoned Prison
+    steps:
+      - type: kill
+        text: Slay monsters until [item:Chapel Key] drop
+      - type: kill
+        text: Open the [entity:Chapel Door], kill the rares and select a flask boon
+      - type: exit
+        text: Enter [zone:Solitary Confinement]
+  - type: zone
+    name: Abandoned Prison - Solitary Confinement
+    steps:
+      - type: kill
+        text: Kill [boss:The Prisoner]
+      - type: npc
+        text: Talk to [npc:The Hooded One]
+      - type: exit
+        text: Sail to [zone:Isle of Kin]
+  - type: zone
+    name: Isle of Kin
+    steps:
+      - type: loot
+        text: Find and loot the [item:Flayed Sailor]
+        optional: true
+      - type: kill
+        text: Kill [boss:Mimbok the Enslaved] in a pen for a [gem:Skill Gem Lvl 12] and
+          [gem:Support Gem Lvl 4]
+        optional: true
+      - type: kill
+        text: Kill [boss:The Blind Beast] in an arena for 2 passive points
+      - type: exit
+        text: Enter [zone:Volcanic Warrens]
+  - type: zone
+    name: Isle of Kin - Volcanic Warrens
+    steps:
+      - type: kill
+        text: Kill [boss:Krutog, Lord of Kin]
+      - type: npc
+        text: Talk to [npc:The Hooded One]
+      - type: tp
+        text: Teleport back to town
+  - type: zone
+    name: Kedge Bay
+    steps:
+      - type: info
+        text: This island is fully optional
+      - type: loot
+        text: Find and loot the [item:Dead Man's Chest]
+        optional: true
+      - type: exit
+        text: Enter [zone:Journey's End]
+  - type: zone
+    name: Kedge Bay - Journey's End
+    steps:
+      - type: npc
+        text: Talk to [npc:Tujen]
+      - type: kill
+        text: Kill [boss:Captain Harlin] and loot the [item:Verisium]
+      - type: npc
+        text: Take the portal and talk to [npc:Freya Hartlin]
+      - type: tp
+        text: Teleport to town
+      - type: npc
+        text: Talk to [npc:Dannig] and get [item:Versium Spikes]
+      - type: tp
+        text: Teleport back to [zone:Journey's End]
+      - type: npc
+        text: Talk to [npc:Freya Harlin]
+      - type: kill
+        text: Click on a totem, do the encounter and kill [boss:Omniphobia]
+      - type: exit
+        text: Sail to [zone:Eye of Hinekora]
+  - type: zone
+    name: Eye of Hinekora
+    steps:
+      - type: npc
+        text: Talk to [npc:Matiki] and click on the well
+      - type: loot
+        text: Loot the chest behind the waterfall for a [gem:Skill Gem Lvl 12]
+        optional: true
+      - type: kill
+        text: "Do all tests: Fire, Nature and Cold"
+      - type: use
+        text: Find the Silent Hall and an altar to [entity:Pay your Respects], than talk
+          to [npc:Navali]
+      - type: exit
+        text: Enter [zone:Hall of the Dead] (elsewhere on the map)
+  - type: zone
+    name: Eye of Hinekora - Hall of the Dead
+    steps:
+      - type: loot
+        text: Loot the [item:Blank Tattoos] from the 3 tests and choose rewards from
+          statues
+      - type: kill
+        text: Fight [boss:Yama the White] and loot the [item:Silver Coin]
+      - type: exit
+        text: Enter [zone:Trial of the Ancestors]
+  - type: zone
+    name: Eye of Hinekora - Trial of the Ancestors
+    steps:
+      - type: npc
+        text: Talk to [npc:Navali] to get the [item:Tattoo]
+      - type: info
+        text: This zone will contain the third way to get ascendency points in a future
+          game version
+      - type: exit
+        text: Sail to [zone:Plunder's Point]
+  - type: zone
+    name: Plunder's Point
+    steps:
+      - type: info
+        text: This island is optional and available when you have all four torn map
+          pieces
+      - type: npc
+        text: Talk to [npc:Danning]
+      - type: kill
+        text: Do the expedition encounter by placing explosives
+      - type: npc
+        text: Go in the [zone:Deserted Post] next to Danning, then find and talk to
+          [npc:Farrow]
+      - type: exit
+        text: Sail to [zone:Arasthas]
+  - type: zone
+    name: Arasthas
+    steps:
+      - type: kill
+        text: Talk to [npc:Missionari Lorandis], follow him, get out and destroy the
+          shield
+      - type: loot
+        text: Loot the [entity:Evening Bell] and [entity:Morning Bell] to loot currency
+          items
+        optional: true
+      - type: kill
+        text: Kill [boss:Torvian, Hand of the Saviour] (bait the rock throws to the
+          NPCs)
+      - type: exit
+        text: Enter the Excavation
+  - type: zone
+    name: Arasthas - Excavation
+    steps:
+      - type: kill
+        text: Kill [boss:Benedictus, First Herald of Utopia]
+      - type: npc
+        text: Continue for lore then talk to [npc:The Hooded One]
+      - type: tp
+        text: Teleport back to town
+      - type: exit
+        text: Sail to [zone:Ngakanu]
+  - type: zone
+    name: Ngakanu
+    steps:
+      - type: exit
+        text: Enter [zone:Heart of the Tribe]
+  - type: zone
+    name: Ngakanu - Heart of the Tribe
+    steps:
+      - type: kill
+        text: Kill [boss:Tavaki]
+      - type: npc
+        text: Talk to [npc:Tavaki]
+      - type: tp
+        text: Teleport back to town

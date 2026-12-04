@@ -1,0 +1,289 @@
+id: act-3
+name: Act 3
+zones:
+  - type: zone
+    name: Sandswept March
+    steps:
+      - type: npc
+        text: Talk to [npc:The Hooded One]
+      - type: kill
+        text: Kill [boss:Rootdredge] for a [gem:Skill Gem Lvl 9]
+        optional: true
+      - type: loot
+        text: Loot the [rare:Basket] from Orok Campsite for a [entity:Lesser Jeweller's
+          Orb]
+        optional: true
+      - type: loot
+        text: Loot the corpse from the hanging tree for a random magic ring
+        optional: true
+      - type: exit
+        text: Enter [zone:Ziggurat Encampment]
+  - type: town
+    name: Ziggurat Encampment
+    steps:
+      - type: npc
+        text: Talk to [npc:Alva], [npc:Oswald] and [npc:The Hooded One]
+      - type: exit
+        text: Enter [zone:Jungle Ruins] on top
+  - type: zone
+    name: Jungle Ruins
+    steps:
+      - type: npc
+        text: Talk to [npc:Farrow] and find the [entity:Runestone]
+        league: true
+      - type: kill
+        text: Kill mobs around the [entity:Vaal Beacon]
+        optional: true
+      - type: kill
+        text: Kill [boss:Silverfist] for a [item:Book of Specialisation]
+      - type: wp
+        text: Find waypoint near [zone:The Venom Crypts]
+      - type: exit
+        text: Enter [zone:Infested Barrens]
+  - type: zone
+    name: Infested Barrens
+    steps:
+      - type: kill
+        text: Kill mobs around the [entity:Vaal Beacon]
+        optional: true
+      - type: npc
+        text: Find and talk to [npc:Alva] and take the waypoint near her
+      - type: exit
+        text: Enter [zone:Chimeral Wetlands], take waypoint and go back
+      - type: exit
+        text: Enter [zone:Mystic Refuge], take waypoint and go back
+        league: true
+      - type: tp
+        text: Teleport to [zone:Venom Crypts]
+  - type: zone
+    name: The Venom Crypts
+    steps:
+      - type: use
+        text: Find the [entity:Runestone]
+        league: true
+      - type: kill
+        text: Kill mobs around the [entity:Vaal Beacon]
+        optional: true
+      - type: loot
+        text: Find a [item:Corpse] to loot [item:Corpse-snake Venom]
+      - type: tp
+        text: Teleport back to town
+  - type: town
+    name: Ziggurat Encampment
+    steps:
+      - type: npc
+        text: Talk to [npc:Servi]
+      - type: tp
+        text: Teleport to [zone:Chimeral Wetlands]
+  - type: zone
+    name: Chimeral Wetlands
+    steps:
+      - type: kill
+        text: Kill mobs around the [entity:Vaal Beacon]
+        optional: true
+      - type: exit
+        text: Enter [zone:The Temple of Chaos], take the waypoint and go back (second
+          ascension zone)
+      - type: kill
+        text: Kill [boss:Xyclucian, the Chimera] and loot [item:Chimeral Inscribed
+          Ultimatum]
+      - type: exit
+        text: Enter [zone:Jiquani's Machinarium] behind the boss
+  - type: zone
+    name: Jiquani's Machinarium
+    steps:
+      - type: npc
+        text: Summon and talk to [npc:Alva]
+      - type: loot
+        text: Loot the [item:Small Soul Core] and use it on the [entity:Sone Altar] next
+          to Alva
+      - type: loot
+        text: Loot three [item:Small Soul Cores] to open doors
+      - type: kill
+        text: Open a door to kill [boss:Blackjaw] and use [item:The Flame Core] for +10%
+          fire res
+      - type: exit
+        text: Open a door to enter [zone:Jiquani's Sanctum]
+  - type: zone
+    name: Jiquani's Sanctum
+    steps:
+      - type: npc
+        text: Summon and talk to [npc:Alva]
+      - type: kill
+        text: Kill mobs around the [entity:Vaal Beacon]
+        optional: true
+      - type: loot
+        text: Loot two [item:Medium Soul Cores] and place them in the [item:Generators]
+      - type: kill
+        text: Go back at the beginning, click the [item:Large Soul Core], kill
+          [boss:Zicoatly] and loot the core
+      - type: tp
+        text: Teleport to [zone:Jungle Ruins]
+  - type: zone
+    name: Jungle Ruins
+    steps:
+      - type: use
+        text: Use the core on the [entity:Stone Altar] next to the waypoint
+      - type: exit
+        text: Enter [zone:The Matlan Waterways]
+  - type: zone
+    name: The Matlan Waterways
+    steps:
+      - type: kill
+        text: Kill mobs around the [entity:Vaal Beacon]
+        optional: true
+      - type: kill
+        text: Go to the hut and kill the rare for random loot
+        optional: true
+      - type: npc
+        text: Find [npc:Servi] for a reward
+        optional: true
+      - type: exit
+        text: Enter [zone:Azak Bog], take waypoint and go back
+      - type: use
+        text: Use the big [entity:Canal Lever] at the end of the zone
+      - type: tp
+        text: Teleport back to town
+  - type: town
+    name: Ziggurat Encampment
+    steps:
+      - type: npc
+        text: Go downstairs to talk to [npc:Alva]
+      - type: exit
+        text: Enter [zone:The Drowned City] on the bottom
+  - type: zone
+    name: The Drowned City
+    steps:
+      - type: exit
+        text: Find [zone:Apex of Filth], take the waypoint and go back
+      - type: exit
+        text: Find [zone:The Molten Vault], take the waypoint and go back
+      - type: tp
+        text: Teleport to [zone:Azak Bog]
+  - type: zone
+    name: Azak Bog
+    steps:
+      - type: npc
+        text: Summon and talk to [npc:Servi]
+      - type: npc
+        text: Talk to [npc:Farrow] and find the [entity:Runestone]
+        league: true
+      - type: use
+        text: Activate [entity:Flameskin rituals] you encounter for fire resistance and
+          rarity for the rest of the zone
+        optional: true
+      - type: kill
+        text: Kill [boss:Ignagduk], loot the [item:Spear] and use his [item:Gemrot
+          Skull] for +30 spirit
+      - type: tp
+        text: Teleport to [zone:The Molten Vault] if it's your first character or to
+          town otherwise
+  - type: zone
+    name: The Molten Vault
+    steps:
+      - type: loot
+        text: Loot the [item:Frost core] and use it on the [entity:Stone altar] for a
+          chest
+        optional: true
+      - type: kill
+        text: Find the [entity:Sluice Gate Lever], kill [boss:Mektul] to unlock the
+          [item:Reforging Bench]
+        firstChar: true
+      - type: tp
+        text: Teleport back to town
+  - type: town
+    name: Ziggurat Encampment
+    steps:
+      - type: npc
+        text: Talk to [npc:Oswald]
+      - type: tp
+        text: Teleport to [zone:Mystic Refuge]
+        league: true
+  - type: zone
+    name: Mystic Refuge
+    steps:
+      - type: use
+        text: Find and click on the [entity:Runic Vault]
+        league: true
+      - type: npc
+        text: Summon [npc:Farrow]
+        league: true
+      - type: use
+        text: Use the [entity:Runesmithing Knowledge]
+        league: true
+      - type: tp
+        text: Teleport to [zone:Apex of Filth]
+  - type: zone
+    name: Apex of Filth
+    steps:
+      - type: use
+        text: If you find three [item:Mushrooms], use them on the [entity:Cauldron] for
+          random superior flasks
+        optional: true
+      - type: kill
+        text: Kill [boss:The Queen of Filth] to get [item:Temple Door Idol]
+      - type: tp
+        text: Teleport back to town
+  - type: town
+    name: Ziggurat Encampment
+    steps:
+      - type: npc
+        text: Talk to [npc:Alva] downstairs
+      - type: exit
+        text: Interact with the [entity:Door] behind her to enter [zone:Temple of Kopec]
+  - type: zone
+    name: Temple of Kopec
+    steps:
+      - type: kill
+        text: Kill [boss:Ketzuli, High Priest of the Sun] upstairs
+      - type: npc
+        text: Talk to [npc:Alva] and wait for lore
+  - type: town
+    name: Ziggurat Encampment
+    steps:
+      - type: use
+        text: Take the [entity:Gateway]
+      - type: exit
+        text: Go downstairs to enter [zone:Utzaal]
+  - type: zone
+    name: Utzaal
+    steps:
+      - type: info
+        text: Follow paved road
+      - type: loot
+        text: Loot [item:Sacrificial Heart] on magic/rare mobs. Can also drop in the
+          next zone.
+        optional: true
+      - type: loot
+        text: You can go in small doors to find idols which can be traded for gold with
+          [npc:Oswald] in town
+        optional: true
+      - type: kill
+        text: Kill [boss:Viper Napuatzi]
+      - type: exit
+        text: Enter [zone:Aggorat]
+  - type: zone
+    name: Aggorat
+    steps:
+      - type: use
+        text: Use the [item:Sacrificial Heart] on the altar (on top right of the map)
+          and stab it with the [item:Dagger] for two passive points
+      - type: exit
+        text: Enter [zone:The Black Chambers] (on top left of the map)
+  - type: zone
+    name: The Black Chambers
+    steps:
+      - type: kill
+        text: Kill [boss:Doryani]
+      - type: loot
+        text: Wait for the loot (30 seconds)
+      - type: tp
+        text: Teleport back to town
+  - type: town
+    name: Ziggurat Encampment
+    steps:
+      - type: npc
+        text: Talk to [npc:Doryani]
+      - type: npc
+        text: Talk to [npc:Doryani] again, then [npc:Alva], then [npc:The Hooded One],
+          and finally [npc:Alva]

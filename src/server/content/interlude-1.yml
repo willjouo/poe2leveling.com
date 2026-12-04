@@ -1,0 +1,85 @@
+id: interlude-1
+name: Interlude 1
+zones:
+  - type: town
+    name: Any
+    steps:
+      - type: npc
+        text: Talk to [npc:The Hooded One] and select "Travel to Ogham"
+  - type: zone
+    name: The Refuge
+    steps:
+      - type: npc
+        text: Talk to [npc:The Hooded One], [npc:Renly] and [npc:Finn]
+      - type: exit
+        text: Enter [zone:Scorched Farmlands] at the bottom
+  - type: zone
+    name: Scorched Farmlands
+    steps:
+      - type: kill
+        text: Kill [boss:Isolde of the White Shroud] and [boss:Heldra of the Black Pyre]
+      - type: exit
+        text: Enter [zone:Stones of Serles]
+  - type: zone
+    name: Stones of Serle
+    steps:
+      - type: use
+        text: Go around the map to activate the six [entity:Runed Monoliths]
+      - type: kill
+        text: Kill [boss:Siora, Blade of the Mists] in the middle of the map
+      - type: npc
+        text: Talk to [npc:Una]
+      - type: exit
+        text: Go back to [zone:Scorched Farmlands]
+  - type: zone
+    name: Scorched Farmlands
+    steps:
+      - type: exit
+        text: Find [zone:The Blackwood] where there was darkness before if you found it
+  - type: zone
+    name: The Blackwood
+    steps:
+      - type: use
+        text: Find [entity:Omen Altars] to get Omen items for gambling
+        optional: true
+      - type: exit
+        text: Enter [zone:Holten]
+  - type: zone
+    name: Holten
+    steps:
+      - type: kill
+        text: Kill [boss:Sigbert of the Sullied Oath] and [boss:Godwin of the Shattered
+          Creed] (doesn't reward anything special)
+        optional: true
+      - type: npc
+        text: In the middle of the map, [npc:Soul of the Ferryman] sells a bunch of
+          [entity:Greater Runes] fairly cheap
+        optional: true
+      - type: exit
+        text: Enter [zone:Wolvenhold], take the waypoint and go back
+      - type: exit
+        text: Enter [zone:Holden Estate], take the waypoint and go back
+      - type: exit
+        text: Enter [zone:Wolvenhold]
+  - type: zone
+    name: Wolvenhold
+    steps:
+      - type: kill
+        text: Kill [boss:Oswin, the Dread Warden] to loot an item giving two passive
+          points
+      - type: tp
+        text: Teleport to [zone:Holden Estate]
+  - type: zone
+    name: Holden Estate
+    steps:
+      - type: kill
+        text: Kill [boss:Thane Wulfric] and [boss:Lady Elyswyth]
+      - type: tp
+        text: Teleport back to town
+  - type: town
+    name: The Refuge
+    steps:
+      - type: npc
+        text: Talk to [npc:Renly]
+      - type: npc
+        text: Talk to [npc:The Hooded One] and "Travel to the Vastiri"

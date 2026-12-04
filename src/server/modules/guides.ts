@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { fromRoot } from './root';
+import { parse } from 'yaml';
 
 interface Guide {
   id: string;
@@ -76,12 +77,13 @@ class GuideService {
 
   async initialize() {
     for (const guide of GUIDES) {
-      const fileContent = await readFile(fromRoot(`data/content/${guide.id}.md`), 'utf8');
-      const parsed: Guide = this.analyseGuideFile(guide.id, guide.name, fileContent);
+      const fileContent: Guide = parse(
+        await readFile(fromRoot(`data/content/${guide.id}.yml`), 'utf8'),
+      );
       this.cache[guide.id] = {
         id: guide.id,
         name: guide.name,
-        html: this.renderSingleGuide(parsed, guide.nextId),
+        html: this.renderSingleGuide(fileContent, guide.nextId),
       };
     }
   }

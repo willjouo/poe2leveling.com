@@ -1,0 +1,276 @@
+id: act-1
+name: Act 1
+zones:
+  - type: zone
+    name: Riverbank
+    steps:
+      - type: npc
+        text: Talk to [entity:Wounded Man], loot and equip your weapon
+      - type: loot
+        text: Loot the [entity:Large Chests] you find and equip items and skills
+      - type: kill
+        text: Kill [boss:The Bloated Miller]
+      - type: exit
+        text: Enter [zone:Clearfell Encampment] behind the boss
+  - type: town
+    name: Clearfell Encampment
+    steps:
+      - type: npc
+        text: Talk to [npc:Renly] to get a [gem:Skill Gem Lvl 1]
+      - type: exit
+        text: Enter [zone:Clearfell]
+  - type: zone
+    name: Clearfell
+    steps:
+      - type: npc
+        text: Find and talk to [npc:Farrow], and do the event and talk to [npc:Farrow]
+          again
+        league: true
+      - type: kill
+        text: Kill [boss:Beira] to loot and use [item:Head of the Winter Wolf] for +10%
+          cold resistance
+      - type: kill
+        text: Enter [zone:Mud Borrows], kill [boss:The Devourer] for a [gem:Random Gem]
+          and go back
+        optional: true
+      - type: loot
+        text: Find an [entity:Abandoned Stash] to get an [gem:Skill Gem Lvl 1]
+        optional: true
+      - type: exit
+        text: Enter [zone:Grelwood]
+  - type: zone
+    name: Grelwood
+    steps:
+      - type: npc
+        text: Find, summon and talk to [npc:Una] and the waypoint
+      - type: exit
+        text: Enter [zone:Grim Tangle], take the waypoint and go back
+      - type: exit
+        text: Enter [zone:The Red Vale], take the waypoint and go back
+      - type: kill
+        text: Kill [boss:Gerung, the Brambleghast] to get a [gem:Skill Gem Lvl 1]
+        optional: true
+      - type: kill
+        text: Find a hut with a [entity:Cauldron] for flasks and kill [rare:Areagne,
+          Forgotten Witch] for a [gem:Support Gem LvL 1]
+        optional: true
+      - type: exit
+        text: Enter [zone:Red Vale]
+  - type: zone
+    name: Red Vale
+    steps:
+      - type: kill
+        text: Find the three [item:Obelisks of Rust] and loot [item:Runed Girdle] each
+          time ([boss:The Rust King] will spawn on the last one)
+      - type: tp
+        text: Teleport back to town
+  - type: town
+    name: Clearfell Encampment
+    steps:
+      - type: npc
+        text: Talk to [npc:Renly] and get [item:Runed Spikes]
+      - type: tp
+        text: Teleport to Grelwood
+  - type: zone
+    name: Grelwood
+    steps:
+      - type: use
+        text: Click on the three [entity:Runic Seals]
+      - type: npc
+        text: Talk to [npc:Una]
+      - type: tp
+        text: Teleport back to town
+  - type: town
+    name: Clearfell Encampment
+    steps:
+      - type: npc
+        text: Talk to [npc:Una]
+      - type: tp
+        text: Teleport to [zone:Grim Tangle] (or to [zone:Grelwood] to find it if you
+          still haven't)
+  - type: zone
+    name: Grim Tangle
+    steps:
+      - type: npc
+        text: Summon and talk to [npc:Una]
+      - type: use
+        text: Find the first [entity:Runestone] to summon [npc:Farrow] and talk to him
+        league: true
+      - type: kill
+        text: Kill [boss:The Rotten Druid] for a [gem:Support Gem Lvl 1]
+        optional: true
+      - type: exit
+        text: Enter [zone:Cemetery of the Eternals]
+  - type: zone
+    name: Cemetery of the Eternals
+    steps:
+      - type: npc
+        text: Talk to [npc:Lachlann the Lost]
+      - type: loot
+        text: Loot the [zone:Sarcophagus] near a checkpoint for a guaranteed
+          [entity:Ring]
+        optional: true
+      - type: kill
+        text: Find the [zone:Tomb of the Consort], kill [boss:Asinia], loot the
+          [item:Key Piece] and teleport back
+      - type: loot
+        text: In Tomb of the Consort, find a haunted [entity:Chest] to kill a rare and
+          get a [gem:Support Gem Lvl 1]
+        optional: true
+      - type: kill
+        text: Find the [zone:Mausoleum of the Praetor], kill [boss:Draven], loot the
+          [item:Key Piece] and teleport back.
+      - type: loot
+        text: In Mausoleum of the Praetor, find a [entity:Switch] to click to take
+          stairs to gold, loot and a [gem:Support Gem Lvl 1]
+        optional: true
+      - type: use
+        text: Open the [entity:Memorial Gate] next to [npc:Lachlann] (after clicking the
+          gate, you can "Respawn at checkpoint" to skip roleplay)
+      - type: kill
+        text: Kill [boss:Lachlann] and loot the [item:Ring]
+      - type: tp
+        text: Teleport back to town
+  - type: town
+    name: Clearfell Encampment
+    steps:
+      - type: npc
+        text: Talk to [npc:Finn], [npc:Una] and [npc:The Hooded One]
+      - type: tp
+        text: Teleport to [zone:Hunting Grounds]
+  - type: zone
+    name: Hunting Grounds
+    steps:
+      - type: npc
+        text: Talk to [npc:Farrow]
+        league: true
+      - type: use
+        text: Find the second [entity:Runestone] to summon [npc:Farrow] and talk to him
+        league: true
+      - type: npc
+        text: Talk to [npc:Delwyn] for the wisp event
+        optional: true
+      - type: kill
+        text: Do the [entity:Ritual] event in the middle of the map then talk to
+          [npc:Finn] for a [gem:Skill Gem Lvl 4]
+        optional: true
+      - type: kill
+        text: Do the small ritual event near a checkpoint for a [gem:Support Gem Lvl 1]
+        optional: true
+      - type: kill
+        text: Kill [boss:The Crowbell] to loot [item:Book of Specialisation], giving two
+          passive points
+      - type: exit
+        text: Enter [zone:Freythorn], take waypoint and go back (follow the locusts
+          after the ritual event to find the zone)
+      - type: exit
+        text: Enter [zone:Ogham Farmlands], take waypoint and go back (follow the road
+          and signposts to find the zone)
+      - type: tp
+        text: Teleport to [zone:Freythorn]
+  - type: zone
+    name: Freythorn
+    steps:
+      - type: kill
+        text: Interact with the three smalls [entity:Ritual Altars]
+      - type: kill
+        text: Find the big [entity:Ritual Altar] to summon and kill [boss:The King in
+          the Mists]
+      - type: tp
+        text: Teleport to [zone:Ogham Farmlands]
+  - type: zone
+    name: Ogham Farmlands
+    steps:
+      - type: npc
+        text: Talk to [npc:Farrow]
+        league: true
+      - type: use
+        text: Find the last [entity:Runestone] of the act to summon [npc:Farrow] and
+          talk to him
+        league: true
+      - type: use
+        text: Interact with [item:Una's Lute Box] in a house to loot [item:Una's Lute]
+          (follow the road and behind blocking carts)
+      - type: kill
+        text: Kill the rare dogs in the crop circle for a [gem:Skill Gem Lvl 4]
+        optional: true
+      - type: exit
+        text: Enter [zone:Ogham village], take the waypoint
+      - type: exit
+        text: Teleport to [zone:Grelwood]
+        league: true
+  - type: zone
+    name: Grelwood (league)
+    steps:
+      - type: npc
+        text: Talk to [npc:Farrow] near the Tree of Souls
+      - type: exit
+        text: Enter [zone:Lost Catacombs]
+      - type: use
+        text: Find the [entity:Runic Vault]
+      - type: npc
+        text: Talk to [npc:Farrow]
+      - type: use
+        text: Grab the [entity:Liquid Verisium]
+        firstChar: true
+      - type: tp
+        text: Teleport back to town
+  - type: town
+    name: Clearfell Encampment
+    steps:
+      - type: npc
+        text: Talk to [npc:Una]
+      - type: npc
+        text: Talk to [npc:Farrow]
+        league: true
+      - type: use
+        text: Use the [entity:Verisium Anvil]
+        league: true
+      - type: npc
+        text: Talk to [npc:Farrow]
+        league: true
+      - type: tp
+        text: Teleport to [zone:Ogham village]
+  - type: zone
+    name: Ogham village
+    steps:
+      - type: use
+        text: Find the [item:Smithing Tools] in a house near a checkpoint to unlock
+          [entity:Salvaging Bench]
+        firstChar: true
+      - type: loot
+        text: Loot the [rare:Blacksmith's Chest] in the same house for a [item:Blank
+          Rune] (with a [entity:Lesser Rune] as reward in town) and an
+          [entity:Artificier's Orb]
+        optional: true
+      - type: kill
+        text: Kill [boss:The Executioner]
+      - type: npc
+        text: Go upstairs, use the [entity:Lever] and talk to [npc:Leitis]
+      - type: exit
+        text: Enter [zone:The Manor Ramparts]
+  - type: zone
+    name: The Manor Ramparts
+    steps:
+      - type: loot
+        text: Click the [entity:Rope] of the hanging man near a checkpoint for a
+          [gem:Support Gem Lvl 1]
+        optional: true
+      - type: exit
+        text: Enter [zone:Oghman Manor]
+  - type: zone
+    name: Oghman Manor
+    steps:
+      - type: kill
+        text: Kill [boss:Candlemass] on the first floor to use [item:Candlemass's
+          Essence] for +20 life
+      - type: kill
+        text: Go downstairs and kill [boss:Geonor]
+      - type: tp
+        text: Teleport back to town
+  - type: town
+    name: Clearfell Encampment
+    steps:
+      - type: npc
+        text: Talk to everybody and finally to [npc:The Hooded One] with "Follow the
+          Beast's Trail"

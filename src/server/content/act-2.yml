@@ -1,0 +1,300 @@
+id: act-2
+name: Act 2
+zones:
+  - type: zone
+    name: Vastriri Outskirts
+    steps:
+      - type: npc
+        text: Talk to [npc:The Hooded One]
+      - type: kill
+        text: Kill [boss:Rathbreaker]
+      - type: tp
+        text: Teleport back to the start of the zone
+      - type: npc
+        text: Talk to [npc:Zarka]
+      - type: exit
+        text: Enter [zone:The Ardura Caravan]
+  - type: town
+    name: The Ardura Caravan
+    steps:
+      - type: npc
+        text: Talk to [npc:The Hooded One] and to [npc:Sekhema Asala] two times
+      - type: travel
+        text: Use the [entity:Desert Map] to travel to [zone:The Halani Gates]
+      - type: npc
+        text: Enter [zone:The Halani Gates] and talk to [npc:Sekhema Asala]
+      - type: npc
+        text: Go back in [zone:The Ardura Caravan] and talk to [npc:Sekhema Asala]
+      - type: travel
+        text: Use the [entity:Desert Map] to travel to [zone:Mawdun Quarry]
+  - type: zone
+    name: Mawdun Quarry
+    steps:
+      - type: loot
+        text: Loot [entity:Faridun War Cache] near a checkpoint for an
+          [entity:Artificer's Orb]
+        optional: true
+      - type: exit
+        text: Enter [zone:Mawdun Mine] (follow checkpoints)
+  - type: zone
+    name: Mawdun Mine
+    steps:
+      - type: kill
+        text: Do the essence event
+        optional: true
+      - type: kill
+        text: Kill [boss:Rudja]
+      - type: npc
+        text: Talk to [npc:Risu] in the cage
+      - type: tp
+        text: Teleport back to town
+  - type: town
+    name: The Ardura Caravan
+    steps:
+      - type: npc
+        text: Talk to [npc:Risu] and [npc:Sekhema Asala] near the desert map
+      - type: travel
+        text: Travel to [zone:Traitor's Passage]
+  - type: zone
+    name: Traitor's Passage
+    steps:
+      - type: kill
+        text: Interact with the [entity:Ancient Seal] door and the [entity:Runic Seals]
+          to kill and loot [boss:Balbala]
+      - type: loot
+        text: Loot the [entity:Bell Chest] in a dead end with gold on ground for random
+          loots
+        optional: true
+      - type: exit
+        text: Enter [zone:The Halani Gates] (follow the stairs up)
+  - type: zone
+    name: The Halani Gates
+    steps:
+      - type: npc
+        text: Summon [npc:Asala] to open the gates
+      - type: kill
+        text: Kill the rare in the middle near checkpoint for random loots
+        optional: true
+      - type: kill
+        text: Kill [boss:Jamanra]
+      - type: exit
+        text: Take the stairs and search the checkpoint
+      - type: tp
+        text: Teleport back to town
+  - type: town
+    name: The Ardura Caravan
+    steps:
+      - type: npc
+        text: Talk to [npc:Shambrin], [npc:Zarka] and [npc:Sekhema Asala]
+      - type: travel
+        text: Travel to [zone:Trial of Sekhemas], take the waypoint and do the trial if
+          you can
+      - type: tp
+        text: Teleport back to town
+      - type: travel
+        text: Travel to [zone:Mastodon Badlands]
+  - type: zone
+    name: Mastodon Badlands
+    steps:
+      - type: loot
+        text: Loot the Effigy near a checkpoint for a [gem:Support Gem Lvl 2]
+        optional: true
+      - type: kill
+        text: Do the Abyss event
+        optional: true
+      - type: exit
+        text: Enter [zone:The Bone Pits], take the Waypoint and go back
+      - type: exit
+        text: Find [zone:The Lightless Passage]
+  - type: zone
+    name: The Lightless Passage
+    steps:
+      - type: exit
+        text: Find and enter [zone:The Well of Souls]
+      - type: npc
+        text: Talk to the [npc:Lurking Creature], then [npc:The Hooded One]
+      - type: use
+        text: Use [entity:The Well of Souls]
+      - type: tp
+        text: Teleport to [zone:The Bone Pits]
+  - type: zone
+    name: The Bone Pits
+    steps:
+      - type: use
+        text: Find the [entity:Runestone] and summon [npc:Farrow]
+        league: true
+      - type: loot
+        text: Kill mobs until you drop [item:Sun Clan Relic]
+      - type: kill
+        text: Kill [boss:Iktab] & [boss:Ekbab] and loot [item:Mastodon Tusks]
+      - type: tp
+        text: Teleport back to town
+  - type: town
+    name: The Ardura Caravan
+    steps:
+      - type: npc
+        text: Talk to [npc:Zarka]
+      - type: travel
+        text: Travel to [zone:Keth]
+  - type: zone
+    name: Keth
+    steps:
+      - type: use
+        text: Find the [entity:Runestone] and summon [npc:Farrow]
+        league: true
+      - type: loot
+        text: Kill mobs until you drop [item:Kabala Clan Relic]
+      - type: loot
+        text: Enter [entity:Stairs] near checkpoint for random valuable loots
+        optional: true
+      - type: kill
+        text: Kill [boss:Kabala] and for two passive points with [item:Book of
+          Specialisation]
+      - type: exit
+        text: Enter [zone:The Lost City]
+  - type: zone
+    name: The Lost City
+    steps:
+      - type: kill
+        text: Kill [rare:The Ninth Treasure of Keth] near a checkpoint for random
+          valuable loots
+        optional: true
+      - type: loot
+        text: Loot the [rare:Tomb] near a checkpoint for a [gem:Spirit Gem Lvl 7]
+        optional: true
+      - type: exit
+        text: Enter [zone:Buried Shrines]
+  - type: zone
+    name: Buried Shrines
+    steps:
+      - type: loot
+        text: Loot the guarded [entity:sarcophagus] for a [gem:Support Gem]
+        optional: true
+      - type: loot
+        text: Choose an [entity:Offering] of water/fire/lightning for corresponding ring
+        optional: true
+      - type: exit
+        text: Enter [zone:The Heart of Keth]
+  - type: zone
+    name: The Heart of Keth
+    steps:
+      - type: kill
+        text: Kill [boss:Azarian]
+      - type: npc
+        text: Talk to [npc:The Water Goddess] behind the boss, click on
+          [item:Everburning Cinders] and [item:Ignite the Goddess]
+      - type: tp
+        text: Teleport back to town
+  - type: town
+    name: The Ardura Caravan
+    steps:
+      - type: npc
+        text: Talk to [npc:Zarka]
+      - type: travel
+        text: Travel to [zone:Valley of the Titans]
+  - type: zone
+    name: Valley of the Titans
+    steps:
+      - type: kill
+        text: Do the guaranteed Abyss event
+        optional: true
+      - type: loot
+        text: Find three [item:Ancient Seals]
+      - type: loot
+        text: Interact with the [entity:Medallion] near the waypoint, place the two
+          relics from earlier and choose a changeable boon
+      - type: exit
+        text: Unlock and enter [zone:The Titan Grotto] near a checkpoint
+  - type: zone
+    name: The Titan Grotto
+    steps:
+      - type: use
+        text: Find the [entity:Titan's Sword] for loot
+        optional: true
+      - type: kill
+        text: Kill [boss:Zalmarath] and loot [item:The Flame Ruby]
+      - type: tp
+        text: Teleport back to town
+  - type: town
+    name: The Ardura Caravan
+    steps:
+      - type: npc
+        text: Talk to [npc:Zarka] and [npc:Sekhema Asala]
+      - type: travel
+        text: Travel to [zone:Hilani Gates] but don't enter the zone
+      - type: use
+        text: "[entity:Sound the Horn] at the top of the caravan"
+      - type: npc
+        text: Talk to [npc:Sekhema Asala]
+      - type: travel
+        text: Travel to [zone:Deshar]
+  - type: zone
+    name: Deshar
+    steps:
+      - type: use
+        text: Find the [entity:Runestone]
+        league: true
+      - type: loot
+        text: Find and loot [item:Fallen Dekhara], generally near a tower
+      - type: exit
+        text: Enter [zone:Path of Mourning]
+  - type: zone
+    name: Path of Mourning
+    steps:
+      - type: exit
+        text: Enter [zone:The Spires of Deshar]
+  - type: zone
+    name: The Spires of Deshar
+    steps:
+      - type: use
+        text: Interact with [entity:Sisters of Garukhan] for +10% lightning resistance
+      - type: kill
+        text: Kill [boss:Tor Gul]
+      - type: tp
+        text: Teleport back to town
+  - type: town
+    name: The Ardura Caravan
+    steps:
+      - type: npc
+        text: Talk to [npc:Sekhema Asala]
+      - type: travel
+        text: Travel to [zone:Skull of the Titan] (left side)
+        league: true
+  - type: zone
+    name: Skull of the Titan
+    steps:
+      - type: travel
+        text: Travel to [zone:Deshar] and enter [zone:Cave Mouth]
+        league: true
+      - type: use
+        text: Open the [entity:Rune Vault]
+        league: true
+      - type: npc
+        text: Talk to [npc:Farrow]
+        league: true
+      - type: use
+        text: Use the [entity:Forge]
+        league: true
+      - type: tp
+        text: Teleport back to town
+  - type: town
+    name: The Ardura Caravan
+    steps:
+      - type: travel
+        text: Travel to [zone:The Dreadnought]
+  - type: zone
+    name: The Dreadnought
+    steps:
+      - type: kill
+        text: Kill [boss:Jamara]
+      - type: tp
+        text: Teleport back to town
+  - type: town
+    name: The Ardura Caravan
+    steps:
+      - type: npc
+        text: Exit the caravan on top left to talk to [npc:The Hooded One] and wait for
+          the animation
+      - type: npc
+        text: Go back to talk to [npc:Sekhema Asala] and choose "Travel to the Sandswept
+          Marsh"
