@@ -26,6 +26,7 @@ export interface GuideRender {
   id: string;
   name: string;
   html: string;
+  md: string;
 }
 
 interface GuideParams {
@@ -83,7 +84,8 @@ class GuideService {
       this.cache[guide.id] = {
         id: guide.id,
         name: guide.name,
-        html: this.renderSingleGuide(fileContent, guide.nextId),
+        html: this.renderHTMLGuide(fileContent, guide.nextId),
+        md: this.renderMarkdownGuide(fileContent),
       };
     }
   }
@@ -95,114 +97,9 @@ class GuideService {
     return this.cache[id];
   }
 
-  private analyseGuideFile(actId: string, actName: string, content: string): Guide {
-    const lines = content.replace(/\r\n/g, '\n').split('\n');
-    const steps = [];
-
-    let currentStep: GuideZone | null = null;
-    for (let i = 0; i < lines.length; ++i) {
-      const line = lines[i].trim();
-      if (line.length === 0) {
-        continue;
-      }
-
-      // Comment
-      if (line.startsWith('//')) {
-        continue;
-      }
-
-      // Headers
-      if (line.startsWith('# ')) {
-        if (currentStep !== null) {
-          steps.push(JSON.parse(JSON.stringify(currentStep)));
-        }
-
-        let name = line.substring(2);
-        const type = name.startsWith('town: ') ? 'town' : 'zone';
-        if (type === 'town') {
-          name = name.substring(6);
-        }
-        currentStep = {
-          type,
-          name,
-          steps: [],
-        };
-        continue;
-      }
-
-      // Lines
-      if (currentStep === null) {
-        throw new Error(`Zone steps before header at line ${i + 1}`);
-      }
-      const typeIndex = line.indexOf(':');
-
-      // Single line without text
-      if (typeIndex === -1) {
-        if (line === 'npc') {
-          currentStep.steps.push({
-            type: 'npc',
-            text: 'Talk to NPCs',
-          });
-        } else if (line === 'tp') {
-          currentStep.steps.push({
-            type: 'tp',
-            text: 'Teleport back to town',
-          });
-        } else {
-          throw new Error(`Unknown type at line ${i + 1}: ${line}`);
-        }
-        continue;
-      }
-
-      // Content
-      const validType = [
-        'tp',
-        'kill',
-        'use',
-        'find',
-        'exit',
-        'travel',
-        'loot',
-        'npc',
-        'wp',
-        'info',
-      ];
-      const validFlags = ['opt', 'league', 'firstchar'];
-      const allFlags = [...validType, ...validFlags];
-      const flags = line.substring(0, typeIndex).trim().split(',');
-      const content = line.substring(typeIndex + 1).trim();
-      if (!flags.every((f) => allFlags.includes(f))) {
-        throw new Error(`Unknown flags at line ${i + 1}: ${flags}`);
-      }
-      if (!flags.some((f) => validType.includes(f))) {
-        throw new Error(`No valid type at line ${i + 1}: ${flags}`);
-      }
-      const step: GuideStep = {
-        type: validType.find((t) => flags.includes(t)) as any,
-        text: content,
-      };
-      if (flags.includes('opt')) {
-        step.optional = true;
-      }
-      if (flags.includes('league')) {
-        step.league = true;
-      }
-      if (flags.includes('firstchar')) {
-        step.firstChar = true;
-      }
-      currentStep.steps.push(step);
-    }
-
-    if (currentStep !== null) {
-      steps.push(currentStep);
-    }
-
-    return { id: actId, name: actName, zones: steps };
-  }
-
-  private renderSingleGuide(content: Guide, nextId: string | null): string {
+  private renderHTMLGuide(content: Guide, nextId: string | null): string {
     return `
-    ${content.zones.map((z) => this.renderZone(z)).join('')}
+    ${content.zones.map((z) => this.renderHTMLZone(z)).join('')}
     ${
       nextId
         ? `<div class="act-cards act-cards-full">
@@ -213,14 +110,14 @@ class GuideService {
     `;
   }
 
-  private renderZone(zone: GuideZone): string {
+  private renderHTMLZone(zone: GuideZone): string {
     return `<div class="guide-zone guide-zone-${zone.type}">
       <h3>${zone.name}</h3>
-      <ul>${zone.steps.map((s) => this.renderSingleStep(s)).join('')}</ul>
+      <ul>${zone.steps.map((s) => this.renderHTMLStep(s)).join('')}</ul>
     </div>`;
   }
 
-  private renderSingleStep(step: GuideStep): string {
+  private renderHTMLStep(step: GuideStep): string {
     const extra = [];
     if (step.optional) {
       extra.push('(Optional)');
@@ -229,12 +126,38 @@ class GuideService {
     } else if (step.firstChar) {
       extra.push('(First character)');
     }
-    return `<li class="guide-step-${step.type}"><img class="guide-step-icon" src="assets/type-${step.type}.svg" alt="Step type: ${step.type}">${extra.length > 0 ? `${extra.join('')} ` : ''}${this.renderText(step.text)}</li>`;
+    return `<li class="guide-step-${step.type}"><img class="guide-step-icon" src="assets/type-${step.type}.svg" alt="Step type: ${step.type}">${extra.length > 0 ? `${extra.join('')} ` : ''}${this.renderHTMLText(step.text)}</li>`;
   }
 
-  private renderText(text: string): string {
+  private renderHTMLText(text: string): string {
     return text.replace(/\[(.*?):(.*?)\]/g, (match: string, type: string, text: string) => {
       return `<span class="guide-text-${type}">${text}</span>`;
+    });
+  }
+
+  private renderMarkdownGuide(content: Guide): string {
+    return content.zones.map((z) => this.renderMarkdownZone(z)).join('\n\n');
+  }
+
+  private renderMarkdownZone(zone: GuideZone): string {
+    return `## ${zone.name}\n\n${zone.steps.map((s) => this.renderMarkdownStep(s)).join('\n')}`;
+  }
+
+  private renderMarkdownStep(step: GuideStep): string {
+    const extra = [];
+    if (step.optional) {
+      extra.push('(Optional)');
+    } else if (step.league) {
+      extra.push('(Current league)');
+    } else if (step.firstChar) {
+      extra.push('(First character)');
+    }
+    return `- ${extra.length > 0 ? `${extra.join('')} ` : ''}${this.renderMarkdownText(step.text)}`;
+  }
+
+  private renderMarkdownText(text: string): string {
+    return text.replace(/\[(.*?):(.*?)\]/g, (match: string, type: string, text: string) => {
+      return `**${text}**`;
     });
   }
 }
