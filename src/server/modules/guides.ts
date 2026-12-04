@@ -197,7 +197,7 @@ ${links.join('\n')}
 
 - [Full campaign](${config.siteUrl}/llms-full.txt): every guide above in a single Markdown file
 - [Home page](${config.siteUrl}/): HTML version of the site
-- [Source code](https://github.com/willjouo/poe2campaignguide): report errors or suggest changes via issues or pull requests
+- [Source code](https://github.com/willjouo/poe2leveling.com): report errors or suggest changes via issues or pull requests
 `;
   }
 

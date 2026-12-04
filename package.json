@@ -1,5 +1,5 @@
 {
-  "name": "poe2campaignguide",
+  "name": "poe2leveling.com",
   "version": "1.0.0",
   "main": "build.js",
   "scripts": {
@@ -14,15 +14,15 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/willjouo/poe2campaignguide.git"
+    "url": "git+https://github.com/willjouo/poe2leveling.com.git"
   },
   "keywords": [],
   "author": "",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/willjouo/poe2campaignguide/issues"
+    "url": "https://github.com/willjouo/poe2leveling.com/issues"
   },
-  "homepage": "https://github.com/willjouo/poe2campaignguide#readme",
+  "homepage": "https://github.com/willjouo/poe2leveling.com#readme",
   "description": "",
   "devDependencies": {
     "@eslint/js": "^10.0.1",

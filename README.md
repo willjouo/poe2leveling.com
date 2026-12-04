@@ -7,8 +7,8 @@ Tag as `v*`. Then:
 ```
 services:
   poe2leveling:
-    container_name: poe2leveling
-    image: ghcr.io/willjouo/poe2campaignguide:1.1.2
+    container_name: poe2leveling.com
+    image: ghcr.io/willjouo/poe2leveling.com:1.1.2
     restart: unless-stopped
     environment:
       - SITE_URL=https://poe2leveling.com
