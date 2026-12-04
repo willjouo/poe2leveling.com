@@ -1,4 +1,0 @@
-User-agent: *
-Disallow:
-
-Sitemap: https://poe2leveling.com/sitemap.xml

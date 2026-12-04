@@ -11,6 +11,7 @@ import { matomoTracker } from './modules/matomo';
 import guideRouter from './routes/guide';
 import { guideService } from './modules/guides';
 import legalRouter from './routes/legal';
+import seoRouter from './routes/seo';
 import { loadSiteInfo } from './modules/site';
 
 export class WebServer {
@@ -93,6 +94,7 @@ export class WebServer {
     }
 
     // Non-session routes
+    this.server.use(seoRouter);
     this.server.use(legalRouter);
     this.server.use(guideRouter);
 

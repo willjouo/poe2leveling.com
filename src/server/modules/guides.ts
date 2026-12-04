@@ -125,6 +125,11 @@ class GuideService {
     this.llmsFullTxt = this.renderLlmsFullTxt(fullSections);
   }
 
+  /** Guide ids, in campaign order. */
+  getGuideIds(): string[] {
+    return GUIDES.map((g) => g.id);
+  }
+
   getLlmsTxt(): string {
     return this.llmsTxt;
   }
