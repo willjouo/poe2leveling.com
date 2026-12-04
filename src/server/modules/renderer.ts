@@ -4,6 +4,7 @@ import { config } from './config';
 import { siteInfo } from './site';
 import { markPageView } from './matomo';
 import { escapeHTML } from './escape';
+import { getCssVersion } from './cache';
 
 export interface PageExtra {
   type: 'js' | 'css' | 'custom';
@@ -38,9 +39,9 @@ function renderExtras(extras: PageExtra[]): string {
   return extras.map((e) => renderExtra(e)).join('');
 }
 
-/** Variables available in every template: {{siteUrl}}, {{gameVersion}}, {{gameVersionName}}, {{lastUpdate}}. */
+/** Variables available in every template: {{siteUrl}}, {{gameVersion}}, {{gameVersionName}}, {{lastUpdate}}, {{repoUrl}}, {{cssVersion}}. */
 function globalVars(): Record<string, string> {
-  return { siteUrl: config.siteUrl, ...siteInfo() };
+  return { siteUrl: config.siteUrl, cssVersion: getCssVersion(), ...siteInfo() };
 }
 
 function markCurrentNavLink(header: string, path: string): string {

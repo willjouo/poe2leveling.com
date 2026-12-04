@@ -9,6 +9,7 @@ import { fromRoot } from './modules/root';
 import { send404 } from './modules/renderer';
 import { createMatomoMiddleware } from './modules/matomo';
 import { securityHeaders } from './modules/security';
+import { dynamicCacheHeaders, loadAssetVersions, setStaticCacheHeaders } from './modules/cache';
 import guideRouter from './routes/guide';
 import { guideService } from './modules/guides';
 import legalRouter from './routes/legal';
@@ -48,6 +49,7 @@ export class WebServer {
     // Load/pre-render guides
     await loadSiteInfo();
     await guideService.initialize();
+    await loadAssetVersions();
 
     // Start HTTP server
     this.server = express();
@@ -57,16 +59,11 @@ export class WebServer {
     // Security headers (before static files, so they get them too)
     this.server.use(securityHeaders);
 
-    // Static files (before no-cache header)
-    this.server.use('/', express.static(fromRoot('public')));
+    // Static files, with their own cache durations
+    this.server.use('/', express.static(fromRoot('public'), { setHeaders: setStaticCacheHeaders }));
 
-    // no-cache
-    this.server.use((req, res, next) => {
-      res.header('Cache-Control', 'private, no-cache, no-store, must-revalidate');
-      res.header('Expires', '-1');
-      res.header('Pragma', 'no-cache');
-      next();
-    });
+    // Everything else is dynamic: always revalidated
+    this.server.use(dynamicCacheHeaders);
 
     // Analytics
     this.server.use(await createMatomoMiddleware());
