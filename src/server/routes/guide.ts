@@ -1,10 +1,19 @@
-import { Router } from 'express';
+import { Request, Response, Router } from 'express';
 import { send404, sendPage } from '../modules/renderer';
 import { guideService } from '../modules/guides';
 
 const guideRouter = Router();
 
+function wantsMarkdown(req: Request, res: Response): boolean {
+  res.vary('Accept');
+  return req.accepts(['text/html', 'text/markdown']) === 'text/markdown';
+}
+
 guideRouter.get('/', (req, res) => {
+  if (wantsMarkdown(req, res)) {
+    res.type('text/markdown; charset=utf-8').send(guideService.getLlmsTxt());
+    return;
+  }
   sendPage(req, res, {
     template: 'home',
     title: `Path of Exile 2 Campaign Guide`,
@@ -55,6 +64,10 @@ guideRouter.get('/:id.md', (req, res) => {
 guideRouter.get('/:id', (req, res) => {
   try {
     const guide = guideService.getGuide(req.params.id);
+    if (wantsMarkdown(req, res)) {
+      res.type('text/markdown; charset=utf-8').send(guide.md);
+      return;
+    }
     sendPage(req, res, {
       template: 'guide',
       title: `${guide.name} | Path of Exile 2 Campaign Guide`,
