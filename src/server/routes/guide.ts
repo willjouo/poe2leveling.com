@@ -20,6 +20,12 @@ guideRouter.get('/', (req, res) => {
   }
   </script>`,
     type: 'guest',
+    extraHeader: [
+      {
+        type: 'custom',
+        content: `<link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM-friendly overview">`,
+      },
+    ],
   });
 });
 
