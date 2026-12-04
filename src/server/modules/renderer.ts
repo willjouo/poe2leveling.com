@@ -3,6 +3,7 @@ import { renderTemplate } from './template';
 import { config } from './config';
 import { siteInfo } from './site';
 import { markPageView } from './matomo';
+import { escapeHTML } from './escape';
 
 export interface PageExtra {
   type: 'js' | 'css' | 'custom';
@@ -51,8 +52,8 @@ export async function renderPage(req: Request, params: PageParams): Promise<stri
   } else if (params.type === 'guest') {
     const header = await renderTemplate('parts/header', {
       ...globalVars(),
-      pageTitle: params.title ? params.title : `PoE 2 Leveling`,
-      pageDescription: params.description ?? '',
+      pageTitle: escapeHTML(params.title ? params.title : `PoE 2 Leveling`),
+      pageDescription: escapeHTML(params.description ?? ''),
       robots: params.robots ?? 'index, follow',
       url: params.canonical ?? '',
       ldjson: params.ldjson ?? '',
