@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { fromRoot } from './root';
 import { parse } from 'yaml';
 import { config } from './config';
+import { siteInfo } from './site';
 
 interface Guide {
   id: string;
@@ -39,7 +40,10 @@ interface GuideParams {
 
 const SITE_TITLE = 'Path of Exile 2 Campaign Guide';
 
-const LLMS_INTRO = `> Fast, minimal zone-by-zone walkthrough of the Path of Exile 2 campaign (Acts 1-4 and Interludes 1-3), up to date for patch 0.5.1 "Return of the Ancients". Each step tells the player what to kill, loot, talk to or where to go next, so they level efficiently without missing key quests, permanent buffs or items.
+/** Shared introduction of llms.txt and llms-full.txt. */
+function llmsIntro(): string {
+  const { gameVersion, gameVersionName, lastUpdate } = siteInfo();
+  return `> Fast, minimal zone-by-zone walkthrough of the Path of Exile 2 campaign (Acts 1-4 and Interludes 1-3), up to date for patch ${gameVersion} "${gameVersionName}" (last updated ${lastUpdate}). Each step tells the player what to kill, loot, talk to or where to go next, so they level efficiently without missing key quests, permanent buffs or items.
 
 Guides are split by zone, listed in the order they are played. Step prefixes:
 
@@ -48,6 +52,7 @@ Guides are split by zone, listed in the order they are played. Step prefixes:
 - **(First character)**: only needed the first time an account plays the campaign
 
 Names in bold are bosses, NPCs, zones, items or gems as named in game.`;
+}
 
 const GUIDES: GuideParams[] = [
   {
@@ -177,7 +182,7 @@ class GuideService {
     const links = GUIDES.map((g) => `- [${g.name}](${config.siteUrl}/${g.id}.md): ${g.summary}`);
     return `# ${SITE_TITLE}
 
-${LLMS_INTRO}
+${llmsIntro()}
 
 ## Campaign
 
@@ -195,7 +200,7 @@ ${links.join('\n')}
     const toc = GUIDES.map((g) => `- ${g.name}: ${g.summary}`);
     return `# ${SITE_TITLE}
 
-${LLMS_INTRO}
+${llmsIntro()}
 
 Contents:
 

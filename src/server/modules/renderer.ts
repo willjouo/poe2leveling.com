@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import { renderTemplate } from './template';
 import { config } from './config';
+import { siteInfo } from './site';
 
 export interface PageExtra {
   type: 'js' | 'css' | 'custom';
@@ -34,27 +35,35 @@ function renderExtras(extras: PageExtra[]): string {
   return extras.map((e) => renderExtra(e)).join('');
 }
 
+/** Variables available in every template: {{siteUrl}}, {{gameVersion}}, {{gameVersionName}}, {{lastUpdate}}. */
+function globalVars(): Record<string, string> {
+  return { siteUrl: config.siteUrl, ...siteInfo() };
+}
+
 export async function renderPage(req: Request, params: PageParams): Promise<string> {
   if (params.type === 'none') {
     return await renderTemplate(params.template, {
+      ...globalVars(),
       ...(params.templateVars ? params.templateVars : {}),
     });
   } else if (params.type === 'guest') {
     const header = await renderTemplate('parts/header', {
+      ...globalVars(),
       pageTitle: params.title ? params.title : `PoE 2 Leveling`,
       pageDescription: params.description ?? '',
       url: params.canonical ?? '',
-      siteUrl: config.siteUrl,
       ldjson: params.ldjson ?? '',
       extras: params.extraHeader ? renderExtras(params.extraHeader) : '',
       ...(params.templateVars ? params.templateVars : {}),
     });
 
     const content = await renderTemplate(params.template, {
+      ...globalVars(),
       ...(params.templateVars ? params.templateVars : {}),
     });
 
     const footer = await renderTemplate('parts/footer', {
+      ...globalVars(),
       extras: params.extraFooter ? renderExtras(params.extraFooter) : '',
     });
 

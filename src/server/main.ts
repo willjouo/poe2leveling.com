@@ -11,6 +11,7 @@ import { matomoTracker } from './modules/matomo';
 import guideRouter from './routes/guide';
 import { guideService } from './modules/guides';
 import legalRouter from './routes/legal';
+import { loadSiteInfo } from './modules/site';
 
 export class WebServer {
   private isExiting: boolean = false;
@@ -43,6 +44,7 @@ export class WebServer {
     await info(`[config] Loading configuration...`);
 
     // Load/pre-render guides
+    await loadSiteInfo();
     await guideService.initialize();
 
     // Start HTTP server
