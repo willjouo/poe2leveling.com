@@ -58,7 +58,7 @@ zones:
       - type: exit
         text: Enter [zone:Wolvenhold], take the waypoint and go back
       - type: exit
-        text: Enter [zone:Holden Estate], take the waypoint and go back
+        text: Enter [zone:Holten Estate], take the waypoint and go back
       - type: exit
         text: Enter [zone:Wolvenhold]
   - type: zone
@@ -68,9 +68,9 @@ zones:
         text: Kill [boss:Oswin, the Dread Warden] to loot an item giving two passive
           points
       - type: tp
-        text: Teleport to [zone:Holden Estate]
+        text: Teleport to [zone:Holten Estate]
   - type: zone
-    name: Holden Estate
+    name: Holten Estate
     steps:
       - type: kill
         text: Kill [boss:Thane Wulfric] and [boss:Lady Elyswyth]

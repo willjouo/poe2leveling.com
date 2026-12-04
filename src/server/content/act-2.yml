@@ -2,7 +2,7 @@ id: act-2
 name: Act 2
 zones:
   - type: zone
-    name: Vastriri Outskirts
+    name: Vastiri Outskirts
     steps:
       - type: npc
         text: Talk to [npc:The Hooded One]

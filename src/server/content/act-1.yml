@@ -257,9 +257,9 @@ zones:
           [gem:Support Gem Lvl 1]
         optional: true
       - type: exit
-        text: Enter [zone:Oghman Manor]
+        text: Enter [zone:Ogham Manor]
   - type: zone
-    name: Oghman Manor
+    name: Ogham Manor
     steps:
       - type: kill
         text: Kill [boss:Candlemass] on the first floor to use [item:Candlemass's

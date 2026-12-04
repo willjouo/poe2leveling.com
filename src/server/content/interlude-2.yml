@@ -2,7 +2,7 @@ id: interlude-2
 name: Interlude 2
 zones:
   - type: town
-    name: The Kaari Bazar
+    name: The Khari Bazazr
     steps:
       - type: npc
         text: Talk to [npc:Sekhema Asala] then [npc:Zarka] then [npc:Risu]
@@ -23,7 +23,7 @@ zones:
       - type: tp
         text: Teleport back to town
   - type: town
-    name: The Kaari Bazar
+    name: The Khari Bazazr
     steps:
       - type: npc
         text: Talk to [npc:Risu] for two passive points
