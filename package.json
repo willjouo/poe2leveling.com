@@ -5,6 +5,7 @@
   "scripts": {
     "build": "ts-node ./scripts/build.ts",
     "build-prod": "ts-node ./scripts/build.ts --production",
+    "build-start": "npm run build && npm run start",
     "lint": "eslint src",
     "start": "node ./dist/server.min.js",
     "tsc": "tsc --noEmit",
