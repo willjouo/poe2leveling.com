@@ -8,6 +8,7 @@ import { error, info, initialize, logErrorSync } from './modules/log';
 import { fromRoot } from './modules/root';
 import { send404 } from './modules/renderer';
 import { createMatomoMiddleware } from './modules/matomo';
+import { securityHeaders } from './modules/security';
 import guideRouter from './routes/guide';
 import { guideService } from './modules/guides';
 import legalRouter from './routes/legal';
@@ -52,6 +53,9 @@ export class WebServer {
     this.server = express();
     this.server.disable('x-powered-by');
     this.server.set('trust proxy', 1);
+
+    // Security headers (before static files, so they get them too)
+    this.server.use(securityHeaders);
 
     // Static files (before no-cache header)
     this.server.use('/', express.static(fromRoot('public')));
