@@ -68,6 +68,10 @@ import { join } from 'path';
 
   // dev .env
   if (!isProd) {
-    await cp(join(__dirname, '../.env'), join(__dirname, '../dist/.env'));
+    try {
+      await cp(join(__dirname, '../.env'), join(__dirname, '../dist/.env'));
+    } catch (e) {
+      console.error('Could not copy .env file for dev build.');
+    }
   }
 })();
