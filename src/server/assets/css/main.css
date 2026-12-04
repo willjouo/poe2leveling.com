@@ -20,6 +20,7 @@
 
 body {
   font-family: var(--font-body);
+  font-variant-numeric: lining-nums;
   color: #d7c3a6;
   background-color: #050505;
   font-size: 18px;
