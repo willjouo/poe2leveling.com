@@ -23,6 +23,15 @@ guideRouter.get('/', (req, res) => {
   });
 });
 
+guideRouter.get('/:id.md', (req, res) => {
+  try {
+    const guide = guideService.getGuide(req.params.id);
+    res.send(`# ${guide.name}\n\n${guide.md}`);
+  } catch {
+    res.status(404).send(`Could not find guide.`);
+  }
+});
+
 guideRouter.get('/:id', (req, res) => {
   try {
     const guide = guideService.getGuide(req.params.id);
