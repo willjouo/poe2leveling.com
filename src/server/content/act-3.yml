@@ -28,9 +28,6 @@ zones:
   - type: zone
     name: Jungle Ruins
     steps:
-      - type: npc
-        text: Talk to [npc:Farrow] and find the [entity:Runestone]
-        league: true
       - type: kill
         text: Kill mobs around the [entity:Vaal Beacon]
         optional: true
@@ -50,17 +47,11 @@ zones:
         text: Find and talk to [npc:Alva] and take the waypoint near her
       - type: exit
         text: Enter [zone:Chimeral Wetlands], take waypoint and go back
-      - type: exit
-        text: Enter [zone:Mystic Refuge], take waypoint and go back
-        league: true
       - type: tp
         text: Teleport to [zone:Venom Crypts]
   - type: zone
     name: The Venom Crypts
     steps:
-      - type: use
-        text: Find the [entity:Runestone]
-        league: true
       - type: kill
         text: Kill mobs around the [entity:Vaal Beacon]
         optional: true
@@ -165,9 +156,6 @@ zones:
     steps:
       - type: npc
         text: Summon and talk to [npc:Servi]
-      - type: npc
-        text: Talk to [npc:Farrow] and find the [entity:Runestone]
-        league: true
       - type: use
         text: Activate [entity:Flameskin rituals] you encounter for fire resistance and
           rarity for the rest of the zone
@@ -196,21 +184,6 @@ zones:
     steps:
       - type: npc
         text: Talk to [npc:Oswald]
-      - type: tp
-        text: Teleport to [zone:Mystic Refuge]
-        league: true
-  - type: zone
-    name: Mystic Refuge
-    steps:
-      - type: use
-        text: Find and click on the [entity:Runic Vault]
-        league: true
-      - type: npc
-        text: Summon [npc:Farrow]
-        league: true
-      - type: use
-        text: Use the [entity:Runesmithing Knowledge]
-        league: true
       - type: tp
         text: Teleport to [zone:Apex of Filth]
   - type: zone

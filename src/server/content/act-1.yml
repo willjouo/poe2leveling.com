@@ -22,10 +22,6 @@ zones:
   - type: zone
     name: Clearfell
     steps:
-      - type: npc
-        text: Find and talk to [npc:Farrow], and do the event and talk to [npc:Farrow]
-          again
-        league: true
       - type: kill
         text: Kill [boss:Beira] to loot and use [item:Head of the Winter Wolf] for +10%
           cold resistance
@@ -93,9 +89,6 @@ zones:
     steps:
       - type: npc
         text: Summon and talk to [npc:Una]
-      - type: use
-        text: Find the first [entity:Runestone] to summon [npc:Farrow] and talk to him
-        league: true
       - type: kill
         text: Kill [boss:The Rotten Druid] for a [gem:Support Gem Lvl 1]
         optional: true
@@ -142,12 +135,6 @@ zones:
     name: Hunting Grounds
     steps:
       - type: npc
-        text: Talk to [npc:Farrow]
-        league: true
-      - type: use
-        text: Find the second [entity:Runestone] to summon [npc:Farrow] and talk to him
-        league: true
-      - type: npc
         text: Talk to [npc:Delwyn] for the wisp event
         optional: true
       - type: kill
@@ -181,13 +168,6 @@ zones:
   - type: zone
     name: Ogham Farmlands
     steps:
-      - type: npc
-        text: Talk to [npc:Farrow]
-        league: true
-      - type: use
-        text: Find the last [entity:Runestone] of the act to summon [npc:Farrow] and
-          talk to him
-        league: true
       - type: use
         text: Interact with [item:Una's Lute Box] in a house to loot [item:Una's Lute]
           (follow the road and behind blocking carts)
@@ -196,23 +176,6 @@ zones:
         optional: true
       - type: exit
         text: Enter [zone:Ogham village], take the waypoint
-      - type: exit
-        text: Teleport to [zone:Grelwood]
-        league: true
-  - type: zone
-    name: Grelwood (league)
-    steps:
-      - type: npc
-        text: Talk to [npc:Farrow] near the Tree of Souls
-      - type: exit
-        text: Enter [zone:Lost Catacombs]
-      - type: use
-        text: Find the [entity:Runic Vault]
-      - type: npc
-        text: Talk to [npc:Farrow]
-      - type: use
-        text: Grab the [entity:Liquid Verisium]
-        firstChar: true
       - type: tp
         text: Teleport back to town
   - type: town
@@ -220,15 +183,6 @@ zones:
     steps:
       - type: npc
         text: Talk to [npc:Una]
-      - type: npc
-        text: Talk to [npc:Farrow]
-        league: true
-      - type: use
-        text: Use the [entity:Verisium Anvil]
-        league: true
-      - type: npc
-        text: Talk to [npc:Farrow]
-        league: true
       - type: tp
         text: Teleport to [zone:Ogham village]
   - type: zone

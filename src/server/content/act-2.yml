@@ -120,9 +120,6 @@ zones:
   - type: zone
     name: The Bone Pits
     steps:
-      - type: use
-        text: Find the [entity:Runestone] and summon [npc:Farrow]
-        league: true
       - type: loot
         text: Kill mobs until you drop [item:Sun Clan Relic]
       - type: kill
@@ -139,9 +136,6 @@ zones:
   - type: zone
     name: Keth
     steps:
-      - type: use
-        text: Find the [entity:Runestone] and summon [npc:Farrow]
-        league: true
       - type: loot
         text: Kill mobs until you drop [item:Kabala Clan Relic]
       - type: loot
@@ -231,9 +225,6 @@ zones:
   - type: zone
     name: Deshar
     steps:
-      - type: use
-        text: Find the [entity:Runestone]
-        league: true
       - type: loot
         text: Find and loot [item:Fallen Dekhara], generally near a tower
       - type: exit
@@ -257,29 +248,6 @@ zones:
     steps:
       - type: npc
         text: Talk to [npc:Sekhema Asala]
-      - type: travel
-        text: Travel to [zone:Skull of the Titan] (left side)
-        league: true
-  - type: zone
-    name: Skull of the Titan
-    steps:
-      - type: travel
-        text: Travel to [zone:Deshar] and enter [zone:Cave Mouth]
-        league: true
-      - type: use
-        text: Open the [entity:Rune Vault]
-        league: true
-      - type: npc
-        text: Talk to [npc:Farrow]
-        league: true
-      - type: use
-        text: Use the [entity:Forge]
-        league: true
-      - type: tp
-        text: Teleport back to town
-  - type: town
-    name: The Ardura Caravan
-    steps:
       - type: travel
         text: Travel to [zone:The Dreadnought]
   - type: zone
