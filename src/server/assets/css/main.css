@@ -294,16 +294,6 @@ ul#selector a:hover {
   color: #fff;
 }
 
-.act-card-interlude {
-  border-color: #1a3252;
-}
-
-.act-card-interlude:hover,
-.act-card-interlude:focus-visible {
-  border-color: #2a5282;
-  background-color: rgba(26, 50, 82, 0.1);
-}
-
 @media (max-width: 480px) {
   .act-cards {
     grid-template-columns: 1fr;

@@ -44,7 +44,7 @@ const SITE_TITLE = 'Path of Exile 2 Campaign Guide';
 /** Shared introduction of llms.txt and llms-full.txt. */
 function llmsIntro(): string {
   const { gameVersion, gameVersionName, lastUpdate } = siteInfo();
-  return `> Fast, minimal zone-by-zone walkthrough of the Path of Exile 2 campaign (Acts 1-4 and Interludes 1-3), up to date for patch ${gameVersion} "${gameVersionName}" (last updated ${lastUpdate}). Each step tells the player what to kill, loot, talk to or where to go next, so they level efficiently without missing key quests, permanent buffs or items.
+  return `> Fast, minimal zone-by-zone walkthrough of the Path of Exile 2 campaign (Acts 1-6), up to date for patch ${gameVersion} "${gameVersionName}" (last updated ${lastUpdate}). Each step tells the player what to kill, loot, talk to or where to go next, so they level efficiently without missing key quests, permanent buffs or items.
 
 Guides are split by zone, listed in the order they are played. Step prefixes:
 
@@ -79,27 +79,9 @@ const GUIDES: GuideParams[] = [
   {
     id: 'act-4',
     name: 'Act 4',
-    nextId: 'interlude-1',
+    nextId: null,
     summary:
       'Kingsmarch and the islands (Whakapanu, Shrike Island, Isle of Kin, Kedge Bay, Eye of Hinekora, Arasthas, Ngakanu)',
-  },
-  {
-    id: 'interlude-1',
-    name: 'Interlude 1',
-    nextId: 'interlude-2',
-    summary: 'The Refuge, Scorched Farmlands, the Blackwood, Holten and Wolvenhold',
-  },
-  {
-    id: 'interlude-2',
-    name: 'Interlude 2',
-    nextId: 'interlude-3',
-    summary: 'The Khari Bazaar, Pools of Khatal, Sel Khari Sanctuary, the Galai Gates and Qimah',
-  },
-  {
-    id: 'interlude-3',
-    name: 'Interlude 3',
-    nextId: null,
-    summary: 'The Glade, Ashen Forest, Kriar Village, Kriar Peaks and the Cuachic Vault',
   },
 ];
 

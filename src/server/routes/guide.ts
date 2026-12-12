@@ -17,7 +17,7 @@ guideRouter.get('/', (req, res) => {
     res.type('text/markdown; charset=utf-8').send(guideService.getLlmsTxt());
     return;
   }
-  const homeDescription = `Path of Exile 2 campaign guide for patch ${siteInfo().gameVersion}: fast, zone-by-zone walkthrough of Acts 1-4 and Interludes 1-3. Level efficiently and never miss key quests, permanent buffs or items.`;
+  const homeDescription = `Path of Exile 2 campaign guide for patch ${siteInfo().gameVersion}: fast, zone-by-zone walkthrough of Acts 1-6. Level efficiently and never miss key quests, permanent buffs or items.`;
   sendPage(req, res, {
     template: 'home',
     title: `Path of Exile 2 Campaign Guide`,
