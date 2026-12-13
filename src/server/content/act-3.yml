@@ -28,32 +28,28 @@ zones:
   - type: zone
     name: Jungle Ruins
     steps:
+      - type: npc
+        text: Find and talk to [npc:Alva] and take the waypoint near her
       - type: kill
         text: Kill mobs around the [entity:Vaal Beacon]
         optional: true
       - type: kill
         text: Kill [boss:Silverfist] for a [item:Book of Specialisation]
-      - type: wp
-        text: Find waypoint near [zone:The Venom Crypts]
-      - type: exit
-        text: Enter [zone:Infested Barrens]
-  - type: zone
-    name: Infested Barrens
-    steps:
       - type: kill
-        text: Kill mobs around the [entity:Vaal Beacon]
+        text: Clear the [entity:Troubled Camp] and talk to the NPC
         optional: true
-      - type: npc
-        text: Find and talk to [npc:Alva] and take the waypoint near her
       - type: exit
-        text: Enter [zone:Chimeral Wetlands], take waypoint and go back
-      - type: tp
-        text: Teleport to [zone:Venom Crypts]
+        text: Enter [zone:Infested Barrens], take the waypoint and go back
+      - type: exit
+        text: Find and enter the [zone:The Venom Crypts]
   - type: zone
     name: The Venom Crypts
     steps:
       - type: kill
         text: Kill mobs around the [entity:Vaal Beacon]
+        optional: true
+      - type: kill
+        text: Do the Abyss event
         optional: true
       - type: loot
         text: Find a [item:Corpse] to loot [item:Corpse-snake Venom]
@@ -65,7 +61,15 @@ zones:
       - type: npc
         text: Talk to [npc:Servi]
       - type: tp
-        text: Teleport to [zone:Chimeral Wetlands]
+        text: Teleport to the [zone:Infested Barrens]
+  - type: zone
+    name: Infested Barrens
+    steps:
+      - type: kill
+        text: Kill mobs around the [entity:Vaal Beacon]
+        optional: true
+      - type: exit
+        text: Enter [zone:Chimeral Wetlands]
   - type: zone
     name: Chimeral Wetlands
     steps:
