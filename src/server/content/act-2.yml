@@ -267,6 +267,8 @@ zones:
     steps:
       - type: kill
         text: Kill [boss:Jamara]
+      - type: npc
+        text: Talk to [npc:Sekhema Asala]
       - type: tp
         text: Teleport back to town
   - type: town
