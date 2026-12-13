@@ -22,6 +22,14 @@ zones:
   - type: zone
     name: Clearfell
     steps:
+      - type: info
+        text: In the Conquerors of Wraeclast league, a lot of maps contain caches of supplies where you have to kill nearby enemies.
+          The league starts here, in Clearfell, where you have to free [npc:Varek].
+          Also, in the next few maps in Act 1, you will need to talk to [npc:Varric] at the start of a map.
+          He sometimes asks you to search for something specific in the current zone (like a [entity:Blood Altar]).
+          Lastly, on the world map screen, you can sometimes see an icon near a zone with a green flag on it which
+          indicates that a mini boss/event related to the league is in the map. Good luck!
+        league: true
       - type: kill
         text: Kill [boss:Beira] to loot and use [item:Head of the Winter Wolf] for +10%
           cold resistance
