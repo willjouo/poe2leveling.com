@@ -1,6 +1,6 @@
 {
   "name": "poe2leveling.com",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "main": "build.js",
   "scripts": {
     "build": "ts-node ./scripts/build.ts",
