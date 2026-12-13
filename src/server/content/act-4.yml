@@ -11,6 +11,8 @@ zones:
       - type: npc
         text: Continue and talk to [npc:Tujen] in the house
       - type: npc
+        text: Talk to [npc:Rog] to take the [item:Boat Charter]
+      - type: npc
         text: Talk to [npc:Makoru] on the boat and choose a destination
       - type: info
         text: This act is not linear. This section is a suggestion.
