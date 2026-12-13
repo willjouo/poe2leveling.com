@@ -215,7 +215,7 @@ zones:
       - type: npc
         text: Talk to [npc:Zarka] and [npc:Sekhema Asala]
       - type: travel
-        text: Travel to [zone:Hilani Gates] but don't enter the zone
+        text: Travel to [zone:Traitor's Passage] but don't enter the zone
       - type: use
         text: '[entity:Sound the Horn] at the top of the caravan'
       - type: npc
@@ -227,16 +227,28 @@ zones:
     steps:
       - type: loot
         text: Find and loot [item:Fallen Dekhara], generally near a tower
+      - type: loot
+        text: Find and loot [entity:The Unremembered] for loot (Artificier's Orb?).
+        optional: true
+      - type: kill
+        text: Find the arena to kill [boss:Mugin] and [boss:Hunin].
+        optional: true
       - type: exit
         text: Enter [zone:Path of Mourning]
   - type: zone
     name: Path of Mourning
     steps:
+      - type: loot
+        text: Find a cluster of [entity:Pots] and [boss:Urns] to loot.
+        optional: true
       - type: exit
         text: Enter [zone:The Spires of Deshar]
   - type: zone
     name: The Spires of Deshar
     steps:
+      - type: kill
+        text: Kill the [boss:Locustmaster].
+        optional: true
       - type: use
         text: Interact with [entity:Sisters of Garukhan] for +10% lightning resistance
       - type: kill
