@@ -93,7 +93,7 @@ zones:
         text: Loot the [item:Small Soul Core] and use it on the [entity:Sone Altar] next
           to Alva
       - type: loot
-        text: Loot three [item:Small Soul Cores] to open doors
+        text: Loot two [item:Small Soul Cores] to open doors
       - type: kill
         text: Open a door to kill [boss:Blackjaw] and use [item:The Flame Core] for +10%
           fire res
@@ -106,6 +106,9 @@ zones:
         text: Summon and talk to [npc:Alva]
       - type: kill
         text: Kill mobs around the [entity:Vaal Beacon]
+        optional: true
+      - type: kill
+        text: Find the [entity:Paquate's Mechanism] and fight the boss to corrupt an item.
         optional: true
       - type: loot
         text: Loot two [item:Medium Soul Cores] and place them in the [item:Generators]
@@ -158,8 +161,6 @@ zones:
   - type: zone
     name: Azak Bog
     steps:
-      - type: npc
-        text: Summon and talk to [npc:Servi]
       - type: use
         text: Activate [entity:Flameskin rituals] you encounter for fire resistance and
           rarity for the rest of the zone
