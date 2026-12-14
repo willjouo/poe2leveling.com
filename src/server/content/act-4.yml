@@ -223,6 +223,9 @@ zones:
   - type: zone
     name: Ngakanu
     steps:
+      - type: kill
+        text: Do the Abyss event
+        optional: true
       - type: exit
         text: Enter [zone:Heart of the Tribe]
   - type: zone
@@ -234,3 +237,10 @@ zones:
         text: Talk to [npc:Tavaki]
       - type: tp
         text: Teleport back to town
+  - type: town
+    name: Kingsmarch
+    steps:
+      - type: npc
+        text: Talk to [npc:Kaimana] on the boat on the bottom, and take the reward (from the [item:Shark Fin]).
+      - type: exit
+        text: Talk to [npc:Makoru] and choose "Travel to Oriath"
