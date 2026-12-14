@@ -1,0 +1,71 @@
+id: act-5
+name: Act 5
+zones:
+  - type: zone
+    name: Oriath Harbour
+    steps:
+      - type: npc
+        text: Talk to [npc:The Hooded One]
+      - type: npc
+        text: Talk to [npc:The Stranded Man] (Cedrus) a bit further
+      - type: kill
+        text: Kill the [boss:Admiral Korvan] in a chapel and take the [item:Seafarer's Key]
+        optional: true
+      - type: loot
+        text: Loot the [item:Locked Trunk] on a boat for jewels
+        optional: true
+      - type: kill
+        text: Kill [boss:Odyg]
+      - type: exit
+        text: Enter [npc:The Hideaway]
+  - type: town
+    name: The Hideaway
+    steps:
+      - type: npc
+        text: Talk to [npc:Cedrus] then [npc:The Hooded One] after the RP
+      - type: npc
+        text: Talk to the [entity:Well] the [npc:Elwynian]
+      - type: exit
+        text: Enter [zone:Slums of Theopolis]
+  - type: zone
+    name: Slums of Theopolis
+    steps:
+      - type: loot
+        text: Loot the chests in the [entity:Ladders]
+        optional: true
+      - type: kill
+        text: Kill [boss:Constance]
+        optional: true
+      - type: kill
+        text: Kill the rare near the [entity:Hanging Yard]
+        optional: true
+      - type: kill
+        text: Kill [boss:Ursea]
+      - type: exit
+        text: Enter [zone:The Cisterns]
+  - type: zone
+    name: The Cisterns
+    steps:
+      - type: kill
+        text: Kill [rare:Ravenous Mimic]
+        optional: true
+      - type: kill
+        text: Destroy the [entity:Roachs nest]
+        optional: true
+      - type: kill
+        text: Kill [boss:The Vermine Lord] to unlock the exit
+      - type: exit
+        text: Enter [zone:Plaza of Patrons]
+  - type: zone
+    name: Plaza of Patrons
+    steps:
+      - type: kill
+        text: Kill [boss:The Profane Colossus]
+        optional: true
+      - type: kill
+        text: Kill [boss:Gnaeus]
+        optional: true
+      - type: exit
+        text: Enter [zone:The Grand Arena] near [npc:Cedrus], take the waypoint and go back
+      - type: exit
+        text: Enter [zone:Eternal Pantheon]
