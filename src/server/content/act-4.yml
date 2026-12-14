@@ -49,9 +49,9 @@ zones:
     name: Kingsmarch
     steps:
       - type: npc
-        text: Talk to [npc:Ange] and travel to [zone:Shoreline Hideout]
+        text: Talk to [npc:Rog]
       - type: kill
-        text: Clear the Hideout
+        text: Talk to [npc:Ange], travel to [zone:Shoreline Hideout] and clear the Hideout
         firstChar: true
       - type: npc
         text: Talk to [npc:Ange]
