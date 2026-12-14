@@ -105,9 +105,12 @@ zones:
     name: Isle of Kin - Volcanic Warrens
     steps:
       - type: kill
+        text: Kill the two rares Magma bosses.
+        optional: true
+      - type: kill
         text: Kill [boss:Krutog, Lord of Kin]
       - type: npc
-        text: Talk to [npc:The Hooded One]
+        text: Free and talk to [npc:Matiki]
       - type: tp
         text: Teleport back to town
   - type: zone
