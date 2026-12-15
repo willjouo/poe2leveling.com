@@ -17,14 +17,14 @@ zones:
       - type: kill
         text: Kill [boss:Odyg]
       - type: exit
-        text: Enter [npc:The Hideaway]
+        text: Enter [zone:The Hideaway]
   - type: town
     name: The Hideaway
     steps:
       - type: npc
-        text: Talk to [npc:Cedrus] then [npc:The Hooded One] after the RP
+        text: Talk to [npc:Cedrus], then [npc:The Hooded One] after the RP
       - type: npc
-        text: Talk to the [entity:Well] then to [npc:Elwynian]
+        text: Talk to the [entity:Well], then to [npc:Elwynian]
       - type: exit
         text: Enter [zone:Slums of Theopolis]
   - type: zone
@@ -76,15 +76,15 @@ zones:
         text: Kill the beasts
         optional: true
       - type: loot
-        text: Loot [entity:Cassius, The Wounded] for its equipment (completion bugged on map for now)
+        text: Loot [entity:Cassius, The Wounded] for his equipment (completion bugged on map for now)
       - type: kill
-        text: Enter the [entity:Arena] and kill [boss:Thryax] and loot [item:Veronica]
+        text: Enter the [entity:Arena], kill [boss:Thrax] and loot [item:Veronica]
       - type: tp
         text: Teleport to town
   - type: town
     name: The Hideaway
     steps:
-      - type: talk
+      - type: npc
         text: Talk to [npc:Elwynian] and [npc:Cedrus]
       - type: tp
         text: Teleport to [zone:Eternal Pantheon]
@@ -100,18 +100,18 @@ zones:
       - type: kill
         text: Find a switch at the end of a hall with a CP to kill [rare:Severian]
         optional: true
-      - type: talk
+      - type: npc
         text: Summon and talk to [npc:The Hooded One] and [npc:Cedrus], then [npc:Innocence] after the RP
       - type: exit
         text: Enter [zone:The Hallowed Tombs]
   - type: zone
     name: The Hallowed Tombs
     steps:
-      - type: talk
-        text: Summon and talk to [npc:Varric], then find the [entity:Altar Basin] in a [entity:Stairs]
+      - type: npc
+        text: Summon and talk to [npc:Varric], then find the [entity:Altar Basin] down some [entity:Stairs]
         league: true
       - type: kill
-        text: Kill [boss:Derian] behind a gate and CP
+        text: Kill [boss:Derian] behind a gate near a CP
       - type: exit
         text: Enter [zone:Gardens of Cecilia], take the waypoint and go back
       - type: exit
@@ -119,7 +119,7 @@ zones:
   - type: zone
     name: Blighted Crypt
     steps:
-      - type: talk
+      - type: npc
         text: Summon and talk to [npc:Elwynian]
       - type: kill
         text: Kill [rare:Furious Broodmother]
@@ -135,7 +135,7 @@ zones:
     name: Gardens of Cecilia
     steps:
       - type: loot
-        text: Loot the piece near the chess board for loot
+        text: Loot the chess piece near the chess board
         optional: true
       - type: loot
         text: Do the maze for loot
@@ -152,12 +152,12 @@ zones:
         text: Kill [rare:Ayon]
         optional: true
       - type: loot
-        text: Find [entity:Stairs] and loot the chest inside
+        text: Find the [entity:Stairs] and loot the chest at the bottom
         optional: true
       - type: loot
-        text: Find [entity:Valora's Diary], this will show you where the [zone:Den of Pleasure] is
+        text: Find [entity:Valora's Diary], which shows you where the [zone:Den of Pleasure] is
         optional: true
-      - type: talk
+      - type: npc
         text: Find and summon [npc:Cedrus] and [npc:Elwynian]
       - type: exit
         text: Enter [zone:Estate of the High Templar], take the waypoint and go back
@@ -176,7 +176,7 @@ zones:
   - type: zone
     name: Estate of the High Templar
     steps:
-      - type: talk
+      - type: npc
         text: Talk to [npc:Elwynian]
       - type: loot
         text: Loot four [item:Busts] (two per floor)
@@ -211,7 +211,7 @@ zones:
         text: Loot the chests in [entity:Oriana's Office]
         optional: true
       - type: kill
-        text: Talk to [npc:Essie] then kill [boss:Paulius]
+        text: Talk to [npc:Essie], then kill [boss:Paulius]
       - type: exit
         text: Enter [zone:The Procession Hall]
   - type: zone
@@ -231,13 +231,13 @@ zones:
     name: Noble Terraces
     steps:
       - type: loot
-        text: Loot the [entity:Bells] for currencies and items
+        text: Loot the [entity:Bells] for currency and items
         optional: true
       - type: kill
         text: Kill [boss:Sicarius] (again)
         optional: true
       - type: kill
-        text: Kill [boss:Magnus] then interact with the [entity:Lever]
+        text: Kill [boss:Magnus], then interact with the [entity:Lever]
       - type: exit
         text: Enter [zone:Square of the Saviour] (downstairs)
   - type: zone
