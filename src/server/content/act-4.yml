@@ -116,7 +116,7 @@ zones:
     name: Kedge Bay
     steps:
       - type: info
-        text: This island is fully optional
+        text: This island is optional, but it has a map piece for [zone:Plunder's Point] and two passive points
       - type: loot
         text: Find and loot the [item:Dead Man's Chest]
         optional: true
