@@ -18,13 +18,13 @@ zones:
     name: The Ardura Caravan
     steps:
       - type: npc
-        text: Talk to [npc:The Hooded One] and to [npc:Sekhema Asala] two times
+        text: Talk to [npc:The Hooded One] and to [npc:Sekhema Asala] twice
       - type: travel
         text: Use the [entity:Desert Map] to travel to [zone:The Halani Gates]
       - type: npc
         text: Enter [zone:The Halani Gates] and talk to [npc:Sekhema Asala]
       - type: npc
-        text: Go back in [zone:The Ardura Caravan] and talk to [npc:Sekhema Asala]
+        text: Go back to [zone:The Ardura Caravan] and talk to [npc:Sekhema Asala]
       - type: travel
         text: Use the [entity:Desert Map] to travel to [zone:Mawdun Quarry]
   - type: zone
@@ -62,8 +62,8 @@ zones:
         text: Interact with the [entity:Ancient Seal] door and the [entity:Runic Seals]
           to kill and loot [boss:Balbala]
       - type: loot
-        text: Loot the [entity:Bell Chest] in a dead end with gold on ground for random
-          loots
+        text: Loot the [entity:Bell Chest] in a dead end with gold on the ground for random
+          loot
         optional: true
       - type: exit
         text: Enter [zone:The Halani Gates] (follow the stairs up)
@@ -73,7 +73,7 @@ zones:
       - type: npc
         text: Summon [npc:Asala] to open the gates
       - type: kill
-        text: Kill the rare in the middle near checkpoint for random loots
+        text: Kill the rare in the middle near a checkpoint for random loot
         optional: true
       - type: kill
         text: Kill [boss:Jamanra]
@@ -97,15 +97,15 @@ zones:
     name: Mastodon Badlands
     steps:
       - type: loot
-        text: Loot the Effigy near a checkpoint for a [gem:Support Gem Lvl 2]
+        text: Loot the [entity:Effigy] near a checkpoint for a [gem:Support Gem Lvl 2]
         optional: true
       - type: kill
         text: Do the Abyss event
         optional: true
       - type: exit
-        text: Enter [zone:The Bone Pits], take the Waypoint and go back
+        text: Enter [zone:The Bone Pits], take the waypoint and go back
       - type: exit
-        text: Find [zone:The Lightless Passage]
+        text: Find and enter [zone:The Lightless Passage]
   - type: zone
     name: The Lightless Passage
     steps:
@@ -139,10 +139,10 @@ zones:
       - type: loot
         text: Kill mobs until you drop [item:Kabala Clan Relic]
       - type: loot
-        text: Enter [entity:Stairs] near checkpoint for random valuable loots
+        text: Enter the [entity:Stairs] near a checkpoint for random valuable loot
         optional: true
       - type: kill
-        text: Kill [boss:Kabala] and for two passive points with [item:Book of
+        text: Kill [boss:Kabala] for two passive points with the [item:Book of
           Specialisation]
       - type: exit
         text: Enter [zone:The Lost City]
@@ -151,7 +151,7 @@ zones:
     steps:
       - type: kill
         text: Kill [rare:The Ninth Treasure of Keth] near a checkpoint for random
-          valuable loots
+          valuable loot
         optional: true
       - type: loot
         text: Loot the [rare:Tomb] near a checkpoint for a [gem:Spirit Gem Lvl 7]
@@ -162,10 +162,10 @@ zones:
     name: Buried Shrines
     steps:
       - type: loot
-        text: Loot the guarded [entity:sarcophagus] for a [gem:Support Gem]
+        text: Loot the guarded [entity:Sarcophagus] for a [gem:Support Gem]
         optional: true
       - type: loot
-        text: Choose an [entity:Offering] of water/fire/lightning for corresponding ring
+        text: Choose an [entity:Offering] of water/fire/lightning for the corresponding ring
         optional: true
       - type: exit
         text: Enter [zone:The Heart of Keth]
@@ -228,10 +228,10 @@ zones:
       - type: loot
         text: Find and loot [item:Fallen Dekhara], generally near a tower
       - type: loot
-        text: Find and loot [entity:The Unremembered] for loot (Artificier's Orb?).
+        text: Find and loot [entity:The Unremembered] for loot (Artificer's Orb?)
         optional: true
       - type: kill
-        text: Find the arena to kill [boss:Mugin] and [boss:Hunin].
+        text: Find the arena to kill [boss:Mugin] and [boss:Hunin]
         optional: true
       - type: exit
         text: Enter [zone:Path of Mourning]
@@ -239,7 +239,7 @@ zones:
     name: Path of Mourning
     steps:
       - type: loot
-        text: Find a cluster of [entity:Pots] and [boss:Urns] to loot.
+        text: Find a cluster of [entity:Pots] and [entity:Urns] to loot
         optional: true
       - type: exit
         text: Enter [zone:The Spires of Deshar]
@@ -247,7 +247,7 @@ zones:
     name: The Spires of Deshar
     steps:
       - type: kill
-        text: Kill the [boss:Locustmaster].
+        text: Kill the [boss:Locustmaster]
         optional: true
       - type: use
         text: Interact with [entity:Sisters of Garukhan] for +10% lightning resistance
@@ -266,7 +266,7 @@ zones:
     name: The Dreadnought
     steps:
       - type: kill
-        text: Kill [boss:Jamara]
+        text: Kill [boss:Jamanra]
       - type: npc
         text: Talk to [npc:Sekhema Asala]
       - type: tp

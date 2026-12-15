@@ -32,7 +32,7 @@ zones:
         text: Kill [boss:Beira] to loot and use [item:Head of the Winter Wolf] for +10%
           cold resistance
       - type: kill
-        text: Enter [zone:Mud Borrows], kill [boss:The Devourer] for a [gem:Random Gem]
+        text: Enter [zone:Mud Burrow], kill [boss:The Devourer] for a [gem:Random Gem]
           and go back
         optional: true
       - type: loot
@@ -44,7 +44,7 @@ zones:
     name: Grelwood
     steps:
       - type: npc
-        text: Find, summon and talk to [npc:Una] and the waypoint
+        text: Find, summon and talk to [npc:Una], then take the waypoint
       - type: exit
         text: Enter [zone:Grim Tangle], take the waypoint and go back
       - type: exit
@@ -54,12 +54,12 @@ zones:
         optional: true
       - type: kill
         text: Find a hut with a [entity:Cauldron] for flasks and kill [rare:Areagne,
-          Forgotten Witch] for a [gem:Support Gem LvL 1]
+          Forgotten Witch] for a [gem:Support Gem Lvl 1]
         optional: true
       - type: exit
-        text: Enter [zone:Red Vale]
+        text: Enter [zone:The Red Vale]
   - type: zone
-    name: Red Vale
+    name: The Red Vale
     steps:
       - type: kill
         text: Find the three [item:Obelisks of Rust] and loot [item:Runed Girdle] each
@@ -72,7 +72,7 @@ zones:
       - type: npc
         text: Talk to [npc:Renly] and get [item:Runed Spikes]
       - type: tp
-        text: Teleport to Grelwood
+        text: Teleport to [zone:Grelwood]
   - type: zone
     name: Grelwood
     steps:
@@ -106,8 +106,8 @@ zones:
       - type: npc
         text: Talk to [npc:Lachlann the Lost]
       - type: loot
-        text: Loot the [zone:Sarcophagus] near a checkpoint for a guaranteed
-          [entity:Ring]
+        text: Loot the [entity:Sarcophagus] near a checkpoint for a guaranteed
+          [item:Ring]
         optional: true
       - type: kill
         text: Find the [zone:Tomb of the Consort], kill [boss:Asinia], loot the
@@ -118,10 +118,10 @@ zones:
         optional: true
       - type: kill
         text: Find the [zone:Mausoleum of the Praetor], kill [boss:Draven], loot the
-          [item:Key Piece] and teleport back.
+          [item:Key Piece] and teleport back
       - type: loot
-        text: In Mausoleum of the Praetor, find a [entity:Switch] to click to take
-          stairs to gold, loot and a [gem:Support Gem Lvl 1]
+        text: In Mausoleum of the Praetor, find a [entity:Switch] to open the
+          stairs leading to gold, loot and a [gem:Support Gem Lvl 1]
         optional: true
       - type: use
         text: Open the [entity:Memorial Gate] next to [npc:Lachlann] (after clicking the
@@ -144,7 +144,7 @@ zones:
         text: Talk to [npc:Delwyn] for the wisp event
         optional: true
       - type: kill
-        text: Do the [entity:Ritual] event in the middle of the map then talk to
+        text: Do the [entity:Ritual] event in the middle of the map, then talk to
           [npc:Finn] for a [gem:Skill Gem Lvl 4]
         optional: true
       - type: kill
@@ -154,10 +154,10 @@ zones:
         text: Kill [boss:The Crowbell] to loot [item:Book of Specialisation], giving two
           passive points
       - type: exit
-        text: Enter [zone:Freythorn], take waypoint and go back (follow the locusts
+        text: Enter [zone:Freythorn], take the waypoint and go back (follow the locusts
           after the ritual event to find the zone)
       - type: exit
-        text: Enter [zone:Ogham Farmlands], take waypoint and go back (follow the road
+        text: Enter [zone:Ogham Farmlands], take the waypoint and go back (follow the road
           and signposts to find the zone)
       - type: tp
         text: Teleport to [zone:Freythorn]
@@ -165,7 +165,7 @@ zones:
     name: Freythorn
     steps:
       - type: kill
-        text: Interact with the three smalls [entity:Ritual Altars]
+        text: Interact with the three small [entity:Ritual Altars]
       - type: kill
         text: Find the big [entity:Ritual Altar] to summon and kill [boss:The King in
           the Mists]
@@ -176,12 +176,12 @@ zones:
     steps:
       - type: use
         text: Interact with [item:Una's Lute Box] in a house to loot [item:Una's Lute]
-          (follow the road and behind blocking carts)
+          (follow the road, behind the blocking carts)
       - type: kill
         text: Kill the rare dogs in the crop circle for a [gem:Skill Gem Lvl 4]
         optional: true
       - type: exit
-        text: Enter [zone:Ogham village], take the waypoint
+        text: Enter [zone:Ogham Village], take the waypoint
       - type: tp
         text: Teleport back to town
   - type: town
@@ -190,9 +190,9 @@ zones:
       - type: npc
         text: Talk to [npc:Una]
       - type: tp
-        text: Teleport to [zone:Ogham village]
+        text: Teleport to [zone:Ogham Village]
   - type: zone
-    name: Ogham village
+    name: Ogham Village
     steps:
       - type: use
         text: Find the [item:Smithing Tools] in a house near a checkpoint to unlock
@@ -201,7 +201,7 @@ zones:
       - type: loot
         text: Loot the [rare:Blacksmith's Chest] in the same house for a [item:Blank
           Rune] (with a [entity:Lesser Rune] as reward in town) and an
-          [entity:Artificier's Orb]
+          [entity:Artificer's Orb]
         optional: true
       - type: kill
         text: Kill [boss:The Executioner]
