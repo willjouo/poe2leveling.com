@@ -192,9 +192,9 @@ zones:
         text: Go in the [zone:Deserted Post] next to Dannig, then find and talk to
           [npc:Farrow]
       - type: exit
-        text: Sail to [zone:Arasthas]
+        text: Sail to [zone:Arastas]
   - type: zone
-    name: Arasthas
+    name: Arastas
     steps:
       - type: kill
         text: Talk to [npc:Missionary Lorandis], follow him, get out and destroy the
@@ -209,7 +209,7 @@ zones:
       - type: exit
         text: Enter the Excavation
   - type: zone
-    name: Arasthas - Excavation
+    name: Arastas - Excavation
     steps:
       - type: kill
         text: Kill [boss:Benedictus, First Herald of Utopia]

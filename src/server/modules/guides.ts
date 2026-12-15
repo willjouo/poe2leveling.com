@@ -81,7 +81,7 @@ const GUIDES: GuideParams[] = [
     name: 'Act 4',
     nextId: 'act-5',
     summary:
-      'Kingsmarch and the islands (Whakapanu, Shrike Island, Isle of Kin, Kedge Bay, Eye of Hinekora, Arasthas, Ngakanu)',
+      'Kingsmarch and the islands (Whakapanu, Shrike Island, Isle of Kin, Kedge Bay, Eye of Hinekora, Arastas, Ngakanu)',
   },
   {
     id: 'act-5',
