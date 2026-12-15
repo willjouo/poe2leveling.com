@@ -31,7 +31,7 @@ zones:
       - type: npc
         text: Open the [entity:Cocoon] and talk to [npc:Asala]
       - type: tp
-        text: Teleport to to [zone:Corrupted Expanse]
+        text: Teleport to [zone:Corrupted Expanse]
   - type: zone
     name: Doryani's Dream
     steps:
@@ -40,7 +40,7 @@ zones:
       - type: npc
         text: Open the [entity:Cocoon] and talk to [npc:Doryani]
       - type: tp
-        text: Teleport to to [zone:Corrupted Expanse]
+        text: Teleport to [zone:Corrupted Expanse]
   - type: zone
     name: Tavakai's Dream
     steps:
@@ -57,7 +57,7 @@ zones:
     name: Corrupted Expanse
     steps:
       - type: info
-        text: Do all the three previous dreams to continue here 
+        text: Do the three previous dreams to continue here
       - type: npc
         text: Talk to [npc:The Hooded One]
       - type: exit
