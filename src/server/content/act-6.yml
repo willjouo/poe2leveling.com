@@ -1,0 +1,92 @@
+id: act-6
+name: Act 6
+zones:
+  - type: town
+    name: All That Remains
+    steps:
+      - type: npc
+        text: Talk to [npc:The Hooded One] and take the waypoint
+      - type: exit
+        text: Enter [zone:Corrupted Expanse]
+  - type: zone
+    name: Corrupted Expanse
+    steps:
+      - type: npc
+        text: Talk to [npc:The Hooded One] and take the waypoint
+      - type: info
+        text: This zone is a hub with the entrances to the dreams. You can do them in any order.
+      - type: exit
+        text: Enter any dream you find
+  - type: zone
+    name: Asala's Dream
+    steps:
+      - type: kill
+        text: Kill [rare:Reverent Warden]
+        optional: true
+      - type: npc
+        text: Find the [entity:Stairs] and free [npc:Kaladi] to choose a unique item
+        optional: true
+      - type: kill
+        text: Kill [boss:Asala]
+      - type: npc
+        text: Open the [entity:Cocoon] and talk to [npc:Asala]
+      - type: tp
+        text: Teleport to to [zone:Corrupted Expanse]
+  - type: zone
+    name: Doryani's Dream
+    steps:
+      - type: kill
+        text: Kill [boss:Doryani]
+      - type: npc
+        text: Open the [entity:Cocoon] and talk to [npc:Doryani]
+      - type: tp
+        text: Teleport to to [zone:Corrupted Expanse]
+  - type: zone
+    name: Tavakai's Dream
+    steps:
+      - type: kill
+        text: Kill [rare:Shell of Akoya]
+        optional: true
+      - type: kill
+        text: Kill [boss:Tavakai]
+      - type: npc
+        text: Open the [entity:Cocoon] and talk to [npc:Tavakai]
+      - type: tp
+        text: Teleport to [zone:Corrupted Expanse]
+  - type: zone
+    name: Corrupted Expanse
+    steps:
+      - type: info
+        text: Do all the three previous dreams to continue here 
+      - type: npc
+        text: Talk to [npc:The Hooded One]
+      - type: exit
+        text: Enter [zone:Oriana's Dream]
+  - type: zone
+    name: Oriana's Dream
+    steps:
+      - type: kill
+        text: Kill [boss:Oriana] for two passive points
+      - type: exit
+        text: Enter [zone:Domain of the Beast]
+  - type: zone
+    name: Domain of the Beast
+    steps:
+      - type: exit
+        text: Find and enter [zone:Nexus of Nightmare]
+  - type: zone
+    name: Nexus of Nightmare
+    steps:
+      - type: kill
+        text: Kill [boss:The Beast]
+      - type: loot
+        text: Loot the chest after the fight!
+      - type: npc
+        text: Talk to [npc:Doryani] to travel to [zone:Ziggurat Refuge]
+  - type: town
+    name: Ziggurat Refuge
+    steps:
+      - type: npc
+        text: Talk to [npc:Doryani] to get two passive points and a [item:Waystone]
+      - type: info
+        text: Congratulations, the campaign is over! Use the [item:Waystone] in the [entity:Map Device] to start the endgame. Good luck!

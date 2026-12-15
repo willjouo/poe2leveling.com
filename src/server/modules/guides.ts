@@ -86,8 +86,16 @@ const GUIDES: GuideParams[] = [
   {
     id: 'act-5',
     name: 'Act 5',
+    nextId: 'act-6',
+    summary:
+      'Oriath: the Hideaway, Slums of Theopolis, the Grand Arena, Eternal Pantheon, the Fallen Estates and the Square of the Saviour',
+  },
+  {
+    id: 'act-6',
+    name: 'Act 6',
     nextId: null,
-    summary: 'The Hideaway and the city',
+    summary:
+      'All That Remains, the Corrupted Expanse, the dreams of Asala, Doryani, Tavakai and Oriana, and the Beast',
   },
 ];
 
