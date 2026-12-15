@@ -22,14 +22,13 @@ zones:
     name: Whakapanu
     steps:
       - type: kill
-        text: Find the [zone:Shark Pit], approach the water and kill [boss:The Great
-          One]
+        text: Find the [zone:Shark Pit] and kill [boss:The Great One]. You will need to give this item to [npc:Kaimana] in town on the second boat when it's there.
         optional: true
       - type: kill
         text: Find the cavern and kill the rare to loot a [gem:Support Gem Lvl 4]
         optional: true
       - type: loot
-        text: Find and loot the [item:Pretrified Pirate]
+        text: Find and loot the [item:Petrified Pirate]
       - type: exit
         text: Enter [zone:The Singing Caverns]
   - type: zone
@@ -73,7 +72,7 @@ zones:
     name: Abandoned Prison
     steps:
       - type: kill
-        text: Slay monsters until [item:Chapel Key] drop
+        text: Slay monsters until the [item:Chapel Key] drops
       - type: kill
         text: Open the [entity:Chapel Door], kill the rares and select a flask boon
       - type: exit
@@ -105,7 +104,7 @@ zones:
     name: Isle of Kin - Volcanic Warrens
     steps:
       - type: kill
-        text: Kill the two rares Magma bosses.
+        text: Kill the two rare Magma bosses
         optional: true
       - type: kill
         text: Kill [boss:Krutog, Lord of Kin]
@@ -129,17 +128,17 @@ zones:
       - type: npc
         text: Talk to [npc:Tujen]
       - type: kill
-        text: Kill [boss:Captain Harlin] and loot the [item:Verisium]
+        text: Kill [boss:Captain Hartlin] and loot the [item:Verisium]
       - type: npc
         text: Take the portal and talk to [npc:Freya Hartlin]
       - type: tp
         text: Teleport to town
       - type: npc
-        text: Talk to [npc:Dannig] and get [item:Versium Spikes]
+        text: Talk to [npc:Dannig] and get [item:Verisium Spikes]
       - type: tp
         text: Teleport back to [zone:Journey's End]
       - type: npc
-        text: Talk to [npc:Freya Harlin]
+        text: Talk to [npc:Freya Hartlin]
       - type: kill
         text: Click on a totem, do the encounter and kill [boss:Omniphobia]
       - type: exit
@@ -155,7 +154,7 @@ zones:
       - type: kill
         text: 'Do all tests: Fire, Nature and Cold'
       - type: use
-        text: Find the Silent Hall and an altar to [entity:Pay your Respects], than talk
+        text: Find the Silent Hall and an altar to [entity:Pay your Respects], then talk
           to [npc:Navali]
       - type: exit
         text: Enter [zone:Hall of the Dead] (elsewhere on the map)
@@ -175,7 +174,7 @@ zones:
       - type: npc
         text: Talk to [npc:Navali] to get the [item:Tattoo]
       - type: info
-        text: This zone will contain the third way to get ascendency points in a future
+        text: This zone will contain the third way to get ascendancy points in a future
           game version
       - type: exit
         text: Sail to [zone:Plunder's Point]
@@ -186,11 +185,11 @@ zones:
         text: This island is optional and available when you have all four torn map
           pieces
       - type: npc
-        text: Talk to [npc:Danning]
+        text: Talk to [npc:Dannig]
       - type: kill
         text: Do the expedition encounter by placing explosives
       - type: npc
-        text: Go in the [zone:Deserted Post] next to Danning, then find and talk to
+        text: Go in the [zone:Deserted Post] next to Dannig, then find and talk to
           [npc:Farrow]
       - type: exit
         text: Sail to [zone:Arasthas]
@@ -198,10 +197,10 @@ zones:
     name: Arasthas
     steps:
       - type: kill
-        text: Talk to [npc:Missionari Lorandis], follow him, get out and destroy the
+        text: Talk to [npc:Missionary Lorandis], follow him, get out and destroy the
           shield
       - type: loot
-        text: Loot the [entity:Evening Bell] and [entity:Morning Bell] to loot currency
+        text: Loot the [entity:Evening Bell] and [entity:Morning Bell] for currency
           items
         optional: true
       - type: kill
@@ -240,7 +239,5 @@ zones:
   - type: town
     name: Kingsmarch
     steps:
-      - type: npc
-        text: Talk to [npc:Kaimana] on the boat on the bottom, and take the reward (from the [item:Shark Fin]).
       - type: exit
         text: Talk to [npc:Makoru] and choose "Travel to Oriath"

@@ -79,9 +79,23 @@ const GUIDES: GuideParams[] = [
   {
     id: 'act-4',
     name: 'Act 4',
-    nextId: null,
+    nextId: 'act-5',
     summary:
       'Kingsmarch and the islands (Whakapanu, Shrike Island, Isle of Kin, Kedge Bay, Eye of Hinekora, Arasthas, Ngakanu)',
+  },
+  {
+    id: 'act-5',
+    name: 'Act 5',
+    nextId: 'act-6',
+    summary:
+      'Oriath: the Hideaway, Slums of Theopolis, the Grand Arena, Eternal Pantheon, the Fallen Estates and the Square of the Saviour',
+  },
+  {
+    id: 'act-6',
+    name: 'Act 6',
+    nextId: null,
+    summary:
+      'All That Remains, the Corrupted Expanse, the dreams of Asala, Doryani, Tavakai and Oriana, and the Beast',
   },
 ];
 

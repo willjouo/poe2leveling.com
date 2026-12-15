@@ -2,7 +2,7 @@ id: act-3
 name: Act 3
 zones:
   - type: zone
-    name: Sandswept March
+    name: Sandswept Marsh
     steps:
       - type: npc
         text: Talk to [npc:The Hooded One]
@@ -41,7 +41,7 @@ zones:
       - type: exit
         text: Enter [zone:Infested Barrens], take the waypoint and go back
       - type: exit
-        text: Find and enter the [zone:The Venom Crypts]
+        text: Find and enter [zone:The Venom Crypts]
   - type: zone
     name: The Venom Crypts
     steps:
@@ -90,13 +90,13 @@ zones:
       - type: npc
         text: Summon and talk to [npc:Alva]
       - type: loot
-        text: Loot the [item:Small Soul Core] and use it on the [entity:Sone Altar] next
+        text: Loot the [item:Small Soul Core] and use it on the [entity:Stone Altar] next
           to Alva
       - type: loot
         text: Loot two [item:Small Soul Cores] to open doors
       - type: kill
         text: Open a door to kill [boss:Blackjaw] and use [item:The Flame Core] for +10%
-          fire res
+          fire resistance
       - type: exit
         text: Open a door to enter [zone:Jiquani's Sanctum]
   - type: zone
@@ -108,12 +108,12 @@ zones:
         text: Kill mobs around the [entity:Vaal Beacon]
         optional: true
       - type: kill
-        text: Find the [entity:Paquate's Mechanism] and fight the boss to corrupt an item.
+        text: Find the [entity:Paquate's Mechanism] and fight the boss to corrupt an item
         optional: true
       - type: loot
         text: Loot two [item:Medium Soul Cores] and place them in the [item:Generators]
       - type: kill
-        text: Go back at the beginning, click the [item:Large Soul Core], kill
+        text: Go back to the beginning, click the [item:Large Soul Core], kill
           [boss:Zicoatly] and loot the core
       - type: tp
         text: Teleport to [zone:Jungle Ruins]
@@ -137,7 +137,7 @@ zones:
         text: Find [npc:Servi] for a reward
         optional: true
       - type: exit
-        text: Enter [zone:Azak Bog], take waypoint and go back
+        text: Enter [zone:Azak Bog], take the waypoint and go back
       - type: use
         text: Use the big [entity:Canal Lever] at the end of the zone
       - type: tp
@@ -162,7 +162,7 @@ zones:
     name: Azak Bog
     steps:
       - type: use
-        text: Activate [entity:Flameskin rituals] you encounter for fire resistance and
+        text: Activate [entity:Flameskin Rituals] you encounter for fire resistance and
           rarity for the rest of the zone
         optional: true
       - type: kill
@@ -175,7 +175,7 @@ zones:
     name: The Molten Vault
     steps:
       - type: loot
-        text: Loot the [item:Frost core] and use it on the [entity:Stone altar] for a
+        text: Loot the [item:Frost Core] and use it on the [entity:Stone Altar] for a
           chest
         optional: true
       - type: kill
@@ -227,9 +227,9 @@ zones:
     name: Utzaal
     steps:
       - type: info
-        text: Follow paved road
+        text: Follow the paved road
       - type: loot
-        text: Loot [item:Sacrificial Heart] on magic/rare mobs. Can also drop in the
+        text: Loot the [item:Sacrificial Heart] from magic/rare mobs. Can also drop in the
           next zone.
         optional: true
       - type: loot

@@ -1,0 +1,255 @@
+id: act-5
+name: Act 5
+zones:
+  - type: zone
+    name: Oriath Harbour
+    steps:
+      - type: npc
+        text: Talk to [npc:The Hooded One]
+      - type: npc
+        text: Talk to [npc:The Stranded Man] (Cedrus) a bit further
+      - type: kill
+        text: Kill the [boss:Admiral Korvan] in a chapel and take the [item:Seafarer's Key]
+        optional: true
+      - type: loot
+        text: Loot the [item:Locked Trunk] on a boat for jewels
+        optional: true
+      - type: kill
+        text: Kill [boss:Odyg]
+      - type: exit
+        text: Enter [zone:The Hideaway]
+  - type: town
+    name: The Hideaway
+    steps:
+      - type: npc
+        text: Talk to [npc:Cedrus], then [npc:The Hooded One] after the RP
+      - type: npc
+        text: Talk to the [entity:Well], then to [npc:Elwynian]
+      - type: exit
+        text: Enter [zone:Slums of Theopolis]
+  - type: zone
+    name: Slums of Theopolis
+    steps:
+      - type: loot
+        text: Loot the chests in the [entity:Ladders]
+        optional: true
+      - type: kill
+        text: Kill [boss:Constance]
+        optional: true
+      - type: kill
+        text: Kill the rare near the [entity:Hanging Yard]
+        optional: true
+      - type: kill
+        text: Kill [boss:Ursea]
+      - type: exit
+        text: Enter [zone:The Cisterns]
+  - type: zone
+    name: The Cisterns
+    steps:
+      - type: kill
+        text: Kill [rare:Ravenous Mimic]
+        optional: true
+      - type: kill
+        text: Destroy the [entity:Roach Nest]
+        optional: true
+      - type: kill
+        text: Kill [boss:The Vermin Lord] to unlock the exit
+      - type: exit
+        text: Enter [zone:Plaza of Patrons]
+  - type: zone
+    name: Plaza of Patrons
+    steps:
+      - type: kill
+        text: Kill [boss:The Profane Colossus]
+        optional: true
+      - type: kill
+        text: Kill [boss:Gnaeus]
+        optional: true
+      - type: exit
+        text: Enter [zone:Eternal Pantheon], take the waypoint and go back
+      - type: exit
+        text: Enter [zone:The Grand Arena] near [npc:Cedrus]
+  - type: zone
+    name: The Grand Arena
+    steps:
+      - type: kill
+        text: Kill the beasts
+        optional: true
+      - type: loot
+        text: Loot [entity:Cassius, The Wounded] for his equipment (completion bugged on map for now)
+      - type: kill
+        text: Enter the [entity:Arena], kill [boss:Thrax] and loot [item:Veronica]
+      - type: tp
+        text: Teleport to town
+  - type: town
+    name: The Hideaway
+    steps:
+      - type: npc
+        text: Talk to [npc:Elwynian] and [npc:Cedrus]
+      - type: tp
+        text: Teleport to [zone:Eternal Pantheon]
+  - type: zone
+    name: Eternal Pantheon
+    steps:
+      - type: loot
+        text: Solve the [entity:Statues] puzzle to get a unique item
+        optional: true
+      - type: kill
+        text: Kill [boss:Phanos]
+        optional: true
+      - type: kill
+        text: Find a switch at the end of a hall with a CP to kill [rare:Severian]
+        optional: true
+      - type: npc
+        text: Summon and talk to [npc:The Hooded One] and [npc:Cedrus], then [npc:Innocence] after the RP
+      - type: exit
+        text: Enter [zone:The Hallowed Tombs]
+  - type: zone
+    name: The Hallowed Tombs
+    steps:
+      - type: npc
+        text: Summon and talk to [npc:Varric], then find the [entity:Altar Basin] down some [entity:Stairs]
+        league: true
+      - type: kill
+        text: Kill [boss:Derian] behind a gate near a CP
+      - type: exit
+        text: Enter [zone:Gardens of Cecilia], take the waypoint and go back
+      - type: exit
+        text: Enter [zone:Blighted Crypt]
+  - type: zone
+    name: Blighted Crypt
+    steps:
+      - type: npc
+        text: Summon and talk to [npc:Elwynian]
+      - type: kill
+        text: Kill [rare:Furious Broodmother]
+        optional: true
+      - type: loot
+        text: Loot the [entity:Sarcophagus]
+        optional: true
+      - type: kill
+        text: Kill the [boss:Heart of the Blight], loot [item:Gemcrust Skull] and talk to [npc:Elwynian]
+      - type: tp
+        text: Teleport to [zone:Gardens of Cecilia]
+  - type: zone
+    name: Gardens of Cecilia
+    steps:
+      - type: loot
+        text: Loot the chess piece near the chess board
+        optional: true
+      - type: loot
+        text: Do the maze for loot
+        optional: true
+      - type: kill
+        text: Kill [rare:Anatolia]
+        optional: true
+      - type: exit
+        text: Enter [zone:Fallen Estates]
+  - type: zone
+    name: Fallen Estates
+    steps:
+      - type: kill
+        text: Kill [rare:Ayon]
+        optional: true
+      - type: loot
+        text: Find the [entity:Stairs] and loot the chest at the bottom
+        optional: true
+      - type: loot
+        text: Find [entity:Valora's Diary], which shows you where the [zone:Den of Pleasure] is
+        optional: true
+      - type: npc
+        text: Find and summon [npc:Cedrus] and [npc:Elwynian]
+      - type: exit
+        text: Enter [zone:Estate of the High Templar], take the waypoint and go back
+      - type: exit
+        text: Enter [zone:Den of Pleasure]
+  - type: zone
+    name: Den of Pleasure
+    steps:
+      - type: kill
+        text: Kill [rare:Madame Valora]
+        optional: true
+      - type: kill
+        text: Kill [boss:Armando] for two passive points
+      - type: tp
+        text: Teleport to [zone:Estate of the High Templar]
+  - type: zone
+    name: Estate of the High Templar
+    steps:
+      - type: npc
+        text: Talk to [npc:Elwynian]
+      - type: loot
+        text: Loot four [item:Busts] (two per floor)
+      - type: kill
+        text: Place the busts on the [entity:Plinths] and defeat [boss:Siro]
+      - type: exit
+        text: Enter [zone:The Undercroft]
+  - type: zone
+    name: The Undercroft
+    steps:
+      - type: npc
+        text: Find and talk to [npc:Rafe] to start [item:The Rat Eater] quest
+        optional: true
+      - type: loot
+        text: Loot the [entity:Smugglers' Stashes]
+        optional: true
+      - type: kill
+        text: Break the [entity:Suspicious Vase] and kill [rare:Bloodbilge]
+        optional: true
+      - type: kill
+        text: Kill [rare:Writhing Terror] in the pit
+        optional: true
+      - type: exit
+        text: Enter [zone:Cradle of the Nine]
+  - type: zone
+    name: Cradle of the Nine
+    steps:
+      - type: kill
+        text: Kill [rare:Rector Austerus]
+        optional: true
+      - type: loot
+        text: Loot the chests in [entity:Oriana's Office]
+        optional: true
+      - type: kill
+        text: Talk to [npc:Essie], then kill [boss:Paulius]
+      - type: exit
+        text: Enter [zone:The Procession Hall]
+  - type: zone
+    name: The Procession Hall
+    steps:
+      - type: loot
+        text: Loot the [entity:Ornate Reserves] in the [entity:Forgotten Tithings] (currently bugged?)
+        optional: true
+      - type: kill
+        text: Kill [boss:Sicarius]
+        optional: true
+      - type: kill
+        text: Kill [boss:Nero]
+      - type: exit
+        text: Enter [zone:Noble Terraces]
+  - type: zone
+    name: Noble Terraces
+    steps:
+      - type: loot
+        text: Loot the [entity:Bells] for currency and items
+        optional: true
+      - type: kill
+        text: Kill [boss:Sicarius] (again)
+        optional: true
+      - type: kill
+        text: Kill [boss:Magnus], then interact with the [entity:Lever]
+      - type: exit
+        text: Enter [zone:Square of the Saviour] (downstairs)
+  - type: zone
+    name: Square of the Saviour
+    steps:
+      - type: loot
+        text: Loot the [entity:Twilight Bureaus]
+        optional: true
+      - type: kill
+        text: Kill [boss:Tiberius]
+        optional: true
+      - type: kill
+        text: Kill [boss:Lumerius]
+      - type: exit
+        text: Continue to [zone:All That Remains]
