@@ -22,8 +22,7 @@ zones:
     name: Whakapanu
     steps:
       - type: kill
-        text: Find the [zone:Shark Pit], approach the water and kill [boss:The Great
-          One]
+        text: Find the [zone:Shark Pit] and kill [boss:The Great One]. You will need to give this item to [npc:Kaimana] in town on the second boat when it's there.
         optional: true
       - type: kill
         text: Find the cavern and kill the rare to loot a [gem:Support Gem Lvl 4]
@@ -240,7 +239,5 @@ zones:
   - type: town
     name: Kingsmarch
     steps:
-      - type: npc
-        text: Talk to [npc:Kaimana] on the boat on the bottom, and take the reward (from the [item:Shark Fin]).
       - type: exit
         text: Talk to [npc:Makoru] and choose "Travel to Oriath"
