@@ -114,7 +114,7 @@ zones:
         text: Loot two [item:Medium Soul Cores] and place them in the [item:Generators]
       - type: kill
         text: Go back to the beginning, click the [item:Large Soul Core], kill
-          [boss:Zicoatly] and loot the core
+          [boss:Zicoatl] and loot the core
       - type: tp
         text: Teleport to [zone:Jungle Ruins]
   - type: zone
