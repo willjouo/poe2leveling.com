@@ -66,6 +66,127 @@ zones:
         text: Kill [boss:Gnaeus]
         optional: true
       - type: exit
-        text: Enter [zone:The Grand Arena] near [npc:Cedrus], take the waypoint and go back
+        text: Enter [zone:Eternal Pantheon], take the waypoint and go back
       - type: exit
-        text: Enter [zone:Eternal Pantheon]
+        text: Enter [zone:The Grand Arena] near [npc:Cedrus]
+  - type: zone
+    name: The Grand Arena
+    steps:
+      - type: kill
+        text: Kill the beasts
+        optional: true
+      - type: loot
+        text: Loot [entity:Cassius, The Wounded] for its equipment (completion bugged on map for now)
+      - type: kill
+        text: Enter the [entity:Arena] and kill [boss:Thryax] and loot [item:Veronica]
+      - type: tp
+        text: Teleport to town
+  - type: town
+    name: The Hideaway
+    steps:
+      - type: talk
+        text: Talk to [npc:Elwyinan] and [npc:Cedrus]
+      - type: tp
+        text: Teleport to [zone:Eternal Pantheon]
+  - type: zone
+    name: Eternal Pantheon
+    steps:
+      - type: loot
+        text: Solve the [entity:Statues] puzzle to get a unique item
+        optional: true
+      - type: kill
+        text: Kill [boss:Phanos]
+        optional: true
+      - type: kill
+        text: Find a switch at the end of a hall with a CP to to kill [rare:Severian]
+        optional: true
+      - type: kill
+        text: Kill [boss:Phanos]
+      - type: talk
+        text: Summon and talk to [npc:The Hooded One] and [npc:Cedrus], then [npc:Innocence] after the RP
+      - type: exit
+        text: Enter [zone:The Hallowed Tombs]
+  - type: zone
+    name: The Hallowed Tombs
+    steps:
+      - type: talk
+        text: Summon and talk to [npc:Varric], then find the [entity:Altar Basin] in a [entity:Stairs]
+        league: true
+      - type: kill
+        text: Kill [boss:Derian] behind a gate and CP
+      - type: exit
+        text: Enter [zone:Gardens of Cecilia], take the waypoint and go back
+      - type: exit
+        text: Enter [zone:Blighted Crypt]
+  - type: zone
+    name: Blighted Crypt
+    steps:
+      - type: talk
+        text: Summon and talk to [npc:Elwynian]
+      - type: kill
+        text: Kill [rare:Furious Broodmother]
+        optional: true
+      - type: loot
+        text: Loot the [entity:Sarcophagus]
+        optional: true
+      - type: kill
+        text: Kill the [boss:Heart of the Blight], loot [item:Gemscrust Skull] and talk to [npc:Elwynian]
+      - type: tp
+        text: Teleport to [zone:Gardens of Cecilia]
+  - type: zone
+    name: Gardens of Cecilia
+    steps:
+      - type: loot
+        text: Loot the piece near the chess board for loot
+        optional: true
+      - type: loot
+        text: Do the maze for loot
+        optional: true
+      - type: kill
+        text: Kill [rare:Anatolia]
+        optional: true
+      - type: exit
+        text: Enter [zone:Fallen Estates]
+  - type: zone
+    name: Fallen Estates
+    steps:
+      - type: kill
+        text: Kill [rare:Ayon]
+        optional: true
+      - type: loot
+        text: Find [entity:Stairs] and loot the chest inside
+        optional: true
+      - type: loot
+        text: Find [entity:Valora's Diary], this will show you where is the [zone:Den of Pleasure]
+        optional: true
+      - type: talk
+        text: Find and summon [npc:Cedrus] and [npc:Elwaynian]
+      - type: exit
+        text: Enter [zone:Estate of the High Templar], take the waypoint and go back
+      - type: exit
+        text: Enter [zone:Den of Pleasure]
+  - type: zone
+    name: Den of Pleasure
+    steps:
+      - type: kill
+        text: Kill [rare:Madame Valora]
+        optional: true
+      - type: kill
+        text: Kill [boss:Armando] for two passive points
+      - type: tp
+        text: Teleport to [zone:Estate of the High Templar]
+  - type: zone
+    name: Estate of the High Templar
+    steps:
+      - type: talk
+        text: Talk to [npc:Elwynian]
+      - type: loot
+        text: Loot four [item:Busts] (two per floor)
+      - type: kill
+        text: Place the busts on the [entity:Plinths] and defeat [boss:Siro]
+      - type: exit
+        text: Enter [zone:The Undercroft]
+  - type: zone
+    name: The Undercroft
+    steps:
+      - 
