@@ -412,3 +412,28 @@ summary h2 {
   font-family: var(--font-heading);
   color: #ff7;
 }
+
+.guide-options {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.5rem;
+  margin: -1rem 0 1rem;
+}
+
+.guide-option-input {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+  accent-color: #8a7a5a;
+  cursor: pointer;
+}
+
+.guide-options label {
+  cursor: pointer;
+  user-select: none;
+}
+
+main:has(#hide-optional:checked) .guide-step-is-optional {
+  display: none;
+}

@@ -172,7 +172,11 @@ class GuideService {
     } else if (step.firstChar) {
       extra.push('(First character)');
     }
-    return `<li class="guide-step-${step.type}"><img class="guide-step-icon" src="assets/type-${step.type}.svg" alt="Step type: ${step.type}">${extra.length > 0 ? `${extra.join('')} ` : ''}${this.renderHTMLText(step.text)}</li>`;
+    const classes = [`guide-step-${step.type}`];
+    if (step.optional) {
+      classes.push('guide-step-is-optional');
+    }
+    return `<li class="${classes.join(' ')}"><img class="guide-step-icon" src="assets/type-${step.type}.svg" alt="Step type: ${step.type}">${extra.length > 0 ? `${extra.join('')} ` : ''}${this.renderHTMLText(step.text)}</li>`;
   }
 
   private renderHTMLText(text: string): string {
