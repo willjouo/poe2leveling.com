@@ -50,8 +50,7 @@ zones:
         text: Kill [rare:Ravenous Mimic]
         optional: true
       - type: kill
-        text: Destroy the [entity:Roach Nest]
-        optional: true
+        text: Destroy the [entity:Roach Nest] near the [entity:Waterwheel] for +5% life
       - type: kill
         text: Kill [boss:The Vermin Lord] to unlock the exit
       - type: exit
