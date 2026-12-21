@@ -22,8 +22,7 @@ zones:
     name: Whakapanu
     steps:
       - type: kill
-        text: Find the [zone:Shark Pit] and kill [boss:The Great One]. You will need to give this item to [npc:Kaimana] in town on the second boat when it's there.
-        optional: true
+        text: Kill [boss:The Great One]. You will need to give his item to [npc:Kaimana] in town on the second boat when it's there.
       - type: kill
         text: Find the cavern and kill the rare to loot a [gem:Support Gem Lvl 4]
         optional: true
