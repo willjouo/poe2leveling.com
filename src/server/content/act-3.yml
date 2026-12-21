@@ -231,7 +231,6 @@ zones:
       - type: loot
         text: Loot the [item:Sacrificial Heart] from magic/rare mobs. Can also drop in the
           next zone.
-        optional: true
       - type: loot
         text: You can go in small doors to find idols which can be traded for gold with
           [npc:Oswald] in town
